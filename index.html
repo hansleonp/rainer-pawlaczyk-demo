@@ -646,6 +646,46 @@
   let saved = new Set();
   try { const ids = JSON.parse(localStorage.getItem(FAVORITES) || '[]'); if (Array.isArray(ids)) saved = new Set(ids.map(String)); } catch (_) {}
   const isSaved = w => !!w && saved.has(String(w.id));
+  // Pro Werk ein zufälliger, nicht werkübergreifender Schlüssel; keine Kontaktdaten.
+  // Nur explizite Merkliste-Aktionen werden übermittelt, keine Seitenaufrufe.
+  const SAVE_EVENTS_KEY = 'rp-merkliste-events-v1';
+  let saveEvents = {};
+  try { saveEvents = JSON.parse(localStorage.getItem(SAVE_EVENTS_KEY)||'{}') || {}; } catch (_) {}
+  const sourceEnv = location.hostname === 'rainer-pawlaczyk-demo.vercel.app' || !location.hostname.endsWith('.vercel.app') ? 'live' : 'preview';
+  let syncingSaves=false, syncAgain=false;
+  function persistSaveEvents(){try{localStorage.setItem(SAVE_EVENTS_KEY,JSON.stringify(saveEvents));return true;}catch(_){return false;}}
+  async function syncSaveEvents(){
+    if(PREVIEW) return;
+    if(syncingSaves){syncAgain=true;return;}
+    syncingSaves=true;
+    try{
+      for(const [id,event] of Object.entries(saveEvents)){
+        if(!event.pending)continue;
+        const token=event.token, active=event.active;
+        try{
+          const r=await fetch(SB_URL+'/rest/v1/rpc/record_work_favorite',{
+            method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},
+            body:JSON.stringify({p_work_id:id,p_token:token,p_active:active,p_source:sourceEnv}),keepalive:true
+          });
+          if(r.ok && saveEvents[id]?.token===token && saveEvents[id]?.active===active){
+            saveEvents[id].pending=false;persistSaveEvents();
+          }
+        }catch(_){/* local favorite remains usable; retry on the next visit */}
+      }
+    }finally{syncingSaves=false;if(syncAgain){syncAgain=false;syncSaveEvents();}}
+  }
+  function queueSaveEvent(w,active){
+    if(PREVIEW || !crypto.randomUUID) return;
+    const id=String(w.id);
+    // Existing local-only favorites are not inferred or transmitted retrospectively.
+    if(!active && !saveEvents[id])return;
+    const token=saveEvents[id]?.token || crypto.randomUUID();
+    saveEvents[id]={token,active,pending:true};
+    if(persistSaveEvents())syncSaveEvents();
+  }
+  addEventListener('online',syncSaveEvents);
+  addEventListener('load',syncSaveEvents);
+
   const orderTitles = ['Wo es beginnt','Während die Welt geschieht','Nicht die Dinge','Zusammen','Möglich','Großer Raum. Kleines Leben','Spielraum','Sprachlos'];
   const featured = () => {
     const picked = orderTitles.map(t => WORKS.find(w => w.t.toLocaleLowerCase('de') === t.toLocaleLowerCase('de'))).filter(Boolean);
@@ -662,6 +702,7 @@
     if (saved.has(k)) saved.delete(k); else saved.add(k);
     try { localStorage.setItem(FAVORITES, JSON.stringify([...saved])); } catch (_) {}
     updateSaveCount();
+    queueSaveEvent(w,isSaved(w));
   }
   let SEL = null;     // Vorschau: ausgewähltes Element
   let idx = 0;
@@ -742,7 +783,7 @@
         </button>
         <button class="work-save" type="button" data-save-i="${i}" aria-label="${esc(w.t)} merken" aria-pressed="${isSaved(w)}">${isSaved(w)?'♥':'♡'}</button>
       </article>`).join('') || '<p class="muted">Hier sind noch keine Werke. Mit dem Herz können Sie Werke merken.</p>';
-    $('#moreWorks').innerHTML=filterKey==='featured'?'<button type="button" class="btn ghost" data-f="all">Alle Werke ansehen</button>':'';
+    $('#moreWorks').innerHTML=filterKey==='featured'?'<button type="button" class="btn ghost" data-f="all">Alle Werke ansehen</button><p class="note">Merkliste: gemerkte Werke werden ohne Namen und Kontaktdaten als Interessenstatistik gezählt.</p>':filterKey==='saved'?'<p class="note">Ihre Merkliste bleibt im Browser. Gemerkte Werke werden ohne Namen oder Kontaktdaten als Interessenstatistik gezählt.</p>':'';
     $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === filterKey)));
     updateSaveCount();
     setPpc();

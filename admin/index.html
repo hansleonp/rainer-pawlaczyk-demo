@@ -113,6 +113,11 @@
     #frame { min-height:70vh; }
   }
   @media (max-width:560px) { .item { flex-wrap:wrap; } .item .thumb { width:72px; height:60px; } }
+  .interest-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+  .interest-summary>div{border:1px solid var(--line);padding:20px;display:grid;gap:4px;background:var(--soft)}
+  .interest-summary strong{font-size:2rem;font-weight:600;line-height:1.15}
+  .interest-summary span{font-size:.85rem;color:var(--mute)}
+  .interest-count{font-size:1.4rem;min-width:40px;text-align:right}
 </style>
 </head>
 <body>
@@ -450,7 +455,7 @@
   });
 
   // ---------- Reiter ----------
-  const TAB_NAMES = { seite: 'Seite gestalten', works: 'Werke', exhibitions: 'Ausstellungen', press: 'Presse' };
+  const TAB_NAMES = { seite: 'Seite gestalten', works: 'Werke', interesse: 'Merklisten', exhibitions: 'Ausstellungen', press: 'Presse' };
   function renderTabs() {
     $('#tabs').innerHTML = Object.entries(TAB_NAMES).map(([k, v]) =>
       `<button class="btn small ${k === tab ? 'dark' : ''}" type="button" data-tab="${k}">${v}</button>`).join('');
@@ -471,7 +476,36 @@
     }
     $('#editor').hidden = true;
     $('#main').hidden = false;
+    if(t==='interesse'){renderInterest();return;}
     renderList();
+  }
+
+
+  // ---------- Merklisten: ausschließlich aggregierte Werte ----------
+  let interestSource='live';
+  let interestRequest=0;
+  async function renderInterest(){
+    const request=++interestRequest;
+    const mount=$('#main');
+    mount.innerHTML='<div class="head"><h2>Merklisten</h2><button class="btn small" id="interestRefresh" type="button">Aktualisieren</button></div><div class="group" style="margin-bottom:20px"><button class="btn small '+(interestSource==='live'?'dark':'')+'" id="interestLive" type="button">Website</button><button class="btn small '+(interestSource==='preview'?'dark':'')+'" id="interestPreview" type="button">Testvorschau</button></div><p class="hint">Gemerkte Werke je Browser-Merkliste. Wiederholtes Merken zählt nicht doppelt. Keine Namen oder Kontaktdaten. Das Löschen von Browserdaten wird nicht automatisch erkannt.</p><div id="interestResults" aria-live="polite"><p class="empty">Lade …</p></div>';
+    $('#interestRefresh').onclick=renderInterest;
+    $('#interestLive').onclick=()=>{interestSource='live';renderInterest()};
+    $('#interestPreview').onclick=()=>{interestSource='preview';renderInterest()};
+    const [stats,works]=await Promise.all([
+      sb.rpc('work_favorite_summary',{p_source:interestSource}),
+      sb.from('works').select('id,title,image_url,series,visible')
+    ]);
+    if(tab!=='interesse'||request!==interestRequest)return;
+    const target=$('#interestResults');
+    if(stats.error||works.error){
+      target.innerHTML='<p class="err">Die Merklistenstatistik ist noch nicht verfügbar. Bitte prüfen Sie die Datenbankeinrichtung und versuchen Sie es erneut.</p>';
+      return;
+    }
+    const map=new Map((works.data||[]).map(w=>[String(w.id),w]));
+    const rows=(stats.data||[]).map(r=>({...r,work:map.get(String(r.work_id))})).filter(r=>r.work).sort((a,b)=>Number(b.saved_count)-Number(a.saved_count));
+    const total=rows.reduce((n,r)=>n+Number(r.saved_count||0),0);
+    target.innerHTML='<div class="interest-summary"><div><strong>'+total+'</strong><span>Aktive Merkvorgänge</span></div><div><strong>'+rows.length+'</strong><span>Gemerkte Werke</span></div></div><h3>Interesse nach Werk</h3>'+
+      (rows.length?rows.map(r=>'<div class="item"><img class="thumb" src="'+esc(r.work.image_url||'')+'" alt=""><div class="info"><div class="name">'+esc(r.work.title)+'</div><div class="meta">'+esc(seriesName(r.work.series))+(r.last_saved ? ' · zuletzt gemerkt: '+esc(new Date(r.last_saved).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})):'')+'</div></div><strong class="interest-count">'+Number(r.saved_count)+'</strong></div>').join(''):'<p class="empty">Noch keine gemerkten Werke in diesem Bereich.</p>');
   }
 
   // ---------- Listen (Werke, Ausstellungen, Presse) ----------
