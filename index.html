@@ -846,7 +846,7 @@
       }
     }
     // Auch gespeicherte Links aus dem Layout auf den neuen Instagram-Namen umstellen.
-    $('a[href*="instagram.com/"]').forEach(a=>a.href=igUrl);
+    $$('a[href*="instagram.com/"]').forEach(a=>a.href=igUrl);
     initHero();
     $('#footer').innerHTML = `<div class="wrap"><p class="fine">Alle Preise inklusive 7 % Mehrwertsteuer.<br>Anlieferung nach Absprache möglich, Kosten werden nach Art und Aufwand berechnet.</p></div><div class="wrap foot"><span>${esc(site.footer || '')}</span><span>${igUrl ? `<a href="${esc(igUrl)}" target="_blank" rel="noopener">Instagram</a> · ` : ''}<a href="impressum.html">Impressum</a> · <a href="https://rainerpawlaczyk.de/datenschutz">Datenschutz</a></span></div>`;
     afterRender();
