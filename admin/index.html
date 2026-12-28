@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Website bearbeiten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0b0b0b; --mute:#6e6e73; --line:#dcdcdc; --soft:#f5f5f5; --bad:#b42318; --blue:#2b7fff; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin:0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:16px; line-height:1.5; color:var(--ink); background:#fff; }
+  button, input, select, textarea { font: inherit; }
+  .btn { min-height:44px; padding:0 18px; border-radius:999px; border:1px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn.dark { background:var(--ink); color:#fff; }
+  .btn.danger { border-color:var(--bad); color:var(--bad); }
+  .btn.small { min-height:36px; padding:0 14px; font-size:.9rem; }
+  .btn.icon { min-width:40px; padding:0 8px; }
+
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 20px; border-bottom:1px solid var(--line); }
+  .top h1 { font-size:1.2rem; margin:0; font-weight:600; letter-spacing:-.01em; }
+  .top .actions { display:flex; gap:10px; flex-wrap:wrap; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; padding:12px 20px; border-bottom:1px solid var(--line); }
+  main { padding:20px; max-width:900px; margin:0 auto; }
+  h2 { font-size:1.3rem; margin:0; font-weight:600; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+
+  .item { display:flex; gap:14px; align-items:center; border:1px solid var(--line); padding:12px; margin-bottom:10px; background:#fff; }
+  .item .thumb { width:88px; height:72px; object-fit:cover; background:var(--soft); flex:none; }
+  .item .info { flex:1; min-width:0; }
+  .item .name { font-weight:600; overflow-wrap:anywhere; }
+  .item .meta { color:var(--mute); font-size:.92rem; }
+  .tag { display:inline-block; font-size:.78rem; padding:1px 8px; border:1px solid var(--line); margin-left:8px; color:var(--mute); font-weight:400; }
+  .arrows { display:flex; flex-direction:column; gap:6px; }
+  .empty { color:var(--mute); padding:24px 0; }
+
+  .dialog { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:flex-start; justify-content:center; overflow:auto; padding:24px 16px; z-index:10; }
+  .panel { background:#fff; width:100%; max-width:620px; padding:24px; }
+  .field { margin-bottom:16px; display:flex; flex-direction:column; gap:6px; }
+  .field > label { font-weight:500; font-size:.95rem; }
+  .field input[type=text], .field input[type=number], .field input[type=email], .field input[type=password], .field select, .field textarea {
+    min-height:44px; padding:9px 12px; border:1px solid #b8b8b8; border-radius:0; width:100%; background:#fff; color:var(--ink);
+  }
+  .field textarea { min-height:100px; resize:vertical; }
+  .field.check { flex-direction:row; align-items:center; gap:10px; }
+  .field.check input { width:22px; height:22px; }
+  .hint { color:var(--mute); font-size:.9rem; margin:0; }
+  .preview { width:100%; max-height:260px; object-fit:contain; background:var(--soft); }
+  .bar { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:20px; }
+  .bar .group { display:flex; gap:10px; flex-wrap:wrap; }
+  .group { display:flex; gap:8px; flex-wrap:wrap; }
+
+  .login { max-width:380px; margin:12vh auto; padding:0 20px; }
+  .login h1 { font-size:1.6rem; margin:0 0 8px; font-weight:600; }
+  .err { color:var(--bad); }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:12px 18px; z-index:20; max-width:92vw; text-align:center; }
+  .toast.err { background:var(--bad); }
+
+  /* ---------- Seite gestalten ---------- */
+  .ebar { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 20px; border-bottom:1px solid var(--line); }
+  .status { font-size:.92rem; color:var(--mute); }
+  .status.err { color:var(--bad); }
+  .ecols { display:grid; grid-template-columns:290px minmax(0,1fr) 340px; height:calc(100vh - 210px); min-height:560px; }
+  .tree, .props { overflow:auto; padding:16px; background:#fff; }
+  .tree { border-right:1px solid var(--line); }
+  .props { border-left:1px solid var(--line); }
+  .canvas { display:flex; flex-direction:column; background:#efefef; min-width:0; }
+  .vp { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 14px; }
+  .frame-wrap { flex:1; min-height:0; display:flex; justify-content:center; padding:0 14px 14px; }
+  #frame { width:100%; height:100%; border:1px solid var(--line); background:#fff; }
+  #frame.mobile { width:390px; max-width:100%; }
+
+  .tree h3, .p-title { font-size:1rem; font-weight:600; margin:0 0 14px; }
+  .t-site { border:1px dashed #b8b8b8; padding:8px 10px; margin-bottom:12px; cursor:pointer; font-size:.92rem; }
+  .t-sec { border:1px solid var(--line); padding:10px 10px 8px; margin-bottom:6px; background:#fff; cursor:pointer; }
+  .t-sec .t-name { font-weight:600; display:block; }
+  .t-sec .t-meta { font-size:.8rem; color:var(--mute); display:block; margin-bottom:6px; }
+  .t-row { margin:10px 0 6px 6px; font-size:.85rem; color:var(--mute); cursor:pointer; padding:4px 6px; }
+  .t-col { margin-left:14px; border-left:2px dashed #cfcfcf; padding:6px 0 6px 10px; margin-bottom:10px; min-height:44px; cursor:pointer; }
+  .t-collabel { font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin-bottom:4px; }
+  .t-blk { display:flex; gap:8px; align-items:flex-start; padding:7px 8px; margin:4px 6px 4px 0; background:#fafafa; border:1px solid var(--line); cursor:grab; font-size:.92rem; }
+  .t-blk .grip { color:#999; line-height:1.3; }
+  .t-blk .t-txt { min-width:0; flex:1; }
+  .t-blk small { display:block; color:var(--mute); font-size:.8rem; line-height:1.3; overflow-wrap:anywhere; }
+  .t-blk .t-mv { display:flex; flex-direction:column; gap:2px; }
+  .t-mv button { min-width:30px; min-height:26px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:.8rem; }
+  .t-sel, .t-row.sel, .t-col.sel, .t-blk.sel, .t-sec.sel, .t-site.sel { outline:2px solid var(--ink); outline-offset:-2px; }
+  .t-blk.over, .t-col.over { outline:2px solid var(--blue); outline-offset:-2px; }
+  .t-add { width:calc(100% - 6px); margin:4px 6px 0 0; min-height:36px; border:1px dashed #b8b8b8; background:#fff; font-size:.88rem; color:var(--mute); padding:0 8px; }
+  .t-secbtns { margin:8px 0 18px 6px; display:flex; gap:8px; flex-wrap:wrap; }
+  .t-newsec { margin-top:14px; width:100%; min-height:40px; }
+
+  .hist { max-height:60vh; overflow:auto; border-top:1px solid var(--line); margin-bottom:12px; }
+  .hist-row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .hist-row small { color:var(--mute); }
+  .p-prev { width:100%; max-height:200px; object-fit:contain; background:var(--soft); margin-bottom:8px; }
+  .p-item { border:1px solid var(--line); padding:12px; margin-bottom:12px; }
+  .p-item-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-weight:500; font-size:.9rem; gap:8px; }
+  .p-btns { display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 0; }
+  .p-sub { font-size:.9rem; margin:20px 0 10px; font-weight:600; }
+  .props .field { margin-bottom:14px; }
+  .props .field input[type=text], .props .field select, .props .field textarea { min-height:40px; font-size:.95rem; }
+  .props .field textarea { min-height:90px; }
+
+  @media (max-width:1100px) {
+    .ecols { grid-template-columns:1fr; height:auto; min-height:0; }
+    .canvas { min-height:70vh; }
+    .tree, .props { max-height:none; border:0; border-bottom:1px solid var(--line); }
+    #frame { min-height:70vh; }
+  }
+  @media (max-width:560px) { .item { flex-wrap:wrap; } .item .thumb { width:72px; height:60px; } }
+</style>
+</head>
+<body>
+
+<section class="login" id="loginView" hidden>
+  <h1>Website bearbeiten</h1>
+  <p class="hint">Bitte mit Ihrer E-Mail-Adresse und Ihrem Passwort anmelden.</p>
+  <form id="loginForm" style="margin-top:20px">
+    <div class="field"><label for="email">E-Mail</label><input id="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <p class="err" id="loginErr" hidden></p>
+    <button class="btn dark" type="submit">Anmelden</button>
+    <p><button class="btn small" id="forgot" type="button" style="margin-top:14px">Passwort vergessen?</button></p>
+  </form>
+</section>
+
+<section class="login" id="pwView" hidden>
+  <h1>Passwort festlegen</h1>
+  <p class="hint">Bitte wählen Sie ein Passwort für Ihren Zugang (mindestens 8 Zeichen).</p>
+  <form id="pwForm" style="margin-top:20px">
+    <div class="field"><label for="pw1">Neues Passwort</label><input id="pw1" type="password" autocomplete="new-password" minlength="8" required></div>
+    <div class="field"><label for="pw2">Passwort wiederholen</label><input id="pw2" type="password" autocomplete="new-password" minlength="8" required></div>
+    <p class="err" id="pwErr" hidden></p>
+    <button class="btn dark" type="submit">Passwort speichern</button>
+  </form>
+</section>
+
+<div id="appView" hidden>
+  <div class="top">
+    <h1>Website bearbeiten</h1>
+    <div class="actions">
+      <a class="btn small" href="../" target="_blank" rel="noopener">Website ansehen</a>
+      <button class="btn small" id="logout" type="button">Abmelden</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+
+  <div id="editor" class="editor" hidden>
+    <div class="ebar">
+      <div class="group">
+        <button class="btn small" id="undoBtn" type="button" disabled title="Rückgängig (Strg/⌘ + Z)">↶ Rückgängig</button>
+        <button class="btn small" id="redoBtn" type="button" disabled title="Wiederholen (Strg/⌘ + Umschalt + Z)">↷ Wiederholen</button>
+      </div>
+      <span class="status" id="status"></span>
+      <div class="group">
+        <button class="btn small" id="historyBtn" type="button">Verlauf</button>
+        <button class="btn small" id="saveBtn" type="button">Speichern</button>
+        <button class="btn small danger" id="discardBtn" type="button">Änderungen verwerfen</button>
+        <button class="btn small dark" id="publishBtn" type="button">Veröffentlichen</button>
+      </div>
+    </div>
+    <div class="ecols">
+      <aside class="tree" id="tree" aria-label="Aufbau der Seite"></aside>
+      <section class="canvas" aria-label="Vorschau">
+        <div class="vp">
+          <span class="hint">Vorschau. Klicken Sie auf ein Element, um es zu bearbeiten.</span>
+          <div class="group">
+            <button class="btn small" type="button" data-vp="desktop" aria-pressed="true">Computer</button>
+            <button class="btn small" type="button" data-vp="mobile" aria-pressed="false">Handy</button>
+          </div>
+        </div>
+        <div class="frame-wrap"><iframe id="frame" title="Vorschau der Website" src="../?preview=1"></iframe></div>
+      </section>
+      <aside class="props" id="props"></aside>
+    </div>
+  </div>
+
+  <main id="main"></main>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(() => {
+  const SB_URL = 'https://tpzrmnifxafmbumyxebv.supabase.co';
+  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwenJtbmlmeGFmbWJ1bXl4ZWJ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMTcxMDksImV4cCI6MjExMTc5MzEwOX0.KQBpEBvbwXRcYqTOEBvL_sQMqbQxuuO9kMMkjGJQ-x8';
+  // Kommt man über die Einladung oder einen Passwort-Link, steht der Typ im Link (vor dem Start des Clients lesen)
+  const linkType = new URLSearchParams(location.hash.replace(/^#/, '')).get('type');
+  let needsPassword = linkType === 'invite' || linkType === 'recovery';
+  const sb = supabase.createClient(SB_URL, SB_KEY);
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const SERIES = [['nda', 'Nicht die Antwort'], ['wwsn', 'Wer wir sind'], ['fa', 'Frühe Arbeiten']];
+  const seriesName = k => (SERIES.find(s => s[0] === k) || [])[1] || '';
+
+  // Listen (Werke, Ausstellungen, Presse): welche Felder es gibt
+  const TABLES = {
+    works: {
+      label: 'Werke', newLabel: 'Neues Werk',
+      fields: [
+        { k: 'title', label: 'Titel', type: 'text', required: true },
+        { k: 'series', label: 'Serie', type: 'select', options: SERIES },
+        { k: 'year_text', label: 'Entstanden (z. B. 11/2026)', type: 'text' },
+        { k: 'width_cm', label: 'Breite in cm', type: 'number', required: true },
+        { k: 'height_cm', label: 'Höhe in cm', type: 'number', required: true },
+        { k: 'price_eur', label: 'Preis in Euro (leer lassen = auf Anfrage)', type: 'number' },
+        { k: 'sold', label: 'Verkauft', type: 'check' },
+        { k: 'subtitle', label: 'Untertitel (optional, sonst Serienname)', type: 'text' },
+        { k: 'image_url', label: 'Bild', type: 'image' },
+        { k: 'description', label: 'Werktext (Absätze mit einer Leerzeile trennen)', type: 'textarea' },
+        { k: 'detail_images', label: 'Detailfotos', type: 'imagelist' },
+        { k: 'visible', label: 'Auf der Website zeigen', type: 'check', def: true },
+      ],
+      title: r => r.title,
+      meta: r => `${seriesName(r.series)} · ${r.height_cm} × ${r.width_cm} cm (H × B)` +
+        (r.sold ? ' · verkauft' : (r.price_eur != null ? ` · ${r.price_eur} €` : ' · auf Anfrage')),
+      image: r => r.image_url,
+    },
+    exhibitions: {
+      label: 'Ausstellungen', newLabel: 'Neue Ausstellung',
+      fields: [
+        { k: 'period', label: 'Zeitraum (z. B. 12.03. – 30.04.2027)', type: 'text', required: true },
+        { k: 'title', label: 'Ort / Titel der Ausstellung', type: 'text', required: true },
+        { k: 'note', label: 'Zusatz (z. B. Ausstellung oder Infos folgen)', type: 'text' },
+        { k: 'visible', label: 'Auf der Website zeigen', type: 'check', def: true },
+      ],
+      title: r => r.title,
+      meta: r => r.period,
+      image: () => null,
+    },
+    press: {
+      label: 'Presse', newLabel: 'Neue Presse',
+      fields: [
+        { k: 'image_url', label: 'Bild (optional)', type: 'image' },
+        { k: 'quote', label: 'Text (z. B. Titel des Artikels oder Beschreibung)', type: 'textarea', required: true },
+        { k: 'source', label: 'Quelle (z. B. Westfälische Nachrichten, Kulturteil)', type: 'text', required: true },
+        { k: 'published_on', label: 'Datum (z. B. 20.06.2026)', type: 'text' },
+        { k: 'visible', label: 'Auf der Website zeigen', type: 'check', def: true },
+      ],
+      title: r => r.source,
+      meta: r => r.published_on || '',
+      image: r => r.image_url,
+    },
+  };
+
+  // Bausteine der Seite
+  const BLOCK_TYPES = {
+    eyebrow: { label: 'Kleine Zeile', def: { text: 'Neue Zeile' } },
+    heading: { label: 'Überschrift', def: { text: 'Neue Überschrift', level: '2' } },
+    text: { label: 'Textabsatz', def: { text: 'Ihr Text hier. Absätze trennen Sie mit einer Leerzeile.', size: 'normal' } },
+    quote: { label: 'Zitat', def: { text: '„Ihr Zitat.“' } },
+    image: { label: 'Bild', def: { src: '', alt: '', ratio: '4/5', caption: '' } },
+    buttons: { label: 'Schaltflächen', def: { items: [{ label: 'Mehr erfahren', href: '#kontakt', style: 'primary' }] } },
+    stats: { label: 'Kennzahlen', def: { items: [{ label: 'Kennzahl', value: '0' }] } },
+    info: { label: 'Kontaktliste', def: { items: [{ label: 'E-Mail', value: 'name@example.de', href: 'mailto:name@example.de' }] } },
+    dates: { label: 'Ausstellungsliste', def: {}, hint: 'Der Inhalt kommt aus dem Reiter „Ausstellungen“.' },
+    press: { label: 'Presseliste', def: {}, hint: 'Der Inhalt kommt aus dem Reiter „Presse“.' },
+    works: { label: 'Werke-Raster', def: { filters: true }, hint: 'Die Werke kommen aus dem Reiter „Werke“.' },
+    spacer: { label: 'Abstand', def: { size: 'mittel' } },
+  };
+  const BTN_STYLES = [['primary', 'Schwarz gefüllt'], ['ghost', 'Nur Umriss'], ['light', 'Weiß (für dunkle Flächen)'], ['outline', 'Weiß umrandet (für dunkle Flächen)']];
+  const RATIOS = [['4/5', 'Hochformat 4:5'], ['1/1', 'Quadrat'], ['4/3', 'Querformat 4:3'], ['auto', 'Originalgröße']];
+  const SEC_BG = [['hell', 'Weiß'], ['grau', 'Hellgrau'], ['dunkel', 'Dunkel']];
+  const SEC_SP = [['gross', 'Groß'], ['mittel', 'Mittel'], ['klein', 'Klein'], ['nur-oben', 'Nur oben'], ['keiner', 'Kein Abstand']];
+  const ROW_PRESETS = [['1', 'Eine Spalte', [1]], ['2', 'Zwei Spalten, gleich breit', [1, 1]], ['2t', 'Zwei Spalten, links breiter', [1.2, 0.8]], ['2b', 'Zwei Spalten, rechts breiter', [0.8, 1.2]]];
+  const ITEM_DEFAULT = {
+    buttons: { label: 'Neuer Button', href: '#kontakt', style: 'ghost' },
+    stats: { label: 'Neu', value: '0' },
+    info: { label: 'Neu', value: 'Eintrag', href: '' },
+  };
+  const SECTION_TEMPLATES = [
+    ['text', 'Textabschnitt (eine Spalte)'],
+    ['bild', 'Bild und Text (zwei Spalten)'],
+    ['dunkel', 'Dunkler Abschnitt'],
+    ['werke', 'Werke-Raster'],
+    ['leer', 'Leerer Abschnitt'],
+  ];
+
+  const uid = p => p + Math.random().toString(36).slice(2, 8);
+  const mkBlock = (type, props) => ({ id: uid('b'), type, props: clone(props ?? BLOCK_TYPES[type].def) });
+  const mkCol = (w, blocks = []) => ({ id: uid('c'), w, blocks });
+  const mkRow = (weights, perCol = []) => ({ id: uid('r'), cols: weights.map((w, i) => mkCol(w, perCol[i] || [])) });
+  const mkSec = (bg, spacing, rows, menu = '') => ({ id: uid('s'), bg, spacing, menu, rows });
+  const TEMPLATE = {
+    text: () => mkSec('hell', 'mittel', [mkRow([1], [[mkBlock('eyebrow', { text: 'Neue Zeile' }), mkBlock('heading', { text: 'Neue Überschrift', level: '2' }), mkBlock('text')]])]),
+    bild: () => mkSec('hell', 'mittel', [mkRow([1, 1], [[mkBlock('image')], [mkBlock('eyebrow', { text: 'Neue Zeile' }), mkBlock('heading', { text: 'Neue Überschrift', level: '2' }), mkBlock('text')]])]),
+    dunkel: () => mkSec('dunkel', 'mittel', [mkRow([1], [[mkBlock('eyebrow', { text: 'Neue Zeile' }), mkBlock('heading', { text: 'Neue Überschrift', level: '2' }), mkBlock('text', { text: 'Ihr Text hier.', size: 'normal' }), mkBlock('buttons', { items: [{ label: 'Kontakt aufnehmen', href: '#kontakt', style: 'light' }] })]])]),
+    werke: () => mkSec('hell', 'mittel', [mkRow([1], [[mkBlock('eyebrow', { text: 'Werke' }), mkBlock('heading', { text: 'Werke', level: '2' }), mkBlock('works')]])]),
+    leer: () => mkSec('hell', 'mittel', [mkRow([1], [[]])]),
+  };
+
+  let tab = 'seite';
+  let rowsCache = [];
+
+  // Zustand der Seitengestaltung
+  let LAYOUT = null;       // Entwurf im Speicher
+  let LIVE_AT = null;      // Zeitpunkt der letzten Veröffentlichung
+  let SEL = null;          // ausgewähltes Element (id) oder '__site'
+  let frameReady = false;
+  let saveTimer = null;
+  let dragId = null;
+  let DRAFT_AT = null;
+  // Rückgängig: Verlauf der Entwurfsstände im Speicher
+  let undoStack = [], redoStack = [], committedJson = null, lastGroup = null, lastGroupAt = 0;
+  const MAX_HISTORY = 100;
+
+  // ---------- Hilfen ----------
+  function toast(msg, isErr) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isErr ? ' err' : '');
+    t.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => { t.hidden = true; }, 3800);
+  }
+  function fail(err) {
+    console.error(err);
+    toast('Das hat leider nicht geklappt: ' + (err && err.message ? err.message : err), true);
+  }
+
+  // Bild verkleinern (max. 1800 px) und als JPEG hochladen
+  async function shrink(file) {
+    const bmp = await createImageBitmap(file);
+    const s = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * s);
+    c.height = Math.round(bmp.height * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    return new Promise((res, rej) => c.toBlob(b => (b ? res(b) : rej(new Error('Das Bild konnte nicht gelesen werden'))), 'image/jpeg', 0.86));
+  }
+  async function uploadImage(file) {
+    const blob = await shrink(file);
+    const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+    const { error } = await sb.storage.from('images').upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+    if (error) throw error;
+    return sb.storage.from('images').getPublicUrl(path).data.publicUrl;
+  }
+  // Bild auswählen, hochladen, Adresse an cb übergeben
+  function pickImage(cb) {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = async () => {
+      const file = input.files[0];
+      if (!file) return;
+      toast('Das Bild wird hochgeladen …');
+      try {
+        cb(await uploadImage(file));
+        toast('Bild hochgeladen.');
+      } catch (err) {
+        fail(err);
+      }
+    };
+    input.click();
+  }
+  // Bild für ein Listen-Formular auswählen (Speichern muss danach noch geklickt werden)
+  function handleUpload(btn) {
+    const key = btn.dataset.upload;
+    const form = btn.closest('form');
+    pickImage(url => {
+      form.elements[key].value = url;
+      const prev = form.querySelector(`[data-prev="${key}"]`);
+      prev.src = url;
+      prev.hidden = false;
+      toast('Bild hochgeladen. Bitte unten auf „Speichern“ klicken.');
+    });
+  }
+
+  // ---------- Anmeldung ----------
+  function showLogin() {
+    $('#appView').hidden = true;
+    $('#pwView').hidden = true;
+    $('#loginView').hidden = false;
+  }
+  function showSetPassword() {
+    $('#appView').hidden = true;
+    $('#loginView').hidden = true;
+    $('#pwView').hidden = false;
+  }
+  function showApp() {
+    $('#loginView').hidden = true;
+    $('#pwView').hidden = true;
+    $('#appView').hidden = false;
+    showTab(tab);
+  }
+
+  // Passwort festlegen (nach Einladung oder Passwort-Link)
+  $('#pwForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('#pwErr');
+    err.hidden = true;
+    const p1 = $('#pw1').value;
+    if (p1 !== $('#pw2').value) {
+      err.textContent = 'Die beiden Passwörter sind nicht gleich.';
+      err.hidden = false;
+      return;
+    }
+    const { error } = await sb.auth.updateUser({ password: p1 });
+    if (error) {
+      err.textContent = 'Das Passwort konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.';
+      err.hidden = false;
+      return;
+    }
+    needsPassword = false;
+    $('#pw1').value = '';
+    $('#pw2').value = '';
+    history.replaceState(null, '', location.pathname);
+    toast('Passwort gespeichert. Willkommen!');
+    showApp();
+  });
+
+  // Passwort vergessen: E-Mail mit Link schicken
+  $('#forgot').addEventListener('click', async () => {
+    const email = $('#email').value.trim();
+    if (!email) {
+      toast('Bitte zuerst Ihre E-Mail-Adresse eintragen.', true);
+      $('#email').focus();
+      return;
+    }
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/admin/' });
+    if (error) return fail(error);
+    toast('Wenn die Adresse bekannt ist, haben Sie jetzt eine E-Mail mit einem Link zum Zurücksetzen erhalten.');
+  });
+
+  $('#loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('#loginErr');
+    err.hidden = true;
+    const { error } = await sb.auth.signInWithPassword({ email: $('#email').value.trim(), password: $('#pw').value });
+    if (error) {
+      err.textContent = 'E-Mail oder Passwort stimmen nicht. Bitte noch einmal versuchen.';
+      err.hidden = false;
+      return;
+    }
+    $('#pw').value = '';
+    showApp();
+  });
+  $('#logout').addEventListener('click', async () => {
+    await sb.auth.signOut();
+    LAYOUT = null;
+    showLogin();
+  });
+
+  // ---------- Reiter ----------
+  const TAB_NAMES = { seite: 'Seite gestalten', works: 'Werke', exhibitions: 'Ausstellungen', press: 'Presse' };
+  function renderTabs() {
+    $('#tabs').innerHTML = Object.entries(TAB_NAMES).map(([k, v]) =>
+      `<button class="btn small ${k === tab ? 'dark' : ''}" type="button" data-tab="${k}">${v}</button>`).join('');
+  }
+  $('#tabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-tab]');
+    if (b) showTab(b.dataset.tab);
+  });
+  function showTab(t) {
+    tab = t;
+    renderTabs();
+    if (t === 'seite') {
+      $('#main').hidden = true;
+      $('#editor').hidden = false;
+      if (LAYOUT) { renderTree(); renderProps(); }
+      else loadEditor();
+      return;
+    }
+    $('#editor').hidden = true;
+    $('#main').hidden = false;
+    renderList();
+  }
+
+  // ---------- Listen (Werke, Ausstellungen, Presse) ----------
+  async function renderList() {
+    const cfg = TABLES[tab];
+    $('#main').innerHTML = '<p class="empty">Lade …</p>';
+    const { data, error } = await sb.from(tab).select('*').order('sort_order', { ascending: true });
+    if (error) return fail(error);
+    rowsCache = data;
+    const items = data.map((r, i) => {
+      const img = cfg.image(r);
+      return `
+      <div class="item">
+        ${img ? `<img class="thumb" src="${esc(img)}" alt="">` : '<div class="thumb"></div>'}
+        <div class="info">
+          <div class="name">${esc(cfg.title(r))}${r.visible === false ? '<span class="tag">ausgeblendet</span>' : ''}</div>
+          <div class="meta">${esc(cfg.meta(r))}</div>
+        </div>
+        <div class="arrows">
+          <button class="btn small icon" type="button" data-up="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Nach oben">↑</button>
+          <button class="btn small icon" type="button" data-down="${i}" ${i === data.length - 1 ? 'disabled' : ''} aria-label="Nach unten">↓</button>
+        </div>
+        <button class="btn small dark" type="button" data-edit="${esc(r.id)}">Bearbeiten</button>
+      </div>`;
+    }).join('');
+    $('#main').innerHTML = `
+      <div class="head"><h2>${cfg.label} (${data.length})</h2><button class="btn dark" type="button" data-new>+ ${cfg.newLabel}</button></div>
+      ${items || '<p class="empty">Noch keine Einträge. Mit „+ ' + cfg.newLabel + '“ legen Sie den ersten an.</p>'}`;
+  }
+
+  async function move(i, dir) {
+    const j = i + dir;
+    if (j < 0 || j >= rowsCache.length) return;
+    const arr = rowsCache.slice();
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+    const changes = arr.map((r, idx) => ({ r, n: idx + 1 })).filter(x => x.r.sort_order !== x.n);
+    const results = await Promise.all(changes.map(x => sb.from(tab).update({ sort_order: x.n }).eq('id', x.r.id)));
+    const bad = results.find(x => x.error);
+    if (bad) return fail(bad.error);
+    renderList();
+  }
+
+  // ---------- Formular für ein Werk, eine Ausstellung oder Presse ----------
+  // Liste von Bildern (Detailfotos): Vorschau mit „Entfernen“ je Bild
+  function listThumbs(k, list) {
+    return list.map((u, i) => `<div style="width:76px"><img src="${esc(u)}" alt="" style="width:76px;height:76px;object-fit:cover;display:block"><button type="button" class="btn small" data-rmimg="${k}" data-idx="${i}" style="margin-top:4px;width:100%">Entfernen</button></div>`).join('');
+  }
+  function fieldHtml(f, val) {
+    const id = 'f-' + f.k;
+    if (f.type === 'imagelist') {
+      const list = Array.isArray(val) ? val : [];
+      return `<div class="field">
+        <label>${esc(f.label)}</label>
+        <input type="hidden" name="${f.k}" value="${esc(JSON.stringify(list))}">
+        <div data-list="${f.k}" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">${listThumbs(f.k, list)}</div>
+        <div><button class="btn small" type="button" data-addlist="${f.k}">Detailfoto hinzufügen</button></div>
+      </div>`;
+    }
+    if (f.type === 'check') {
+      return `<div class="field check"><input id="${id}" name="${f.k}" type="checkbox" ${val ? 'checked' : ''}><label for="${id}">${esc(f.label)}</label></div>`;
+    }
+    if (f.type === 'image') {
+      return `<div class="field">
+        <label>${esc(f.label)}</label>
+        <img class="preview" data-prev="${f.k}" src="${esc(val || '')}" alt="" ${val ? '' : 'hidden'}>
+        <input type="hidden" name="${f.k}" value="${esc(val || '')}">
+        <div><button class="btn small" type="button" data-upload="${f.k}">${val ? 'Bild austauschen' : 'Bild auswählen'}</button></div>
+      </div>`;
+    }
+    if (f.type === 'select') {
+      return `<div class="field"><label for="${id}">${esc(f.label)}</label>
+        <select id="${id}" name="${f.k}">${f.options.map(([k, v]) => `<option value="${k}" ${k === val ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>`;
+    }
+    if (f.type === 'textarea') {
+      return `<div class="field"><label for="${id}">${esc(f.label)}</label><textarea id="${id}" name="${f.k}">${esc(val)}</textarea></div>`;
+    }
+    const type = f.type === 'number' ? 'number' : 'text';
+    const inputmode = f.type === 'number' ? ' inputmode="decimal"' : '';
+    return `<div class="field"><label for="${id}">${esc(f.label)}</label><input id="${id}" name="${f.k}" type="${type}"${inputmode} value="${esc(val ?? '')}"></div>`;
+  }
+
+  function openForm(row) {
+    const cfg = TABLES[tab];
+    const fields = cfg.fields.map(f => {
+      const val = row ? row[f.k] : (f.def !== undefined ? f.def : (f.type === 'check' ? false : (f.type === 'select' ? f.options[0][0] : null)));
+      return fieldHtml(f, val);
+    }).join('');
+    const dlg = document.createElement('div');
+    dlg.className = 'dialog';
+    dlg.innerHTML = `
+      <form class="panel" id="editForm">
+        <h2 style="margin-bottom:18px">${row ? 'Bearbeiten' : cfg.newLabel}</h2>
+        ${fields}
+        <div class="bar">
+          <div class="group"><button class="btn dark" type="submit">Speichern</button><button class="btn" type="button" data-cancel>Abbrechen</button></div>
+          ${row ? '<div class="group"><button class="btn danger" type="button" data-delete>Löschen</button></div>' : ''}
+        </div>
+      </form>`;
+    document.body.appendChild(dlg);
+    const form = dlg.querySelector('form');
+    const close = () => dlg.remove();
+
+    dlg.addEventListener('click', async e => {
+      if (e.target === dlg || e.target.closest('[data-cancel]')) return close();
+      const up = e.target.closest('[data-upload]');
+      if (up) return handleUpload(up);
+      const addL = e.target.closest('[data-addlist]');
+      if (addL) {
+        const k = addL.dataset.addlist;
+        return pickImage(url => {
+          const inp = form.elements[k];
+          const arr = JSON.parse(inp.value || '[]');
+          arr.push(url);
+          inp.value = JSON.stringify(arr);
+          form.querySelector(`[data-list="${k}"]`).innerHTML = listThumbs(k, arr);
+          toast('Foto hinzugefügt. Bitte unten auf „Speichern“ klicken.');
+        });
+      }
+      const rm = e.target.closest('[data-rmimg]');
+      if (rm) {
+        const k = rm.dataset.rmimg;
+        const inp = form.elements[k];
+        const arr = JSON.parse(inp.value || '[]');
+        arr.splice(Number(rm.dataset.idx), 1);
+        inp.value = JSON.stringify(arr);
+        form.querySelector(`[data-list="${k}"]`).innerHTML = listThumbs(k, arr);
+        return;
+      }
+      if (e.target.closest('[data-delete]')) {
+        if (!confirm('Diesen Eintrag wirklich löschen? Das lässt sich nicht rückgängig machen.')) return;
+        const { error } = await sb.from(tab).delete().eq('id', row.id);
+        if (error) return fail(error);
+        close();
+        toast('Eintrag gelöscht.');
+        renderList();
+      }
+    });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const payload = {};
+      for (const f of cfg.fields) {
+        const el = form.elements[f.k];
+        if (f.type === 'check') payload[f.k] = el.checked;
+        else if (f.type === 'number') payload[f.k] = el.value.trim() === '' ? null : Number(el.value.replace(',', '.'));
+        else if (f.type === 'imagelist') payload[f.k] = JSON.parse(el.value || '[]');
+        else if (f.type === 'image') payload[f.k] = el.value || null;
+        else payload[f.k] = el.value.trim() || null;
+        if (f.required && (payload[f.k] === null || payload[f.k] === '' || Number.isNaN(payload[f.k]))) {
+          toast(`Bitte ausfüllen: ${f.label}`, true);
+          el.focus();
+          return;
+        }
+      }
+      let res;
+      if (row) {
+        res = await sb.from(tab).update(payload).eq('id', row.id);
+      } else {
+        const max = rowsCache.reduce((m, r) => Math.max(m, r.sort_order || 0), 0);
+        payload.sort_order = max + 1;
+        res = await sb.from(tab).insert(payload);
+      }
+      if (res.error) return fail(res.error);
+      close();
+      toast('Gespeichert. Die Website ist jetzt aktualisiert.');
+      renderList();
+    });
+  }
+
+  $('#main').addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.hasAttribute('data-new')) return openForm(null);
+    if (t.dataset.edit) return openForm(rowsCache.find(r => r.id === t.dataset.edit));
+    if (t.dataset.up != null) return move(Number(t.dataset.up), -1);
+    if (t.dataset.down != null) return move(Number(t.dataset.down), 1);
+  });
+
+  // ---------- Seite gestalten: Speichern ----------
+  function setStatus(text, isErr) {
+    const s = $('#status');
+    s.textContent = text;
+    s.className = 'status' + (isErr ? ' err' : '');
+  }
+  const fmtTime = iso => new Date(iso).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
+  function statusIdle() {
+    setStatus(LIVE_AT ? `Veröffentlicht am ${fmtTime(LIVE_AT)}` : 'Noch nicht veröffentlicht');
+  }
+
+  // Automatisch: der Entwurf wird nach kurzer Pause gesichert (ohne Eintrag im Verlauf)
+  function scheduleSave() {
+    if (!LAYOUT) return;
+    setStatus('Änderungen werden gespeichert …');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => saveDraft(false), 800);
+  }
+  // Entwurf sichern; mit asVersion zusätzlich ein Eintrag im Verlauf (Button „Speichern“)
+  async function saveDraft(asVersion) {
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    if (!LAYOUT) return false;
+    const now = new Date().toISOString();
+    const { error } = await sb.from('site_layout').upsert({ key: 'draft', layout: LAYOUT, updated_at: now }, { onConflict: 'key' });
+    if (error) {
+      setStatus('Nicht gespeichert. Bitte Verbindung prüfen.', true);
+      fail(error);
+      return false;
+    }
+    if (asVersion) {
+      const { error: verr } = await sb.from('site_layout_versions').insert({ kind: 'Gespeichert', layout: LAYOUT });
+      if (verr) {
+        setStatus('Nicht im Verlauf festgehalten.', true);
+        fail(verr);
+        return false;
+      }
+    }
+    DRAFT_AT = now;
+    if (asVersion) setStatus(`Gespeichert um ${fmtTime(now)} · steht im Verlauf`);
+    else setStatus(LIVE_AT ? `Entwurf gespeichert · veröffentlicht am ${fmtTime(LIVE_AT)}` : 'Entwurf gespeichert · noch nicht veröffentlicht');
+    return true;
+  }
+  async function saveNow() {
+    const ok = await saveDraft(true);
+    if (ok) toast('Gespeichert. Der Stand steht im Verlauf.');
+  }
+
+  // ---------- Rückgängig und Wiederholen ----------
+  function resetHistory() {
+    undoStack = [];
+    redoStack = [];
+    committedJson = LAYOUT ? JSON.stringify(LAYOUT) : null;
+    lastGroup = null;
+    updateHistButtons();
+  }
+  // Nach einer Änderung: den vorherigen Stand merken. Mehrere Tastenanschläge im selben Feld zählen als ein Schritt.
+  function recordChange(group) {
+    const now = JSON.stringify(LAYOUT);
+    if (now === committedJson) return;
+    const grouped = group && group === lastGroup && Date.now() - lastGroupAt < 1500;
+    if (!grouped) {
+      undoStack.push(committedJson);
+      if (undoStack.length > MAX_HISTORY) undoStack.shift();
+    }
+    redoStack = [];
+    committedJson = now;
+    lastGroup = group || null;
+    lastGroupAt = Date.now();
+    updateHistButtons();
+  }
+  function applyJson(json) {
+    LAYOUT = JSON.parse(json);
+    committedJson = json;
+    lastGroup = null;
+    if (SEL && SEL !== '__site' && !locate(SEL)) SEL = null;
+    renderTree();
+    renderProps();
+    postLayout();
+    sendHighlight(false);
+    scheduleSave();
+    updateHistButtons();
+  }
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(committedJson);
+    applyJson(undoStack.pop());
+  }
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(committedJson);
+    applyJson(redoStack.pop());
+  }
+  function updateHistButtons() {
+    const u = $('#undoBtn'), r = $('#redoBtn');
+    if (u) u.disabled = !undoStack.length;
+    if (r) r.disabled = !redoStack.length;
+  }
+  document.addEventListener('keydown', e => {
+    if (!LAYOUT || $('#editor').hidden) return;
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z') return;
+    e.preventDefault();
+    if (e.shiftKey) redo(); else undo();
+  });
+
+  // ---------- Verlauf ----------
+  async function openHistory() {
+    const { data, error } = await sb.from('site_layout_versions').select('id,kind,created_at,layout').order('id', { ascending: false }).limit(60);
+    if (error) return fail(error);
+    const dlg = document.createElement('div');
+    dlg.className = 'dialog';
+    dlg.innerHTML = `
+      <div class="panel" role="dialog" aria-label="Verlauf">
+        <h2 style="margin-bottom:8px">Verlauf</h2>
+        <p class="hint" style="margin-bottom:14px">Jede Speicherung und jede Veröffentlichung wird hier festgehalten. „Wiederherstellen“ lädt einen früheren Stand in den Entwurf. Dort können Sie ihn prüfen und anschließend veröffentlichen. Nichts geht verloren: Auch der bisherige Stand bleibt im Verlauf.</p>
+        <div class="hist">${data.length ? data.map(v => `
+          <div class="hist-row">
+            <div><strong>${esc(v.kind)}</strong><br><small>${esc(fmtTime(v.created_at))}</small></div>
+            <button class="btn small" type="button" data-restore="${v.id}">Wiederherstellen</button>
+          </div>`).join('') : '<p class="empty">Noch kein Verlauf.</p>'}</div>
+        <div class="bar"><div class="group"><button class="btn" type="button" data-close>Schließen</button></div></div>
+      </div>`;
+    document.body.appendChild(dlg);
+    const close = () => dlg.remove();
+    dlg.addEventListener('click', e => {
+      if (e.target === dlg || e.target.closest('[data-close]')) return close();
+      const b = e.target.closest('[data-restore]');
+      if (!b) return;
+      const v = data.find(x => String(x.id) === b.dataset.restore);
+      if (!v) return;
+      close();
+      restoreLayout(v.layout, v.kind, v.created_at);
+    });
+  }
+  function restoreLayout(layout, kind, at) {
+    LAYOUT = clone(layout);
+    SEL = null;
+    recordChange(null);
+    renderTree();
+    renderProps();
+    postLayout();
+    sendHighlight(false);
+    scheduleSave();
+    updateHistButtons();
+    toast(`Stand „${kind}“ vom ${fmtTime(at)} geladen. Zum Veröffentlichen bitte „Veröffentlichen“ klicken.`);
+  }
+  async function publish() {
+    if (!LAYOUT) return;
+    if (!confirm('Die Website wird jetzt mit dem Stand der Vorschau aktualisiert. Fortfahren?')) return;
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    const now = new Date().toISOString();
+    const { error } = await sb.from('site_layout').upsert([
+      { key: 'draft', layout: LAYOUT, updated_at: now },
+      { key: 'live', layout: LAYOUT, updated_at: now },
+    ], { onConflict: 'key' });
+    if (error) {
+      setStatus('Nicht veröffentlicht. Bitte noch einmal versuchen.', true);
+      return fail(error);
+    }
+    LIVE_AT = now;
+    DRAFT_AT = now;
+    const { error: verr } = await sb.from('site_layout_versions').insert({ kind: 'Veröffentlicht', layout: LAYOUT });
+    setStatus(`Veröffentlicht am ${fmtTime(now)}`);
+    if (verr) return fail(verr);
+    toast('Die Website ist jetzt aktualisiert.');
+  }
+  async function discard() {
+    if (!confirm('Alle Änderungen seit der letzten Veröffentlichung verwerfen? Die Vorschau zeigt dann wieder die veröffentlichte Seite.')) return;
+    const { data, error } = await sb.from('site_layout').select('layout').eq('key', 'live').maybeSingle();
+    if (error) return fail(error);
+    if (!data) return toast('Es gibt noch keinen veröffentlichten Stand.', true);
+    LAYOUT = clone(data.layout);
+    SEL = null;
+    recordChange(null);
+    renderTree();
+    renderProps();
+    postLayout();
+    sendHighlight(false);
+    scheduleSave();
+    updateHistButtons();
+    toast('Die Änderungen wurden verworfen. Mit „Rückgängig“ holen Sie sie zurück.');
+  }
+  $('#undoBtn').addEventListener('click', undo);
+  $('#redoBtn').addEventListener('click', redo);
+  $('#saveBtn').addEventListener('click', saveNow);
+  $('#historyBtn').addEventListener('click', openHistory);
+  $('#publishBtn').addEventListener('click', publish);
+  $('#discardBtn').addEventListener('click', discard);
+  window.addEventListener('beforeunload', e => {
+    if (saveTimer) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  async function loadEditor() {
+    setStatus('Lade …');
+    const { data, error } = await sb.from('site_layout').select('key,layout,updated_at');
+    if (error) return fail(error);
+    const draft = data.find(r => r.key === 'draft');
+    const live = data.find(r => r.key === 'live');
+    if (!draft && !live) {
+      setStatus('Die Seite konnte nicht geladen werden.', true);
+      return;
+    }
+    LAYOUT = clone((draft || live).layout);
+    LIVE_AT = live ? live.updated_at : null;
+    resetHistory();
+    SEL = null;
+    statusIdle();
+    renderTree();
+    renderProps();
+    postLayout();
+  }
+
+  // ---------- Aufbau: Suchen und Ändern ----------
+  // Findet ein Element (Abschnitt, Zeile, Spalte oder Baustein) mit seiner Liste und Position
+  function locate(id) {
+    if (!LAYOUT || !id) return null;
+    for (const s of LAYOUT.sections) {
+      if (s.id === id) return { kind: 'section', ent: s, list: LAYOUT.sections, idx: LAYOUT.sections.indexOf(s) };
+      for (const r of s.rows) {
+        if (r.id === id) return { kind: 'row', ent: r, s, list: s.rows, idx: s.rows.indexOf(r) };
+        for (const c of r.cols) {
+          if (c.id === id) return { kind: 'col', ent: c, s, r, list: r.cols, idx: r.cols.indexOf(c) };
+          const bi = c.blocks.findIndex(b => b.id === id);
+          if (bi >= 0) return { kind: 'block', ent: c.blocks[bi], s, r, c, list: c.blocks, idx: bi };
+        }
+      }
+    }
+    return null;
+  }
+  const entityOf = id => (id === '__site' ? LAYOUT.site : (locate(id) || {}).ent);
+  function setPath(obj, path, val) {
+    const keys = path.split('.');
+    let o = obj;
+    for (let i = 0; i < keys.length - 1; i++) o = o[keys[i]];
+    o[keys[keys.length - 1]] = val;
+  }
+  function getPath(obj, path) {
+    return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  }
+
+  // Ein Element auswählen; scroll: die Vorschau springt zum Element
+  function select(id, scroll) {
+    SEL = id || null;
+    renderTree();
+    renderProps();
+    sendHighlight(scroll);
+  }
+  // Nach jeder Änderung: Liste, Vorschau und Speichern aktualisieren
+  function changed(rerenderProps, group) {
+    recordChange(group);
+    renderTree();
+    if (rerenderProps) renderProps();
+    postLayout();
+    scheduleSave();
+    updateHistButtons();
+  }
+  function postLayout() {
+    if (!frameReady || !LAYOUT) return;
+    $('#frame').contentWindow.postMessage({ type: 'layout', layout: LAYOUT }, location.origin);
+  }
+  function sendHighlight(scroll) {
+    if (!frameReady) return;
+    $('#frame').contentWindow.postMessage({ type: 'highlight', id: SEL, scroll: !!scroll }, location.origin);
+  }
+
+  function moveInList(id, dir) {
+    const loc = locate(id);
+    if (!loc) return;
+    const j = loc.idx + dir;
+    if (j < 0 || j >= loc.list.length) return;
+    const L = loc.list;
+    [L[loc.idx], L[j]] = [L[j], L[loc.idx]];
+    changed(true);
+  }
+  function removeEntity(id) {
+    const loc = locate(id);
+    if (!loc) return;
+    const n = loc.kind === 'section' ? loc.ent.rows.reduce((m, r) => m + r.cols.reduce((k, c) => k + c.blocks.length, 0), 0)
+      : loc.kind === 'row' ? loc.ent.cols.reduce((k, c) => k + c.blocks.length, 0)
+      : loc.kind === 'block' ? 0 : 0;
+    const what = { section: 'Abschnitt', row: 'Zeile', block: 'Element' }[loc.kind];
+    if (!confirm(`${what} wirklich löschen?${n ? ` Darin sind ${n} Element(e), die ebenfalls entfernt werden.` : ''}`)) return;
+    loc.list.splice(loc.idx, 1);
+    SEL = null;
+    changed(true);
+  }
+  function moveBlock(srcId, colId, beforeId) {
+    if (srcId === beforeId) return;
+    const src = locate(srcId);
+    const dst = locate(colId);
+    if (!src || !dst || src.kind !== 'block' || dst.kind !== 'col') return;
+    const [b] = src.list.splice(src.idx, 1);
+    const at = beforeId ? dst.ent.blocks.findIndex(x => x.id === beforeId) : -1;
+    if (at >= 0) dst.ent.blocks.splice(at, 0, b);
+    else dst.ent.blocks.push(b);
+    SEL = srcId;
+    changed(true);
+    sendHighlight(false);
+  }
+  function addBlock(colId, type) {
+    const loc = locate(colId);
+    if (!loc || loc.kind !== 'col' || !BLOCK_TYPES[type]) return;
+    const b = mkBlock(type);
+    loc.ent.blocks.push(b);
+    SEL = b.id;
+    changed(true);
+    sendHighlight(true);
+  }
+  function addRow(secId) {
+    const loc = locate(secId);
+    if (!loc || loc.kind !== 'section') return;
+    const r = mkRow([1], [[]]);
+    loc.ent.rows.push(r);
+    SEL = r.id;
+    changed(true);
+    sendHighlight(true);
+  }
+  function addSection(template) {
+    if (!TEMPLATE[template]) return;
+    const s = TEMPLATE[template]();
+    LAYOUT.sections.push(s);
+    SEL = s.id;
+    changed(true);
+    sendHighlight(true);
+  }
+  function setRowPreset(rowId, key) {
+    const loc = locate(rowId);
+    const preset = ROW_PRESETS.find(p => p[0] === key);
+    if (!loc || !preset) return;
+    const weights = preset[2];
+    const cols = loc.ent.cols;
+    while (cols.length > weights.length) {
+      const last = cols.pop();
+      cols[cols.length - 1].blocks.push(...last.blocks);
+    }
+    while (cols.length < weights.length) cols.push(mkCol(1));
+    cols.forEach((c, i) => { c.w = weights[i]; });
+    changed(true);
+  }
+  function currentPreset(r) {
+    const hit = ROW_PRESETS.find(p => p[2].length === r.cols.length && p[2].every((w, i) => Math.abs(w - r.cols[i].w) < 0.01));
+    return hit ? hit[0] : '';
+  }
+
+  // ---------- Aufbau: Anzeige ----------
+  const blockLabel = b => (BLOCK_TYPES[b.type] || { label: b.type }).label;
+  function blockSnippet(b) {
+    const p = b.props || {};
+    let t = p.text || p.caption || (p.items ? p.items.map(i => i.label).join(', ') : '') || '';
+    if (!t && b.type === 'image') t = p.src ? 'Bild gewählt' : 'noch kein Bild';
+    t = String(t).replace(/\s+/g, ' ').trim();
+    return t.length > 44 ? t.slice(0, 44) + '…' : t;
+  }
+  function sectionName(s) {
+    if (s.menu) return s.menu;
+    for (const r of s.rows) for (const c of r.cols) for (const b of c.blocks) {
+      if (b.type === 'heading' && b.props && b.props.text) return String(b.props.text).slice(0, 40);
+    }
+    return 'Abschnitt';
+  }
+  const bgLabel = v => (SEC_BG.find(x => x[0] === v) || [, ''])[1];
+  const spLabel = v => (SEC_SP.find(x => x[0] === v) || [, ''])[1];
+
+  function renderTree() {
+    if (!LAYOUT) return;
+    const typeOptions = Object.entries(BLOCK_TYPES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('');
+    const tplOptions = SECTION_TEMPLATES.map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+    const secs = LAYOUT.sections.map(s => `
+      <div class="t-sec${SEL === s.id ? ' sel' : ''}" data-sel="${esc(s.id)}">
+        <span class="t-name">${esc(sectionName(s))}</span>
+        <span class="t-meta">${esc(bgLabel(s.bg))} · Abstand ${esc(spLabel(s.spacing))}</span>
+        <div class="t-mv" style="flex-direction:row;gap:4px">
+          <button type="button" data-act="up" data-eid="${esc(s.id)}" aria-label="Abschnitt nach oben">↑</button>
+          <button type="button" data-act="down" data-eid="${esc(s.id)}" aria-label="Abschnitt nach unten">↓</button>
+        </div>
+      </div>
+      ${s.rows.map((r, ri) => `
+        <div class="t-row${SEL === r.id ? ' sel' : ''}" data-sel="${esc(r.id)}">Zeile ${ri + 1} · ${r.cols.length === 1 ? 'eine Spalte' : r.cols.length + ' Spalten'}</div>
+        ${r.cols.map((c, ci) => `
+          <div class="t-col${SEL === c.id ? ' sel' : ''}" data-sel="${esc(c.id)}" data-drop-col="${esc(c.id)}">
+            <div class="t-collabel">Spalte ${ci + 1}</div>
+            ${c.blocks.map(b => `
+              <div class="t-blk${SEL === b.id ? ' sel' : ''}" draggable="true" data-drag="${esc(b.id)}" data-drop-before="${esc(b.id)}" data-sel="${esc(b.id)}">
+                <span class="grip" aria-hidden="true">⠿</span>
+                <span class="t-txt">${esc(blockLabel(b))}<small>${esc(blockSnippet(b))}</small></span>
+              </div>`).join('')}
+            <select class="t-add" data-add-block="${esc(c.id)}" aria-label="Element hinzufügen"><option value="">+ Element hinzufügen</option>${typeOptions}</select>
+          </div>`).join('')}
+        `).join('')}
+      <div class="t-secbtns"><button class="btn small" type="button" data-act="addrow" data-eid="${esc(s.id)}">+ Zeile</button></div>`).join('');
+    $('#tree').innerHTML = `
+      <div class="t-site${SEL === '__site' || !SEL ? ' sel' : ''}" data-sel="__site">Seite: Kopfzeile und Fußzeile</div>
+      ${secs || '<p class="hint">Noch keine Abschnitte.</p>'}
+      <select class="t-add t-newsec" data-add-section aria-label="Abschnitt hinzufügen"><option value="">+ Abschnitt hinzufügen</option>${tplOptions}</select>`;
+  }
+
+  function renderProps() {
+    if (!LAYOUT) return;
+    const loc = SEL && SEL !== '__site' ? locate(SEL) : null;
+    let html;
+    if (!loc) html = siteHtml();
+    else if (loc.kind === 'section') html = sectionHtml(loc.ent);
+    else if (loc.kind === 'row') html = rowHtml(loc.ent);
+    else if (loc.kind === 'col') html = colHtml(loc.ent);
+    else html = blockHtml(loc.ent);
+    $('#props').innerHTML = html;
+  }
+
+  // Formularfelder für die Eigenschaften
+  const fInp = (eid, path, val, label, type = 'text') => `<div class="field"><label>${esc(label)}</label><input type="${type}" data-eid="${esc(eid)}" data-path="${esc(path)}" value="${esc(val ?? '')}"></div>`;
+  const fTa = (eid, path, val, label) => `<div class="field"><label>${esc(label)}</label><textarea data-eid="${esc(eid)}" data-path="${esc(path)}">${esc(val ?? '')}</textarea></div>`;
+  const fSel = (eid, path, val, options, label, rerender) => `<div class="field"><label>${esc(label)}</label><select data-eid="${esc(eid)}" data-path="${esc(path)}"${rerender ? ' data-rerender="1"' : ''}>${options.map(([k, v]) => `<option value="${esc(k)}" ${String(k) === String(val) ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>`;
+  const fChk = (eid, path, val, label) => `<div class="field check"><input type="checkbox" data-eid="${esc(eid)}" data-path="${esc(path)}" ${val ? 'checked' : ''} id="chk-${esc(path)}-${esc(eid)}"><label for="chk-${esc(path)}-${esc(eid)}">${esc(label)}</label></div>`;
+  const moveBtns = eid => `<div class="p-btns"><button class="btn small" type="button" data-act="up" data-eid="${esc(eid)}">↑ nach oben</button><button class="btn small" type="button" data-act="down" data-eid="${esc(eid)}">↓ nach unten</button></div>`;
+  const delBtn = (eid, label) => `<div class="p-btns"><button class="btn small danger" type="button" data-act="del" data-eid="${esc(eid)}">${esc(label)}</button></div>`;
+
+  function siteHtml() {
+    const s = LAYOUT.site || (LAYOUT.site = {});
+    const a = s.announce || (s.announce = {});
+    return `
+      <h3 class="p-title">Seite</h3>
+      <p class="hint">Klicken Sie links oder in der Vorschau auf einen Abschnitt oder ein Element, um es zu bearbeiten.</p>
+      <h4 class="p-sub">Ankündigung oben</h4>
+      ${fChk('__site', 'announce.visible', a.visible, 'Ankündigung anzeigen')}
+      ${fInp('__site', 'announce.text', a.text, 'Text')}
+      ${fInp('__site', 'announce.link_label', a.link_label, 'Link-Text')}
+      ${fInp('__site', 'announce.link_href', a.link_href, 'Link-Ziel (z. B. #ausstellungen)')}
+      <h4 class="p-sub">Kopfzeile</h4>
+      ${fInp('__site', 'brand', s.brand, 'Name')}
+      ${fInp('__site', 'brand_sub', s.brand_sub, 'Zusatz hinter dem Namen')}
+      ${fInp('__site', 'brand_img', s.brand_img, 'Unterschrift/Logo als Bild (Adresse; leer = Name als Text)')}
+      ${fSel('__site', 'nav', s.nav || 'seite', [['seite', 'Spalte rechts, einklappbar (wie in einer Galerie)'], ['oben', 'Immer Leiste oben']], 'Navigation am großen Bildschirm')}
+      ${fInp('__site', 'instagram', s.instagram, 'Instagram-Adresse (leer = Link aus der Kontaktliste)')}
+      ${fInp('__site', 'cta_label', s.cta_label, 'Schaltfläche rechts oben (leer = keine)')}
+      ${fInp('__site', 'cta_href', s.cta_href, 'Ziel der Schaltfläche (z. B. #kontakt)')}
+      <h4 class="p-sub">Fußzeile</h4>
+      ${fInp('__site', 'footer', s.footer, 'Text')}`;
+  }
+
+  function sectionHtml(s) {
+    return `
+      <h3 class="p-title">Abschnitt</h3>
+      ${fSel(s.id, 'bg', s.bg, SEC_BG, 'Hintergrund')}
+      ${fSel(s.id, 'spacing', s.spacing, SEC_SP, 'Abstand oben und unten')}
+      ${fInp(s.id, 'menu', s.menu, 'Menüpunkt oben (leer = nicht im Menü)')}
+      <p class="hint">Zeilen und Elemente wählen Sie links im Aufbau aus.</p>
+      ${moveBtns(s.id)}
+      ${delBtn(s.id, 'Abschnitt löschen')}`;
+  }
+
+  function rowHtml(r) {
+    const cur = currentPreset(r);
+    const opts = ROW_PRESETS.map(([k, v]) => [k, v]);
+    const select = `<div class="field"><label>Aufteilung</label><select data-rowpreset="${esc(r.id)}">${cur ? '' : '<option value="">Eigene Aufteilung</option>'}${opts.map(([k, v]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>`;
+    return `
+      <h3 class="p-title">Zeile</h3>
+      ${select}
+      <p class="hint">Auf dem Handy stehen die Spalten automatisch untereinander.</p>
+      ${moveBtns(r.id)}
+      ${delBtn(r.id, 'Zeile löschen')}`;
+  }
+
+  function colHtml(c) {
+    const typeOptions = Object.entries(BLOCK_TYPES).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('');
+    return `
+      <h3 class="p-title">Spalte</h3>
+      <p class="hint">Elemente in dieser Spalte stehen von oben nach unten. Sie lassen sich links im Aufbau ziehen.</p>
+      <div class="field"><label>Element hinzufügen</label><select data-add-block="${esc(c.id)}"><option value="">Bitte wählen</option>${typeOptions}</select></div>`;
+  }
+
+  function imageField(eid, p, path) {
+    return `<div class="field"><label>Bild</label>
+      ${p.src ? `<img class="p-prev" src="${esc(p.src)}" alt="">` : '<p class="hint">Noch kein Bild gewählt.</p>'}
+      <div><button class="btn small" type="button" data-upload="${esc(path)}" data-eid="${esc(eid)}">${p.src ? 'Bild austauschen' : 'Bild auswählen'}</button></div></div>`;
+  }
+
+  function blockHtml(b) {
+    const id = b.id;
+    const p = b.props || {};
+    const meta = BLOCK_TYPES[b.type] || { label: b.type };
+    const items = Array.isArray(p.items) ? p.items : [];
+    let body = '';
+    switch (b.type) {
+      case 'eyebrow':
+        body = fInp(id, 'props.text', p.text, 'Text');
+        break;
+      case 'heading':
+        body = fTa(id, 'props.text', p.text, 'Text')
+          + fSel(id, 'props.level', String(p.level || '2'), [['2', 'Zwischenüberschrift'], ['1', 'Hauptüberschrift (nur eine pro Seite)']], 'Art');
+        break;
+      case 'text':
+        body = fTa(id, 'props.text', p.text, 'Text (Absätze mit einer Leerzeile trennen)')
+          + fSel(id, 'props.size', p.size || 'normal', [['normal', 'Normal'], ['lead', 'Einleitung (größer)'], ['muted', 'Grau (Hinweis)']], 'Schrift');
+        break;
+      case 'quote':
+        body = fTa(id, 'props.text', p.text, 'Zitat');
+        break;
+      case 'image':
+        body = imageField(id, p, 'props.src')
+          + fInp(id, 'props.alt', p.alt, 'Beschreibung des Bildes (für Suchmaschinen)')
+          + fSel(id, 'props.ratio', p.ratio || '4/5', RATIOS, 'Format')
+          + fInp(id, 'props.caption', p.caption, 'Bildunterschrift (optional)');
+        break;
+      case 'buttons':
+        body = items.map((it, i) => `
+          <div class="p-item">
+            <div class="p-item-head"><span>Schaltfläche ${i + 1}</span><button class="btn small danger" type="button" data-del-item="${i}" data-eid="${esc(id)}">Entfernen</button></div>
+            ${fInp(id, `props.items.${i}.label`, it.label, 'Beschriftung')}
+            ${fInp(id, `props.items.${i}.href`, it.href, 'Ziel (z. B. #kontakt oder mailto:…)')}
+            ${fSel(id, `props.items.${i}.style`, it.style || 'primary', BTN_STYLES, 'Aussehen')}
+          </div>`).join('') + `<button class="btn small" type="button" data-add-item="1" data-eid="${esc(id)}">+ Schaltfläche</button>`;
+        break;
+      case 'stats':
+        body = items.map((it, i) => `
+          <div class="p-item">
+            <div class="p-item-head"><span>Kennzahl ${i + 1}</span><button class="btn small danger" type="button" data-del-item="${i}" data-eid="${esc(id)}">Entfernen</button></div>
+            ${fInp(id, `props.items.${i}.label`, it.label, 'Bezeichnung (z. B. Serien)')}
+            ${fInp(id, `props.items.${i}.value`, it.value, 'Wert')}
+          </div>`).join('') + `<button class="btn small" type="button" data-add-item="1" data-eid="${esc(id)}">+ Kennzahl</button>`;
+        break;
+      case 'info':
+        body = items.map((it, i) => `
+          <div class="p-item">
+            <div class="p-item-head"><span>Eintrag ${i + 1}</span><button class="btn small danger" type="button" data-del-item="${i}" data-eid="${esc(id)}">Entfernen</button></div>
+            ${fInp(id, `props.items.${i}.label`, it.label, 'Überschrift (z. B. E-Mail)')}
+            ${fInp(id, `props.items.${i}.value`, it.value, 'Text')}
+            ${fInp(id, `props.items.${i}.href`, it.href, 'Link (optional, z. B. mailto:… oder tel:…)')}
+          </div>`).join('') + `<button class="btn small" type="button" data-add-item="1" data-eid="${esc(id)}">+ Eintrag</button>`;
+        break;
+      case 'dates':
+      case 'press':
+        body = `<p class="hint">${esc(meta.hint || '')}</p>`;
+        break;
+      case 'works':
+        body = fChk(id, 'props.filters', p.filters !== false, 'Serienfilter anzeigen') + `<p class="hint">${esc(meta.hint || '')}</p>`;
+        break;
+      case 'spacer':
+        body = fSel(id, 'props.size', p.size || 'mittel', [['klein', 'Klein'], ['mittel', 'Mittel'], ['gross', 'Groß']], 'Höhe');
+        break;
+    }
+    return `
+      <h3 class="p-title">${esc(meta.label)}</h3>
+      ${body}
+      ${moveBtns(id)}
+      ${delBtn(id, 'Element löschen')}`;
+  }
+
+  // Eingaben in der Eigenschaftsleiste
+  $('#props').addEventListener('input', e => {
+    const el = e.target;
+    if (!el.dataset.path || el.tagName === 'SELECT' || el.type === 'checkbox') return;
+    setPath(entityOf(el.dataset.eid), el.dataset.path, el.value);
+    changed(false, el.dataset.eid + ':' + el.dataset.path);
+  });
+  $('#props').addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset.path) {
+      const val = el.type === 'checkbox' ? el.checked : el.value;
+      setPath(entityOf(el.dataset.eid), el.dataset.path, val);
+      changed(!!el.dataset.rerender || el.tagName === 'SELECT');
+      return;
+    }
+    if (el.dataset.addBlock !== undefined && el.value) addBlock(el.dataset.addBlock, el.value);
+    if (el.dataset.rowpreset !== undefined && el.value) setRowPreset(el.dataset.rowpreset, el.value);
+  });
+  $('#props').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.act) return act(b.dataset.act, b.dataset.eid);
+    if (b.dataset.upload) {
+      const eid = b.dataset.eid, path = b.dataset.upload;
+      return pickImage(url => { setPath(entityOf(eid), path, url); changed(true); });
+    }
+    if (b.dataset.addItem) return addItem(b.dataset.eid);
+    if (b.dataset.delItem != null) return delItem(b.dataset.eid, Number(b.dataset.delItem));
+  });
+
+  function act(name, eid) {
+    if (name === 'up') return moveInList(eid, -1);
+    if (name === 'down') return moveInList(eid, 1);
+    if (name === 'del') return removeEntity(eid);
+    if (name === 'addrow') return addRow(eid);
+  }
+  function addItem(eid) {
+    const loc = locate(eid);
+    if (!loc) return;
+    const def = ITEM_DEFAULT[loc.ent.type];
+    if (!def) return;
+    loc.ent.props.items = loc.ent.props.items || [];
+    loc.ent.props.items.push(clone(def));
+    changed(true);
+  }
+  function delItem(eid, i) {
+    const loc = locate(eid);
+    if (!loc || !loc.ent.props.items) return;
+    loc.ent.props.items.splice(i, 1);
+    changed(true);
+  }
+
+  // Klicks im Aufbau (links)
+  $('#tree').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && b.dataset.act) { e.stopPropagation(); return act(b.dataset.act, b.dataset.eid); }
+    if (e.target.closest('select, input, textarea')) return;
+    const item = e.target.closest('[data-sel]');
+    if (item) select(item.dataset.sel, true);
+  });
+  $('#tree').addEventListener('change', e => {
+    const el = e.target;
+    if (el.dataset.addBlock !== undefined && el.value) addBlock(el.dataset.addBlock, el.value);
+    if (el.dataset.addSection !== undefined && el.value) addSection(el.value);
+  });
+
+  // Ziehen im Aufbau: Elemente von Spalte zu Spalte und an eine neue Stelle verschieben
+  const tree = $('#tree');
+  const clearOver = () => $$('.over', tree).forEach(x => x.classList.remove('over'));
+  tree.addEventListener('dragstart', e => {
+    const el = e.target.closest('[data-drag]');
+    if (!el) return;
+    dragId = el.dataset.drag;
+    e.dataTransfer.setData('text/plain', dragId);
+    e.dataTransfer.effectAllowed = 'move';
+  });
+  tree.addEventListener('dragover', e => {
+    if (!dragId) return;
+    const t = e.target.closest('[data-drop-before], [data-drop-col]');
+    if (!t) return;
+    e.preventDefault();
+    clearOver();
+    t.classList.add('over');
+  });
+  tree.addEventListener('drop', e => {
+    if (!dragId) return;
+    const t = e.target.closest('[data-drop-before], [data-drop-col]');
+    if (!t) return;
+    e.preventDefault();
+    if (t.dataset.dropBefore) {
+      const target = locate(t.dataset.dropBefore);
+      if (target) moveBlock(dragId, target.c.id, t.dataset.dropBefore);
+    } else {
+      moveBlock(dragId, t.dataset.dropCol, null);
+    }
+    dragId = null;
+    clearOver();
+  });
+  tree.addEventListener('dragend', () => { dragId = null; clearOver(); });
+
+  // Vorschau: Computer oder Handy
+  $('.vp').addEventListener('click', e => {
+    const b = e.target.closest('[data-vp]');
+    if (!b) return;
+    const mobile = b.dataset.vp === 'mobile';
+    $('#frame').classList.toggle('mobile', mobile);
+    $$('[data-vp]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+
+  // Nachrichten aus der Vorschau
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data) return;
+    if (e.data.type === 'ready') {
+      frameReady = true;
+      postLayout();
+      sendHighlight(false);
+    }
+    if (e.data.type === 'select') select(e.data.id || null, false);
+  });
+
+  // ---------- Start ----------
+  let view = null;
+  sb.auth.onAuthStateChange((event, session) => {
+    if (needsPassword && session) {
+      if (view !== 'pw') { view = 'pw'; showSetPassword(); }
+      return;
+    }
+    if (session) {
+      if (view !== 'app') { view = 'app'; showApp(); }
+    } else if (view !== 'login') {
+      view = 'login';
+      showLogin();
+    }
+  });
+})();
+</script>
+</body>
+</html>
