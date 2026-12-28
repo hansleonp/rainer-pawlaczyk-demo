@@ -359,9 +359,9 @@
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(28px,4vw,60px)}
   .work-card{position:relative;min-width:0}
   .grid .card{width:100%;animation:none}
-  .grid .ph{width:100%;height:auto;aspect-ratio:4/4.65;background:var(--soft);display:grid;place-items:center;padding:clamp(20px,3.8vw,65px);overflow:visible}
-  .grid .ph img{height:100%;width:100%;min-height:0;min-width:0;max-height:100%;object-fit:contain;opacity:1;filter:drop-shadow(3px 6px 5px #00000020);transition:transform .32s ease}
-  .grid .card:hover .ph img{transform:scale(1.025)}
+  .grid .ph{position:relative;width:100%;height:auto;aspect-ratio:4/4.65;background:var(--soft);overflow:visible}
+  .grid .ph img{position:absolute;inset:0;margin:auto;width:var(--art-w,60%);height:var(--art-h,60%);object-fit:contain;opacity:1;filter:drop-shadow(3px 6px 5px #00000020)}
+  .grid .card:hover .ph img{transform:none}
   .grid:has(.card:hover) .card:not(:hover)>*{opacity:1}
   .grid .cap{padding:16px 48px 0 0;gap:3px}
   .cap .t{font-size:clamp(1.35rem,1.9vw,2rem);font-style:normal;line-height:1.15}
@@ -373,7 +373,7 @@
   .room-promo{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(35px,7vw,120px);padding-block:clamp(55px,7vw,116px);border-top:1px solid var(--line)}
   .room-promo .room-photo{position:relative;background:var(--soft);overflow:hidden;aspect-ratio:4/3}
   .room-promo .room-photo>img:first-child{width:100%;height:100%;object-fit:cover}
-  .room-painting{position:absolute;left:52%;top:40%;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(2px 4px 3px #0005)}
+  .room-painting{position:absolute;left:58.8%;top:41%;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(2px 4px 3px #0005)}
   .room-promo p:not(.eyebrow){margin-bottom:26px;max-width:38ch}
   #ausstellungen{background:var(--soft)}
   #ausstellungen .dates{border-top:1px solid var(--line)}
@@ -441,7 +441,6 @@
     .hero-bottom{padding-bottom:22px}
     .hero-controls button{width:40px;height:40px}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
-    .grid .ph{padding:clamp(14px,4vw,26px)}
     #werke .filters{justify-content:flex-start;gap:5px 18px}
     .room-promo{grid-template-columns:1fr;gap:24px}
     .lb-stage{grid-template-columns:1fr;min-height:0}
@@ -585,7 +584,7 @@
       <div><span class="lbl">Werke vergleichen</span><div class="vz-works" id="vzWorks"></div></div>
       <div>
         <span class="lbl">Raum</span>
-        <p class="vz-loft-name" id="roomName">New Yorker Loft</p>
+        <p class="vz-loft-name" id="roomName">Wohnraum</p>
         <p class="note" id="loftNote">Beispielansicht mit einheitlichem Maßstab.</p>
       </div>
       <div id="wallScale" hidden>
@@ -596,7 +595,7 @@
       <div>
         <span class="lbl">Ihre Wand</span>
         <label class="btn ghost sm">Eigenes Foto laden<input type="file" id="photo" accept="image/*" hidden></label>
-        <button class="btn ghost sm" id="noPhoto" type="button" hidden style="margin-top:8px">New Yorker Loft anzeigen</button>
+        <button class="btn ghost sm" id="noPhoto" type="button" hidden style="margin-top:8px">Wohnraum anzeigen</button>
         <p class="note">Das Foto bleibt in Ihrem Browser und wird nicht hochgeladen.</p>
         <p class="note" id="photoError" role="status" hidden>Das Foto konnte nicht geöffnet werden. Bitte wählen Sie eine andere Bilddatei.</p>
       </div>
@@ -726,27 +725,26 @@
     const grid = $('#grid');
     if (!grid) return;
     const list=curList();
+    // Der gesamte Katalog bestimmt den Maßstab, auch bei Filtern und Merkliste.
+    const measured = w => [Number(w.w),Number(w.h)].every(v => Number.isFinite(v) && v>0);
+    const ratio = 4.65/4;
+    const span = WORKS.reduce((m,w) => measured(w) ? Math.max(m,Number(w.w),w.h/ratio) : m, 1);
+    const size = w => measured(w)
+      ? `--art-w:${88*w.w/span}%;--art-h:${88*w.h/(span*ratio)}%`
+      : '';
     grid.innerHTML = list.map((w, i) => `
       <article class="work-card">
         <button class="card" data-i="${i}" aria-label="${esc(w.t)}, Details anzeigen">
-          <div class="ph"><img src="${esc(w.img)}" alt="${esc(w.t)}, ${esc(dim(w))}" loading="lazy" decoding="async" onload="this.classList.add('loaded')"></div>
-          <div class="cap"><span class="t">${esc(w.t)}</span><span class="m">${esc(dim(w))}${w.sold?' · In Privatbesitz':''}</span></div>
+          <div class="ph" style="${size(w)}"><img src="${esc(w.img)}" alt="${esc(w.t)}, ${esc(dim(w))}" loading="lazy" decoding="async" onload="this.classList.add('loaded')"></div>
+          <div class="cap"><span class="t">${esc(w.t)}</span><span class="m">${esc(dim(w))}${measured(w)?'':' · ohne Maßstab'}${w.sold?' · In Privatbesitz':''}</span></div>
         </button>
         <button class="work-save" type="button" data-save-i="${i}" aria-label="${esc(w.t)} merken" aria-pressed="${isSaved(w)}">${isSaved(w)?'♥':'♡'}</button>
       </article>`).join('') || '<p class="muted">Hier sind noch keine Werke. Mit dem Herz können Sie Werke merken.</p>';
     $('#moreWorks').innerHTML=filterKey==='featured'?'<button type="button" class="btn ghost" data-f="all">Alle Werke ansehen</button>':'';
     $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === filterKey)));
     updateSaveCount();
-    setPpc();
   }
 
-  // Werke im Maßstab: 1 cm entspricht ppc Pixeln, für alle Werke gleich. So werden Größenunterschiede sichtbar.
-  function setPpc() {
-    const grid = $('#grid');
-    if (!grid) return;
-    const ppc = Math.min(2.2, Math.max(1.1, (grid.clientWidth || 900) / 170));
-    grid.style.setProperty('--ppc', ppc.toFixed(3) + 'px');
-  }
 
   // Navigation am großen Bildschirm: Spalte rechts (Standard) oder eingeklappt als Leiste oben.
   // Die Wahl des Besuchers wird im Browser gemerkt; ist die Leiste in der Verwaltung fest eingestellt, entfällt der Knopf.
@@ -764,7 +762,6 @@
     btn.title = label;
     btn.setAttribute('aria-label', label);
     btn.setAttribute('aria-expanded', String(side));
-    setPpc();
   }
   $('#navToggle').addEventListener('click', () => {
     navState = document.documentElement.classList.contains('side') ? 'oben' : 'seite';
@@ -834,7 +831,7 @@
         const k=worksSection.querySelector('.eyebrow'); if(k) k.hidden=true;
         const room = document.createElement('section');
         room.className='room-promo wrap';
-        room.innerHTML='<div class="room-photo"><img src="raeume/new-york-loft-designklassiker.png" alt="New Yorker Loft mit hellgrauer Betonwand und Designklassikern" loading="lazy"><img class="room-painting" alt="" loading="lazy"></div><div><p class="eyebrow">Raumansicht</p><h2>An Ihrer Wand</h2><p>Fotografieren Sie Ihre Wand und vergleichen Sie Werke am selben Ort. Ihr Foto bleibt in Ihrem Browser.</p><button class="btn ghost" id="roomStart" type="button">Im eigenen Raum ansehen</button></div>';
+        room.innerHTML='<div class="room-photo"><img src="raeume/sammlerwohnung.png" alt="Wohnraum mit Nussbaumregalen und Kugelleuchte" loading="lazy"><img class="room-painting" alt="" loading="lazy"></div><div><p class="eyebrow">Raumansicht</p><h2>An Ihrer Wand</h2><p>Fotografieren Sie Ihre Wand und vergleichen Sie Werke am selben Ort. Ihr Foto bleibt in Ihrem Browser.</p><button class="btn ghost" id="roomStart" type="button">Im eigenen Raum ansehen</button></div>';
         const choice=heroWorks()[0]||WORKS.find(w=>w.img);
         if(choice){const painting=room.querySelector('.room-painting');painting.src=choice.img;painting.style.width=(100*Number(choice.w)/LOFT.wall)+'%';painting.style.height=(100*Number(choice.h)/(LOFT.wall*LOFT.ratio))+'%';worksSection.after(room);}
       }
@@ -1030,7 +1027,6 @@
     openLb(i);
   }
   addEventListener('resize', () => {
-    setPpc();
     if (vz.classList.contains('open')) { fitScene(); paintVz(); }
   });
 
@@ -1080,7 +1076,7 @@
   const noPhoto = $('#noPhoto');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   // Ein generiertes Loft als maßstäbliche Beispielansicht; die 400 cm sind ein illustrativer Bildmaßstab.
-  const LOFT = { img: 'raeume/new-york-loft-designklassiker.png', wall: 400, ratio: 0.75, centerX: 0.52, centerY: 0.60 };
+  const LOFT = { img: 'raeume/sammlerwohnung.png', wall: 500, ratio: 0.75, centerX: 0.588, centerY: 0.59 };
   let V = { wall: LOFT.wall, x: 0, y: 0, url: null, ratio: LOFT.ratio, hcm: LOFT.wall*LOFT.ratio, fl: 0 };
   let photoRequest = 0;
 
@@ -1157,7 +1153,7 @@
       if(token!==photoRequest){URL.revokeObjectURL(url);return;}
       if(V.url)URL.revokeObjectURL(V.url);
       V.url=url; V.ratio=probe.naturalHeight/probe.naturalWidth;
-      V.wall=LOFT.wall; wallIn.value=LOFT.wall;
+      V.wall=400; wallIn.value=400;
       applyScene(); recenter();
     };
     probe.onerror=()=>{
@@ -1180,7 +1176,7 @@
     V.fl=0; V.hcm=V.wall*V.ratio;
     scene.style.backgroundImage='url("'+(V.url||LOFT.img)+'")';
     scene.classList.add('photo');
-    $('#roomName').textContent=custom?'Ihre eigene Wand':'New Yorker Loft';
+    $('#roomName').textContent=custom?'Ihre eigene Wand':'Wohnraum';
     $('#loftNote').hidden=custom;
     $('#wallScale').hidden=!custom;
     noPhoto.hidden=!custom;
