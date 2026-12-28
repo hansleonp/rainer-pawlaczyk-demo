@@ -1,0 +1,89 @@
+# Stellt die Website automatisch über Vercel bereit.
+#   - Push auf main        -> Live-Seite (rainer-pawlaczyk-demo.vercel.app)
+#   - Pull Request         -> Vorschau-Adresse, als Kommentar am Pull Request
+#   - "Run workflow"       -> von Hand, wahlweise Vorschau oder Live
+#
+# Braucht ein einziges Secret im Repository: VERCEL_TOKEN (Settings -> Secrets and variables -> Actions).
+# Das Deployment läuft über den Vercel-Zugang, dem das Token gehört; wer den Commit geschrieben hat, spielt keine Rolle.
+name: Website bereitstellen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ziel:
+        description: Wohin bereitstellen?
+        type: choice
+        default: vorschau
+        options: [vorschau, live]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# Je Zweig läuft nur ein Deployment; ein neuerer Stand löst den älteren ab.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Kennungen des Vercel-Projekts (keine Geheimnisse)
+  VERCEL_ORG_ID: team_ZqyqNGzVrsEakcL33ckICTDY
+  VERCEL_PROJECT_ID: prj_SrudBtc06Ye9t9RUMDcQzkwTdMyD
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  LIVE: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.ziel == 'live' && github.ref == 'refs/heads/main') }}
+
+jobs:
+  deploy:
+    name: Bereitstellen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Token vorhanden?
+        id: token
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::warning::Das Secret VERCEL_TOKEN fehlt. Es wurde nichts bereitgestellt."
+            echo "Das Secret **VERCEL_TOKEN** fehlt. Es wurde nichts bereitgestellt." >> "$GITHUB_STEP_SUMMARY"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ok == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.ok == 'true'
+        with:
+          node-version: 22
+
+      - name: Bereitstellen über Vercel
+        id: vercel
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          if [ "$LIVE" = "true" ]; then
+            url=$(npx --yes vercel@69 deploy --prod --yes --token="$VERCEL_TOKEN")
+            ziel="Live-Seite"
+          else
+            url=$(npx --yes vercel@69 deploy --yes --token="$VERCEL_TOKEN")
+            ziel="Vorschau"
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "ziel=$ziel" >> "$GITHUB_OUTPUT"
+          echo "**$ziel** bereitgestellt: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Vorschau-Adresse am Pull Request vermerken
+        if: steps.token.outputs.ok == 'true' && github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.vercel.outputs.url }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          text="Vorschau dieses Stands (${SHA:0:7}): $URL"
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body "$text" \
+            || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$text"
