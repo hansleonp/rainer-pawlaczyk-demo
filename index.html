@@ -318,6 +318,154 @@
     .press{grid-template-columns:90px 1fr}
     .press img{width:90px;height:124px}
   }
+
+  /* Galerie-Entwurf: warme Papierfarbe, großzügige Kunstflächen, ruhige Typografie. */
+  :root{--ink:#252722;--paper:#f8f7f2;--mute:#64655e;--line:#deded5;--soft:#eeede7;--r:0px}
+  .wrap{max-width:1800px;padding-inline:clamp(22px,5.4vw,112px)}
+  h1,h2,.lb-info h3,.cap .t{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em}
+  h2{font-size:clamp(2.45rem,4.35vw,5.45rem);line-height:1.04}
+  .eyebrow{letter-spacing:.16em;font-size:.73rem}
+  header.site{background:var(--paper);backdrop-filter:none;border-color:transparent}
+  .nav{height:86px}
+  .brand img{height:40px;width:auto;max-width:210px;animation:none}
+  .links{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(20px,3vw,52px)}
+  .links a{opacity:1;font-size:.88rem}
+  .nav-right{gap:18px}
+  .nav-right .ig{display:none}
+  .nav-cta{padding:12px 20px}
+  .save-nav,.work-save{border:0;background:none;color:var(--ink);font:inherit;font-size:1.65rem;line-height:1;cursor:pointer;min-width:40px;min-height:44px}
+  #saveCount{font-size:.77rem;vertical-align:middle}
+  .gallery-hero{position:relative;min-height:clamp(540px,66vh,760px);isolation:isolate;overflow:hidden;background:#223649;color:#fff;display:flex;align-items:center}
+  .hero-image{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+  .hero-image img{width:100%;height:100%;object-fit:cover;object-position:50% 53%}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 15%,rgba(15,24,29,.12) 44%,rgba(10,18,24,.52) 100%),linear-gradient(0deg,rgba(8,15,20,.48),transparent 25%);pointer-events:none}
+  .hero-copy{position:relative;margin-left:53.7%;width:46.3%;padding:42px clamp(22px,5vw,104px) 96px 0;pointer-events:none}
+  .hero-copy .eyebrow{color:#fff;margin-bottom:22px}
+  .hero-copy h1{font-size:clamp(3.2rem,6.1vw,7.15rem);line-height:.96;color:#fff;margin:0 0 34px;text-wrap:balance;letter-spacing:-.045em}
+  .hero-copy .btn{pointer-events:auto;font-size:.88rem}
+  .hero-bottom{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;padding:20px clamp(22px,5.4vw,112px) 34px;gap:12px;pointer-events:none}
+  .hero-caption{color:#fff;border:0;background:none;cursor:pointer;text-align:left;display:grid;gap:2px;pointer-events:auto}
+  .hero-caption strong{font-family:Georgia,serif;font-weight:400;font-size:1.35rem}
+  .hero-caption span,.hero-controls span{font-size:.79rem}
+  .hero-controls{display:flex;align-items:center;gap:10px;pointer-events:auto}
+  .hero-controls button{width:46px;height:46px;border:1px solid #ffffff85;color:white;background:transparent;border-radius:50%;font-size:1.5rem;cursor:pointer}
+  .hero-controls button:hover{background:#ffffff24}
+  #werke{background:var(--paper);padding:clamp(65px,8vw,130px) 0}
+  #werke .sec-in{gap:clamp(24px,3vw,48px)}
+  #werke .row{gap:24px}
+  #werke .col{gap:12px}
+  #werke .filters{border-bottom:0;gap:5px 25px;justify-content:flex-end;margin-bottom:24px}
+  #werke .filters .chip{font-size:.88rem;min-height:44px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(28px,4vw,60px)}
+  .work-card{position:relative;min-width:0}
+  .grid .card{width:100%;animation:none}
+  .grid .ph{width:100%;height:auto;aspect-ratio:4/4.65;background:var(--soft);display:grid;place-items:center;padding:clamp(20px,3.8vw,65px);overflow:visible}
+  .grid .ph img{height:100%;width:100%;min-height:0;min-width:0;max-height:100%;object-fit:contain;opacity:1;filter:drop-shadow(3px 6px 5px #00000020);transition:transform .32s ease}
+  .grid .card:hover .ph img{transform:scale(1.025)}
+  .grid:has(.card:hover) .card:not(:hover)>*{opacity:1}
+  .grid .cap{padding:16px 48px 0 0;gap:3px}
+  .cap .t{font-size:clamp(1.35rem,1.9vw,2rem);font-style:normal;line-height:1.15}
+  .cap .m{font-size:.83rem}
+  .work-save{position:absolute;bottom:0;right:0}
+  .work-save[aria-pressed=true],.lb-save[aria-pressed=true]{color:#8e493d}
+  .more-works{text-align:center;margin-top:34px}
+  .more-works:empty{display:none}
+  .room-promo{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(35px,7vw,120px);padding-block:clamp(55px,7vw,116px);border-top:1px solid var(--line)}
+  .room-promo .room-photo{position:relative;background:var(--soft);overflow:hidden;aspect-ratio:1.25}
+  .room-promo .room-photo>img:first-child{width:100%;height:100%;object-fit:cover}
+  .room-painting{position:absolute;left:48%;top:9%;height:40%;width:32%;object-fit:contain;filter:drop-shadow(2px 3px 3px #0005)}
+  .room-promo p:not(.eyebrow){margin-bottom:26px;max-width:38ch}
+  #ausstellungen{background:var(--soft)}
+  #ausstellungen .dates{border-top:1px solid var(--line)}
+  #ausstellungen .dates li{padding-block:32px}
+  #ausstellungen .dates strong{font-family:Georgia,serif;font-size:clamp(1.3rem,2.4vw,2rem);font-weight:400}
+  #uebermich{background:var(--paper)}
+  #kontakt{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
+  #kontakt p,#kontakt .muted,#kontakt .eyebrow,#kontakt h2,#kontakt .info a,#kontakt .info span{color:var(--ink)}
+  #kontakt .info li{border-color:var(--line)}
+  #kontakt .btn.light{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #kontakt .btn.outline-light{background:transparent;color:var(--ink);border-color:var(--ink)}
+  footer{background:var(--paper);border-top:1px solid var(--line)}
+  .lb{background:var(--paper);padding:75px 0 0;align-items:stretch}
+  .lb.open{display:block}
+  .lb-stage{width:100%;min-height:calc(100vh - 75px);grid-template-columns:60% 40%;gap:0;align-items:stretch}
+  .lb-art{display:grid;place-items:center;background:var(--soft);padding:clamp(26px,5vw,100px);border:0;cursor:zoom-in;min-width:0}
+  .lb-stage .lb-art img{width:auto;max-width:100%;height:auto;max-height:73vh;object-fit:contain;box-shadow:4px 8px 18px #0002}
+  .lb-info{padding:clamp(35px,4.5vw,90px);align-self:center;min-width:0}
+  .lb-info h3{font-size:clamp(2.5rem,4.1vw,4.8rem);font-style:normal;line-height:1;overflow-wrap:anywhere}
+  .lb-info dl{gap:6px;margin:20px 0 28px}
+  .lb-info dt{font-size:.67rem}
+  .lb-info .lb-actions{gap:10px}
+  .lb-prev,.lb-next,.lb-close,.lb-save{position:fixed;top:14px;left:auto;bottom:auto;transform:none;width:44px;height:44px;background:var(--paper);z-index:2}
+  .lb-close{right:18px}
+  .lb-next{right:72px}
+  .lb-prev{right:126px}
+  .lb-save{right:180px;font-size:1.45rem}
+  .lb-back{position:fixed;top:14px;left:clamp(18px,4vw,70px);height:44px;background:var(--paper);border:0;cursor:pointer;color:var(--ink);font:inherit;z-index:2}
+  .lb-panel{max-height:none}
+  .vz{background:var(--soft)}
+  .vz-top,.vz-panel{background:var(--paper)}
+  .vz-top h4{font-family:Georgia,serif;font-size:1.4rem;font-weight:400}
+  .vz-body{grid-template-columns:minmax(0,1fr) clamp(315px,27vw,400px)}
+  .vz-panel{gap:20px}
+  .vz-stage{height:clamp(360px,78vh,850px)}
+  .vz-works{display:flex;gap:8px;overflow-x:auto;padding:3px 0 8px}
+  .vz-thumb{flex:0 0 65px;height:70px;padding:4px;border:1px solid var(--line);background:var(--soft);cursor:pointer}
+  .vz-thumb img{width:100%;height:100%;object-fit:contain}
+  .vz-thumb[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+  .art img{object-fit:contain}
+  .scene.photo{background-size:100% 100%}
+  .scene.photo:after{display:none}
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  @media(max-width:1050px){
+    .links{position:static;transform:none;gap:20px}
+    .nav{gap:16px}
+    .brand img{max-width:150px;height:auto}
+    .hero-copy{margin-left:48%;width:52%}
+    .grid{gap:28px}
+  }
+  @media(max-width:820px){
+    .nav{height:auto;row-gap:6px;padding-block:12px;justify-content:space-between}
+    .links{position:static;transform:none;justify-content:space-between;gap:16px;order:3}
+    .nav-cta{display:inline-flex;font-size:.8rem;padding:8px 13px}
+    .nav-right{gap:8px}
+    .gallery-hero{min-height:600px;align-items:flex-end}
+    .hero-image img{object-position:center}
+    .hero-shade{background:linear-gradient(0deg,rgba(12,21,30,.76),rgba(12,21,30,.12) 65%,transparent)}
+    .hero-copy{margin:0;width:100%;padding:28px 25px 116px}
+    .hero-copy h1{font-size:clamp(3rem,9vw,4.6rem)}
+    .hero-copy h1 br{display:none}
+    .hero-copy .eyebrow{margin-bottom:18px}
+    .hero-bottom{padding-bottom:22px}
+    .hero-controls button{width:40px;height:40px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+    .grid .ph{padding:clamp(14px,4vw,26px)}
+    #werke .filters{justify-content:flex-start;gap:5px 18px}
+    .room-promo{grid-template-columns:1fr;gap:24px}
+    .lb-stage{grid-template-columns:1fr;min-height:0}
+    .lb-art{padding:26px}
+    .lb-stage .lb-art img{max-height:52vh}
+    .lb-info{padding:32px 24px 70px}
+    .lb-prev,.lb-next,.lb-close,.lb-save{top:12px;width:40px;height:40px}
+    .lb-close{right:12px}.lb-next{right:58px}.lb-prev{right:104px}.lb-save{right:150px}
+    .lb-back{top:12px;font-size:.8rem;left:16px}
+    .vz-body{grid-template-columns:1fr}
+    .vz-stage{height:clamp(300px,52vh,540px)}
+    .vz-panel{padding:24px}
+  }
+  @media(max-width:420px){
+    .nav .links{gap:10px}
+    .nav .links a{font-size:.79rem}
+    .brand img{max-width:134px}
+    .gallery-hero{min-height:560px}
+    .hero-copy h1{font-size:clamp(2.85rem,12vw,3.5rem)}
+    .hero-caption strong{font-size:1.08rem}
+    .hero-caption span{font-size:.7rem}
+    .cap .t{font-size:1.15rem}
+    .grid .cap{padding-right:36px}
+    .work-save{min-width:32px}
+  }
+
 </style>
 </head>
 <body>
@@ -326,7 +474,7 @@
   document.documentElement.classList.add('js');
   var navPref = null;
   try { navPref = localStorage.getItem('rp-nav'); } catch (e) {}
-  if (!new URLSearchParams(location.search).has('leiste') && navPref !== 'oben') document.documentElement.classList.add('side');
+  // Die neue Galerie verwendet eine horizontale Navigation.
 </script>
 
 <div class="announce" id="announce" hidden></div>
@@ -340,7 +488,8 @@
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>
         <span id="navIgName"></span>
       </a>
-      <a class="btn primary sm nav-cta" id="navCta" href="#kontakt" hidden></a>
+      <button class="save-nav" id="saveNav" type="button" aria-label="Merkliste" title="Merkliste">♡ <span id="saveCount"></span></button>
+      <a class="btn ghost sm nav-cta" id="navCta" href="#kontakt" hidden></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü einklappen" title="Menü einklappen">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
       </button>
@@ -356,11 +505,13 @@
 
 <!-- Werkansicht -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Werkansicht" aria-hidden="true">
+  <button class="lb-back" id="lbBack" type="button">← Zur Übersicht</button>
+  <button class="lb-btn lb-save" id="lbSave" type="button" aria-label="Werk merken" aria-pressed="false">♡</button>
   <button class="lb-btn lb-close" id="lbClose" aria-label="Schließen">✕</button>
   <button class="lb-btn lb-prev" id="lbPrev" aria-label="Vorheriges Werk">←</button>
   <button class="lb-btn lb-next" id="lbNext" aria-label="Nächstes Werk">→</button>
   <div class="lb-stage">
-    <img id="lbImg" src="" alt="">
+    <button class="lb-art" id="lbZoom" type="button" aria-label="Werk vergrößern"><img id="lbImg" src="" alt=""></button>
     <div class="lb-info">
       <p class="sub" id="lbSub"></p>
       <h3 id="lbTitle"></h3>
@@ -370,11 +521,12 @@
         <div><dt>Preis</dt><dd id="lbPrice"></dd></div>
       </dl>
       <div class="lb-actions">
+        <button class="btn ghost" id="lbRoom" type="button">Im eigenen Raum ansehen</button>
+        <button class="btn primary" type="button" id="lbBuy">Werk anfragen</button>
         <button class="btn ghost" type="button" data-act="text" aria-pressed="false">Werktext</button>
         <button class="btn ghost" type="button" data-act="detail" aria-pressed="false">Detailfotos</button>
         <a class="btn ghost" id="lbMail" href="#">Fragen zum Werk</a>
-        <button class="btn primary" type="button" id="lbBuy">Dieses Werk erwerben</button>
-        <button class="btn ghost" id="lbRoom" type="button">So könnte es bei Ihnen aussehen</button>
+
       </div>
       <div class="lb-panel" id="lbPanel" hidden></div>
     </div>
@@ -416,7 +568,7 @@
 <div class="vz" id="vz" role="dialog" aria-modal="true" aria-label="So könnte es bei Ihnen aussehen" aria-hidden="true">
   <div class="vz-top">
     <div>
-      <h4>So könnte es bei Ihnen aussehen</h4>
+      <h4>An Ihrer Wand</h4>
       <p id="vzTitle"></p>
     </div>
     <button class="btn ghost sm" id="vzClose" type="button">Zurück zum Werk</button>
@@ -426,10 +578,11 @@
       <div class="scene" id="scene">
         <div class="floor"></div>
         <div class="sofa"></div>
-        <div class="art" id="art"><img id="vzImg" src="" alt="" draggable="false"></div>
+        <div class="art" id="art" tabindex="0" role="group" aria-label="Kunstwerk mit Pfeiltasten verschieben"><img id="vzImg" src="" alt="" draggable="false"></div>
       </div>
     </div>
     <aside class="vz-panel">
+      <div><span class="lbl">Werke vergleichen</span><div class="vz-works" id="vzWorks"></div></div>
       <div>
         <span class="lbl">Raum</span>
         <div class="chips" id="rooms"></div>
@@ -444,10 +597,10 @@
         </div>
       </div>
       <div>
-        <span class="lbl">Wandbreite <span class="val" id="wallVal">350 cm</span></span>
+        <label class="lbl" for="wall">Breite der sichtbaren Wand <span class="val" id="wallVal">350 cm</span></label>
         <input type="range" id="wall" min="150" max="600" step="10" value="350" aria-label="Wandbreite in Zentimetern">
-        <p class="note">Messen Sie Ihre Wand. Das Werk erscheint im richtigen Maßstab zur gewählten Breite.</p>
-        <p class="note" id="scaleNote" hidden>Dieses Foto hat keinen festen Maßstab. Die Wandbreite ist eine Schätzung. Bitte an Ihre Wand anpassen.</p>
+        <p class="note">Messen Sie die im Foto sichtbare Wandbreite. Die Vorschau zeigt das Verhältnis von Werk zu Wand.</p>
+        <p class="note" id="scaleNote" hidden>Das Foto ist nicht kalibriert. Stellen Sie die Breite des fotografierten Ausschnitts ein; die Ansicht bleibt eine Orientierung.</p>
       </div>
       <div>
         <span class="lbl">Ihre Wand</span>
@@ -455,7 +608,7 @@
         <button class="btn ghost sm" id="noPhoto" type="button" hidden style="margin-top:8px">Beispielwand zeigen</button>
         <p class="note">Das Foto bleibt in Ihrem Browser und wird nicht hochgeladen.</p>
       </div>
-      <p class="note">Simulation zur Orientierung. Das Werk lässt sich mit Maus oder Finger verschieben. Alle Maße in cm.</p>
+      <p class="note">Simulation zur Orientierung. Werk ziehen, auf die Wand tippen oder mit Pfeiltasten verschieben.</p><button class="btn primary" id="vzInquiry" type="button">Werk anfragen</button>
     </aside>
   </div>
 </div>
@@ -478,7 +631,7 @@
   const eur = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   const FORCE_TOP = new URLSearchParams(location.search).has('leiste');
   // Maße wie im Kunsthandel üblich: Höhe × Breite
-  const dim = w => `${w.h} × ${w.w} cm`;
+  const dim = w => Number(w.h)>0 && Number(w.w)>0 ? `${w.h} × ${w.w} cm` : "Maße auf Anfrage";
   const mailFor = w => 'mailto:pawlaczyk@web.de?subject=' + encodeURIComponent(`Anfrage: ${w.t} (${dim(w)})`);
   const sbGet = async (table, query) => {
     const r = await fetch(`${SB_URL}/rest/v1/${table}?${query}`, { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } });
@@ -488,7 +641,28 @@
 
   let WORKS = [], EXH = [], PRESS = [];
   let LAYOUT = null;
-  let filterKey = 'all';
+  let filterKey = 'featured';
+  const FAVORITES = 'rp-merkliste-v1';
+  let saved = new Set();
+  try { const ids = JSON.parse(localStorage.getItem(FAVORITES) || '[]'); if (Array.isArray(ids)) saved = new Set(ids.map(String)); } catch (_) {}
+  const isSaved = w => !!w && saved.has(String(w.id));
+  const orderTitles = ['Wo es beginnt','Während die Welt geschieht','Nicht die Dinge','Zusammen','Möglich','Großer Raum. Kleines Leben','Spielraum','Sprachlos'];
+  const featured = () => {
+    const picked = orderTitles.map(t => WORKS.find(w => w.t.toLocaleLowerCase('de') === t.toLocaleLowerCase('de'))).filter(Boolean);
+    return [...new Set([...picked,...WORKS.filter(w => w.s === 'nda' && w.img)])].slice(0,8);
+  };
+  function updateSaveCount(){
+    const n = WORKS.filter(isSaved).length;
+    $('#saveCount').textContent = n ? String(n) : '';
+    $('#saveNav').setAttribute('aria-label', 'Merkliste' + (n ? ': '+n+' Werke' : ''));
+  }
+  function toggleSaved(w) {
+    if (!w) return;
+    const k=String(w.id);
+    if (saved.has(k)) saved.delete(k); else saved.add(k);
+    try { localStorage.setItem(FAVORITES, JSON.stringify([...saved])); } catch (_) {}
+    updateSaveCount();
+  }
   let SEL = null;     // Vorschau: ausgewähltes Element
   let idx = 0;
 
@@ -527,9 +701,9 @@
     dates: () => `<ul class="dates">${EXH.map(e => `<li><time>${esc(e.period)}</time><div><strong>${esc(e.title)}</strong>${e.note ? `<small>${esc(e.note)}</small>` : ''}</div></li>`).join('')}</ul>`,
     press: () => PRESS.map(p => `<div class="press">${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.source)}" data-zoom="${esc(p.image_url)}" loading="lazy">` : ''}<div><p class="eyebrow">${esc(p.published_on || '')}</p><p><strong>${esc(p.source)}</strong>. ${esc(p.quote)}</p></div></div>`).join(''),
     works: p => {
-      const chips = [['all', 'Alle', WORKS.length], ...Object.entries(SERIES).map(([k, v]) => [k, v, WORKS.filter(w => w.s === k).length])];
-      const bar = p.filters === false ? '' : `<div class="filters" id="filters" role="group" aria-label="Serie filtern">${chips.map(([k, label, n]) => `<button class="chip" data-f="${k}" aria-pressed="${k === filterKey}">${esc(label)}<span class="n">${n}</span></button>`).join('')}</div>`;
-      return `${bar}<div class="grid" id="grid" aria-live="polite"></div>`;
+      const chips = [['featured','Auswahl',featured().length],['all', 'Alle', WORKS.length], ...Object.entries(SERIES).map(([k, v]) => [k, v, WORKS.filter(w => w.s === k).length]), ['saved','Merkliste',WORKS.filter(isSaved).length]];
+      const bar = p.filters === false ? '' : `<div class="filters" id="filters" role="group" aria-label="Serie filtern">${chips.map(([k, label, n]) => `<button class="chip" data-f="${k}" aria-pressed="${k === filterKey}">${esc(label)}</button>`).join('')}</div>`;
+      return `${bar}<div class="grid" id="grid" aria-live="polite"></div><div class="more-works" id="moreWorks"></div>`;
     },
   };
 
@@ -553,22 +727,22 @@
   }), { threshold: 0 });  // 0: schon ein sichtbarer Pixel reicht. Bei hohen Blöcken (Werke auf dem Handy) wären 12 % nie erreicht.
   let navIO = null;
 
-  function curList() { return filterKey === 'all' ? WORKS : WORKS.filter(w => w.s === filterKey); }
+  function curList() { return filterKey === 'featured' ? featured() : filterKey === 'saved' ? WORKS.filter(isSaved) : filterKey === 'all' ? WORKS : WORKS.filter(w => w.s === filterKey); }
   function renderWorks() {
     const grid = $('#grid');
     if (!grid) return;
-    grid.innerHTML = curList().map((w, i) => `
-      <button class="card" style="--i:${i};--w:${w.w};--h:${w.h}" data-i="${i}" aria-label="${esc(w.t)}, Details anzeigen">
-        <div class="ph">
-          <img src="${esc(w.img)}" alt="${esc(w.t)}, ${dim(w)}" loading="lazy" decoding="async" onload="this.classList.add('loaded')">
-        </div>
-        <div class="cap">
-          <span class="t">${esc(w.t)}</span>
-          <span class="m">${dim(w)}</span>
-          <span class="p${w.sold || w.p == null ? ' quiet' : ''}">${w.sold ? '<i class="dot"></i>Verkauft' : (w.p == null ? 'Preis auf Anfrage' : eur(w.p))}</span>
-        </div>
-      </button>`).join('');
+    const list=curList();
+    grid.innerHTML = list.map((w, i) => `
+      <article class="work-card">
+        <button class="card" data-i="${i}" aria-label="${esc(w.t)}, Details anzeigen">
+          <div class="ph"><img src="${esc(w.img)}" alt="${esc(w.t)}, ${esc(dim(w))}" loading="lazy" decoding="async" onload="this.classList.add('loaded')"></div>
+          <div class="cap"><span class="t">${esc(w.t)}</span><span class="m">${esc(dim(w))}${w.sold?' · In Privatbesitz':''}</span></div>
+        </button>
+        <button class="work-save" type="button" data-save-i="${i}" aria-label="${esc(w.t)} merken" aria-pressed="${isSaved(w)}">${isSaved(w)?'♥':'♡'}</button>
+      </article>`).join('') || '<p class="muted">Hier sind noch keine Werke. Mit dem Herz können Sie Werke merken.</p>';
+    $('#moreWorks').innerHTML=filterKey==='featured'?'<button type="button" class="btn ghost" data-f="all">Alle Werke ansehen</button>':'';
     $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === filterKey)));
+    updateSaveCount();
     setPpc();
   }
 
@@ -587,7 +761,7 @@
   try { navState = localStorage.getItem(NAV_KEY); } catch (e) { /* ohne Speicher gilt die Wahl nur bis zum Neuladen */ }
   function applyNav() {
     const site = (LAYOUT && LAYOUT.site) || {};
-    const fixedTop = FORCE_TOP || site.nav === 'oben';
+    const fixedTop = true;
     const side = !fixedTop && navState !== 'oben';
     document.documentElement.classList.toggle('side', side);
     const btn = $('#navToggle');
@@ -642,47 +816,97 @@
       : `${esc(site.brand || '')}${site.brand_sub ? ` <span>${esc(site.brand_sub)}</span>` : ''}`;
     applyNav();
     // Instagram: eigene Angabe der Seite, sonst der erste Instagram-Link aus dem Inhalt (z. B. Kontaktliste)
-    const igUrl = site.instagram || (JSON.stringify(L.sections || []).match(/https?:\/\/(?:www\.)?instagram\.com\/[^"\\\s]+/) || [])[0] || '';
+    const igUrl = 'https://www.instagram.com/rainerpawlaczyk/';
     const igName = (igUrl.replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop() || '');
     const ig = $('#navIg');
     ig.hidden = !igUrl;
     ig.href = igUrl || '#';
     $('#navIgName').textContent = igName ? '@' + igName : 'Instagram';
-    const navSecs = (L.sections || []).filter(s => s.menu);
-    $('#links').innerHTML = navSecs.map(s => `<li><a href="#${esc(s.id)}">${esc(s.menu)}</a></li>`).join('');
+    const sections = (L.sections || []).map(s => s);
+    const preferred = ['hero','werke','ausstellungen','uebermich','kontakt'];
+    if (!PREVIEW) sections.sort((a,b) => (preferred.includes(a.id)?preferred.indexOf(a.id):99)-(preferred.includes(b.id)?preferred.indexOf(b.id):99));
+    const navSecs = sections.filter(s => s.menu);
+    $('#links').innerHTML = navSecs.map(s => `<li><a href="#${esc(s.id)}">${esc(s.id==="uebermich"?"Künstler":s.menu)}</a></li>`).join('');
     const cta = $('#navCta');
-    cta.hidden = !site.cta_label;
-    cta.textContent = site.cta_label || '';
+    cta.hidden = false;
+    cta.textContent = 'Atelierbesuch';
     cta.href = site.cta_href || '#kontakt';
 
-    $('#main').innerHTML = (L.sections || []).map(renderSection).join('');
+    $('#main').innerHTML = sections.map(s => !PREVIEW && s.id === 'hero' && heroWorks().length ? renderHero() : renderSection(s)).join('');
+    if (!PREVIEW) {
+      const worksSection = $('#werke');
+      if (worksSection) {
+        const h=worksSection.querySelector('h2'); if(h) h.textContent='Ausgewählte Werke';
+        const k=worksSection.querySelector('.eyebrow'); if(k) k.hidden=true;
+        const room = document.createElement('section');
+        room.className='room-promo wrap';
+        room.innerHTML='<div class="room-photo"><img src="raeume/sessel.jpg" alt="Beispielraum für eine Hängung" loading="lazy"><img class="room-painting" alt="" loading="lazy"></div><div><p class="eyebrow">Raumansicht</p><h2>An Ihrer Wand</h2><p>Fotografieren Sie Ihre Wand und vergleichen Sie Werke am selben Ort. Ihr Foto bleibt in Ihrem Browser.</p><button class="btn ghost" id="roomStart" type="button">Im eigenen Raum ansehen</button></div>';
+        const choice=heroWorks()[0]||WORKS.find(w=>w.img);
+        if(choice){room.querySelector('.room-painting').src=choice.img; worksSection.after(room);}
+      }
+    }
+    // Auch gespeicherte Links aus dem Layout auf den neuen Instagram-Namen umstellen.
+    $('a[href*="instagram.com/"]').forEach(a=>a.href=igUrl);
+    initHero();
     $('#footer').innerHTML = `<div class="wrap"><p class="fine">Alle Preise inklusive 7 % Mehrwertsteuer.<br>Anlieferung nach Absprache möglich, Kosten werden nach Art und Aufwand berechnet.</p></div><div class="wrap foot"><span>${esc(site.footer || '')}</span><span>${igUrl ? `<a href="${esc(igUrl)}" target="_blank" rel="noopener">Instagram</a> · ` : ''}<a href="impressum.html">Impressum</a> · <a href="https://rainerpawlaczyk.de/datenschutz">Datenschutz</a></span></div>`;
     afterRender();
   }
+
+  let heroIndex=0;
+  function heroWorks(){
+    const names=['Zusammen','Während die Welt geschieht','Nicht die Dinge'];
+    return [...new Set([...names.map(t=>WORKS.find(w=>w.t===t && w.img)).filter(Boolean),...WORKS.filter(w=>w.img && w.s==='nda')])].slice(0,3);
+  }
+  function renderHero(){
+    return `<section class="gallery-hero" id="hero" aria-label="Titelwerke"><button class="hero-image" id="heroOpen" type="button" aria-label="Titelwerk ansehen"><img id="heroArt" alt=""></button><div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">Zeitgenössische Malerei · Münster</p><h1>Ich male den<br>Raum<br><em>dazwischen.</em></h1><a class="btn light" href="#werke">Werke entdecken</a></div><div class="hero-bottom"><button class="hero-caption" type="button" id="heroCaption"></button><div class="hero-controls"><span id="heroPosition" aria-live="polite"></span><button type="button" id="heroPrev" aria-label="Vorheriges Titelbild">‹</button><button type="button" id="heroNext" aria-label="Nächstes Titelbild">›</button></div></div></section>`;
+  }
+  function initHero(){
+    if(!$('#heroArt'))return;
+    const list=heroWorks();
+    const update=()=>{
+      const w=list[heroIndex]; if(!w)return;
+      const image=$('#heroArt'); image.src=w.img; image.alt=w.t+' – Ausschnitt';
+      $('#heroCaption').innerHTML='<strong>'+esc(w.t)+'</strong><span>Ausschnitt · '+esc(dim(w))+'</span>';
+      $('#heroPosition').textContent=(heroIndex+1)+' / '+list.length;
+    };
+    heroIndex=0;update();
+    const move=d=>{heroIndex=(heroIndex+d+list.length)%list.length;update()};
+    $('#heroPrev').addEventListener('click',()=>move(-1));$('#heroNext').addEventListener('click',()=>move(1));
+    const open=()=>openWorkBySrc(list[heroIndex].img);
+    $('#heroOpen').addEventListener('click',open);$('#heroCaption').addEventListener('click',open);
+    $('#roomStart')?.addEventListener('click',()=>{openWorkBySrc(list[0].img);openVz()});
+  }
+  $('#saveNav').addEventListener('click',()=>{filterKey='saved';renderWorks();$('#werke')?.scrollIntoView({behavior:'smooth'})});
 
   // ---------- Werkansicht ----------
   const lb = $('#lb');
   const lbImg = $('#lbImg');
   function showLb() {
     const w = curList()[idx];
+    if (!w) return;
     lbImg.src = w.img;
     lbImg.alt = `${w.t}, ${dim(w)}`;
-    $('#lbSub').textContent = w.sub;
+    $('#lbSub').textContent = w.sub || SERIES[w.s] || '';
+    $('#lbSave').textContent=isSaved(w)?'♥':'♡';
+    $('#lbSave').setAttribute('aria-pressed',String(isSaved(w)));
     $('#lbTitle').textContent = w.t;
     $('#lbSize').textContent = `${dim(w)} (H × B) · Acryl auf Leinwand`;
     $('#lbYear').textContent = w.y;
+    $('#lbRoom').disabled=!(Number(w.w)>0 && Number(w.h)>0);
     $('#lbPrice').innerHTML = w.sold ? '<i class="dot"></i>Verkauft' : (w.p == null ? 'auf Anfrage' : esc(eur(w.p)));
     const mail = $('#lbMail');
     mail.href = mailFor(w);
     mail.textContent = w.sold ? 'Ähnliches Werk anfragen' : 'Fragen zum Werk';
     const buy = $('#lbBuy');
     buy.disabled = !!w.sold;
-    buy.textContent = w.sold ? 'Verkauft' : 'Dieses Werk erwerben';
+    buy.textContent = w.sold ? 'In Privatbesitz' : 'Werk anfragen';
     panelMode = null;
     $('#lbPanel').hidden = true;
     $$('.lb-actions [data-act]').forEach(b => b.setAttribute('aria-pressed', 'false'));
   }
   function openLb(i) {
+    if(!curList()[i]) return;
+    lbOpener=document.activeElement;
     idx = i;
     showLb();
     lb.classList.add('open');
@@ -690,10 +914,15 @@
     document.body.style.overflow = 'hidden';
     $('#lbClose').focus();
   }
+  let lbOpener=null;
+  $('#lbBack').addEventListener('click',()=>closeLb());
+  $('#lbZoom').addEventListener('click',()=>openZoom(lbImg.src,lbImg.alt));
+  $('#lbSave').addEventListener('click',()=>{const w=curList()[idx];toggleSaved(w);if(filterKey==='saved' && !isSaved(w)){closeLb();renderWorks();return;}showLb();renderWorks();});
   function closeLb() {
     lb.classList.remove('open');
     lb.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if(lbOpener && lbOpener.isConnected) lbOpener.focus();else $('#grid .card')?.focus();
   }
   const step = d => { const n = curList().length; idx = (idx + d + n) % n; showLb(); };
   $('#lbClose').addEventListener('click', closeLb);
@@ -818,7 +1047,9 @@
     if (z) { openZoom(z.dataset.zoom, z.alt); return; }
     const pic = e.target.closest('.fig.link');
     if (pic) { openWorkBySrc(pic.dataset.src); return; }
-    const chip = e.target.closest('#filters .chip');
+    const heart=e.target.closest('[data-save-i]');
+    if(heart){const n=Number(heart.dataset.saveI),w=curList()[n];toggleSaved(w);renderWorks();const next=curList().indexOf(w);if(next>=0)document.querySelector('[data-save-i="'+next+'"]')?.focus();else document.querySelector('#filters [data-f="saved"]')?.focus();return;}
+    const chip = e.target.closest('#filters .chip, #moreWorks [data-f]');
     if (chip) { filterKey = chip.dataset.f; renderWorks(); return; }
     const card = e.target.closest('#grid .card');
     if (card) openLb(Number(card.dataset.i));
@@ -869,38 +1100,44 @@
 
   function paintVz() {
     const w = curList()[idx];
+    if(!w) return;
     scene.style.setProperty('--wall', V.wall);
     art.style.setProperty('--aw', w.w);
     art.style.setProperty('--ah', w.h);
     art.style.setProperty('--ax', V.x.toFixed(1));
     art.style.setProperty('--ay', V.y.toFixed(1));
     $('#wallVal').textContent = V.wall + ' cm';
+    $('#vzInquiry').textContent=w.sold?'Ähnliches Werk anfragen':'Werk anfragen';
   }
   // Pixel je cm: wird beim Öffnen festgelegt. Ein Werk bleibt damit gleich groß,
   // wenn der Schieberegler die Wandbreite ändert. Die Wand wird dann größer und schneidet am Rand ab.
   let PPCM = 2;
   function fitScene() {
     const st = $('.vz-stage');
-    PPCM = Math.max(0.6, Math.min(st.clientWidth * 0.92 / 350, st.clientHeight * 0.92 / 260));
+    PPCM = Math.max(0.1, Math.min(st.clientWidth * 0.94 / V.wall, st.clientHeight * 0.94 / V.hcm));
     scene.style.setProperty('--k', PPCM.toFixed(3) + 'px');
   }
   function openVz() {
     const w = curList()[idx];
+    if(!w || !(Number(w.w)>0 && Number(w.h)>0))return;
     $('#vzImg').src = w.img;
     $('#vzImg').alt = w.t;
     $('#vzTitle').textContent = `${w.t} · ${dim(w)}`;
+    $('#vzWorks').innerHTML=curList().filter(x=>x.img && Number(x.w)>0 && Number(x.h)>0).map(x=>`<button class="vz-thumb" type="button" data-room-id="${esc(x.id)}" aria-label="${esc(x.t)}" aria-pressed="${x===w}"><img src="${esc(x.img)}" alt="${esc(x.t)}"></button>`).join('');
     V.x = Math.max(0, (V.wall - w.w) / 2);
     V.y = Math.max(0, 150 - w.h / 2);
     vz.classList.add('open');
     vz.setAttribute('aria-hidden', 'false');
-    fitScene();
-    paintVz();
+    applyScene();
     $('#vzClose').focus();
   }
   function closeVz() {
     vz.classList.remove('open');
     vz.setAttribute('aria-hidden', 'true');
+    $('#lbRoom').focus();
   }
+  $('#vzWorks').addEventListener('click',e=>{const b=e.target.closest('[data-room-id]');if(!b)return;const next=curList().findIndex(w=>String(w.id)===b.dataset.roomId);if(next<0)return;idx=next;const w=curList()[idx];$('#vzImg').src=w.img;$('#vzImg').alt=w.t;$('#vzTitle').textContent=w.t+' · '+dim(w);$('.vz-thumb').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); V.x=clamp(V.x,0,Math.max(0,V.wall-w.w));V.y=clamp(V.y,0,Math.max(0,V.hcm-V.fl-w.h));paintVz();showLb();});
+  $('#vzInquiry').addEventListener('click',()=>{const w=curList()[idx];if(!w)return;if(w.sold){location.href=mailFor(w);return;}openBuy();});
   $('#lbRoom').addEventListener('click', openVz);
   $('#vzClose').addEventListener('click', closeVz);
 
@@ -935,7 +1172,7 @@
 
   function applyScene() {
     const r = V.room;
-    $('#scaleNote').hidden = !(r && !r.wallCm);
+    $('#scaleNote').hidden = !(V.url || (r && !r.wallCm));
     if (r) {
       V.fl = 0;
       scene.style.backgroundImage = `url("${r.img}")`;
@@ -962,6 +1199,8 @@
     scene.style.setProperty('--hcm', V.hcm);
     scene.style.setProperty('--fl', V.fl);
     $('#wallVal').textContent = V.wall + ' cm';
+    const w=curList()[idx]; if(w){V.x=clamp(V.x,0,Math.max(0,V.wall-w.w));V.y=clamp(V.y,0,Math.max(0,V.hcm-V.fl-w.h));}
+    fitScene();
     paintVz();
   }
   function recenter() {
@@ -1021,6 +1260,8 @@
     V.y = clamp(drag.y - (e.clientY - drag.sy) * cmPerPx, 0, Math.max(0, V.hcm - V.fl - w.h));
     paintVz();
   });
+  scene.addEventListener('click',e=>{if(e.target.closest('#art'))return;const w=curList()[idx];if(!w)return;const r=scene.getBoundingClientRect();V.x=clamp((e.clientX-r.left)/PPCM-w.w/2,0,Math.max(0,V.wall-w.w));V.y=clamp((r.bottom-e.clientY)/PPCM-V.fl-w.h/2,0,Math.max(0,V.hcm-V.fl-w.h));paintVz();});
+  art.addEventListener('keydown',e=>{const d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,2],ArrowDown:[0,-2]}[e.key];if(!d)return;e.preventDefault();const w=curList()[idx];V.x=clamp(V.x+d[0],0,Math.max(0,V.wall-w.w));V.y=clamp(V.y+d[1],0,Math.max(0,V.hcm-V.fl-w.h));paintVz();});
   const endDrag = () => { drag = null; art.classList.remove('dragging'); };
   art.addEventListener('pointerup', endDrag);
   art.addEventListener('pointercancel', endDrag);
