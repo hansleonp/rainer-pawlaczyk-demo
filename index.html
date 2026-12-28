@@ -371,9 +371,9 @@
   .more-works{text-align:center;margin-top:34px}
   .more-works:empty{display:none}
   .room-promo{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(35px,7vw,120px);padding-block:clamp(55px,7vw,116px);border-top:1px solid var(--line)}
-  .room-promo .room-photo{position:relative;background:var(--soft);overflow:hidden;aspect-ratio:1.25}
+  .room-promo .room-photo{position:relative;background:var(--soft);overflow:hidden;aspect-ratio:4/3}
   .room-promo .room-photo>img:first-child{width:100%;height:100%;object-fit:cover}
-  .room-painting{position:absolute;left:48%;top:9%;height:40%;width:32%;object-fit:contain;filter:drop-shadow(2px 3px 3px #0005)}
+  .room-painting{position:absolute;left:52%;top:43%;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(2px 4px 3px #0005)}
   .room-promo p:not(.eyebrow){margin-bottom:26px;max-width:38ch}
   #ausstellungen{background:var(--soft)}
   #ausstellungen .dates{border-top:1px solid var(--line)}
@@ -415,6 +415,8 @@
   .vz-thumb[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
   .art img{object-fit:contain}
   .scene.photo{background-size:100% 100%}
+  .scene.photo .art{box-shadow:calc(1.5 * var(--k)) calc(2.5 * var(--k)) calc(5 * var(--k)) rgba(0,0,0,.24),0 0 0 1px rgba(0,0,0,.05)}
+  .vz-loft-name{font-family:Georgia,serif;font-size:1.25rem;font-weight:400;margin:0}
   .scene.photo:after{display:none}
   .cta{display:flex;gap:10px;flex-wrap:wrap}
   @media(max-width:1050px){
@@ -575,9 +577,7 @@
   </div>
   <div class="vz-body">
     <div class="vz-stage">
-      <div class="scene" id="scene">
-        <div class="floor"></div>
-        <div class="sofa"></div>
+      <div class="scene photo" id="scene">
         <div class="art" id="art" tabindex="0" role="group" aria-label="Kunstwerk mit Pfeiltasten verschieben"><img id="vzImg" src="" alt="" draggable="false"></div>
       </div>
     </div>
@@ -585,28 +585,20 @@
       <div><span class="lbl">Werke vergleichen</span><div class="vz-works" id="vzWorks"></div></div>
       <div>
         <span class="lbl">Raum</span>
-        <div class="chips" id="rooms"></div>
+        <p class="vz-loft-name" id="roomName">New Yorker Loft</p>
+        <p class="note" id="loftNote">Beispielansicht mit einheitlichem Maßstab.</p>
       </div>
-      <div>
-        <span class="lbl">Wandfarbe</span>
-        <div class="swatches" id="swatches">
-          <button class="sw" type="button" aria-label="Warmweiß" aria-pressed="true" style="background:#f2f0eb" data-c="#f2f0eb" data-f="#d9d5cc" data-s="#5b5a56"></button>
-          <button class="sw" type="button" aria-label="Weiß" aria-pressed="false" style="background:#ffffff" data-c="#ffffff" data-f="#e6e6e4" data-s="#6b6a66"></button>
-          <button class="sw" type="button" aria-label="Hellgrau" aria-pressed="false" style="background:#d6d7d4" data-c="#d6d7d4" data-f="#bcbdb9" data-s="#4f4e4a"></button>
-          <button class="sw" type="button" aria-label="Anthrazit" aria-pressed="false" style="background:#3d3e3c" data-c="#3d3e3c" data-f="#2a2a29" data-s="#a7a49c"></button>
-        </div>
-      </div>
-      <div>
-        <label class="lbl" for="wall">Breite der sichtbaren Wand <span class="val" id="wallVal">350 cm</span></label>
-        <input type="range" id="wall" min="150" max="600" step="10" value="350" aria-label="Wandbreite in Zentimetern">
-        <p class="note">Messen Sie die im Foto sichtbare Wandbreite. Die Vorschau zeigt das Verhältnis von Werk zu Wand.</p>
-        <p class="note" id="scaleNote" hidden>Das Foto ist nicht kalibriert. Stellen Sie die Breite des fotografierten Ausschnitts ein; die Ansicht bleibt eine Orientierung.</p>
+      <div id="wallScale" hidden>
+        <label class="lbl" for="wall">Breite des sichtbaren Ausschnitts <span class="val" id="wallVal">400 cm</span></label>
+        <input type="range" id="wall" min="150" max="600" step="10" value="400" aria-label="Wandbreite in Zentimetern">
+        <p class="note">Geben Sie die in Ihrem Foto sichtbare Wandbreite an. Die Ansicht zeigt die Größenverhältnisse zur Orientierung.</p>
       </div>
       <div>
         <span class="lbl">Ihre Wand</span>
         <label class="btn ghost sm">Eigenes Foto laden<input type="file" id="photo" accept="image/*" hidden></label>
-        <button class="btn ghost sm" id="noPhoto" type="button" hidden style="margin-top:8px">Beispielwand zeigen</button>
+        <button class="btn ghost sm" id="noPhoto" type="button" hidden style="margin-top:8px">New Yorker Loft anzeigen</button>
         <p class="note">Das Foto bleibt in Ihrem Browser und wird nicht hochgeladen.</p>
+        <p class="note" id="photoError" role="status" hidden>Das Foto konnte nicht geöffnet werden. Bitte wählen Sie eine andere Bilddatei.</p>
       </div>
       <p class="note">Simulation zur Orientierung. Werk ziehen, auf die Wand tippen oder mit Pfeiltasten verschieben.</p><button class="btn primary" id="vzInquiry" type="button">Werk anfragen</button>
     </aside>
@@ -842,9 +834,9 @@
         const k=worksSection.querySelector('.eyebrow'); if(k) k.hidden=true;
         const room = document.createElement('section');
         room.className='room-promo wrap';
-        room.innerHTML='<div class="room-photo"><img src="raeume/sessel.jpg" alt="Beispielraum für eine Hängung" loading="lazy"><img class="room-painting" alt="" loading="lazy"></div><div><p class="eyebrow">Raumansicht</p><h2>An Ihrer Wand</h2><p>Fotografieren Sie Ihre Wand und vergleichen Sie Werke am selben Ort. Ihr Foto bleibt in Ihrem Browser.</p><button class="btn ghost" id="roomStart" type="button">Im eigenen Raum ansehen</button></div>';
+        room.innerHTML='<div class="room-photo"><img src="raeume/new-york-loft.png" alt="New Yorker Loft mit großzügiger Wand" loading="lazy"><img class="room-painting" alt="" loading="lazy"></div><div><p class="eyebrow">Raumansicht</p><h2>An Ihrer Wand</h2><p>Fotografieren Sie Ihre Wand und vergleichen Sie Werke am selben Ort. Ihr Foto bleibt in Ihrem Browser.</p><button class="btn ghost" id="roomStart" type="button">Im eigenen Raum ansehen</button></div>';
         const choice=heroWorks()[0]||WORKS.find(w=>w.img);
-        if(choice){room.querySelector('.room-painting').src=choice.img; worksSection.after(room);}
+        if(choice){const painting=room.querySelector('.room-painting');painting.src=choice.img;painting.style.width=(100*Number(choice.w)/LOFT.wall)+'%';painting.style.height=(100*Number(choice.h)/(LOFT.wall*LOFT.ratio))+'%';worksSection.after(room);}
       }
     }
     // Auch gespeicherte Links aus dem Layout auf den neuen Instagram-Namen umstellen.
@@ -1087,18 +1079,10 @@
   const photoIn = $('#photo');
   const noPhoto = $('#noPhoto');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  // Raumfotos mit festem Maßstab. wallCm = Breite der Wand im Bild in cm, hCm = Bildhöhe in cm.
-  // Werte sind Platzhalter, bis echte Fotos vermessen sind.
-  const ROOMS = [
-    { id: 'beispiel', name: 'Beispielwand' },
-    { id: 'atelier', name: 'Atelier', img: 'https://rainerpawlaczyk.de/wp-content/uploads/2023/12/Atelier-2-24-scaled.jpg', def: 500 },
-    { id: 'atelier2', name: 'Atelier II', img: 'https://rainerpawlaczyk.de/wp-content/uploads/2025/03/IMG_9696-scaled.jpg', def: 500 },
-    // Stockfotos (Pexels-Lizenz, Quelle: pexels.com/photo/12277350, 7587883, 6373688), lokal in raeume/
-    { id: 'wohnzimmer', name: 'Wohnzimmer', img: 'raeume/wohnzimmer.jpg', def: 400 },
-    { id: 'wohnraum', name: 'Wohnraum hell', img: 'raeume/wohnraum.jpg', def: 400 },
-    { id: 'sessel', name: 'Sessel-Ecke', img: 'raeume/sessel.jpg', def: 300 },
-  ];
-  let V = { wall: 350, x: 0, y: 0, url: null, ratio: 0.75, room: null, hcm: 260, fl: 10 };
+  // Ein generiertes Loft als maßstäbliche Beispielansicht; die 400 cm sind ein illustrativer Bildmaßstab.
+  const LOFT = { img: 'raeume/new-york-loft.png', wall: 400, ratio: 0.75, centerX: 0.52, centerY: 0.57 };
+  let V = { wall: LOFT.wall, x: 0, y: 0, url: null, ratio: LOFT.ratio, hcm: LOFT.wall*LOFT.ratio, fl: 0 };
+  let photoRequest = 0;
 
   function paintVz() {
     const w = curList()[idx];
@@ -1126,11 +1110,10 @@
     $('#vzImg').alt = w.t;
     $('#vzTitle').textContent = `${w.t} · ${dim(w)}`;
     $('#vzWorks').innerHTML=curList().filter(x=>x.img && Number(x.w)>0 && Number(x.h)>0).map(x=>`<button class="vz-thumb" type="button" data-room-id="${esc(x.id)}" aria-label="${esc(x.t)}" aria-pressed="${x===w}"><img src="${esc(x.img)}" alt="${esc(x.t)}"></button>`).join('');
-    V.x = Math.max(0, (V.wall - w.w) / 2);
-    V.y = Math.max(0, 150 - w.h / 2);
     vz.classList.add('open');
     vz.setAttribute('aria-hidden', 'false');
     applyScene();
+    recenter();
     $('#vzClose').focus();
   }
   function closeVz() {
@@ -1138,115 +1121,83 @@
     vz.setAttribute('aria-hidden', 'true');
     $('#lbRoom').focus();
   }
-  $('#vzWorks').addEventListener('click',e=>{const b=e.target.closest('[data-room-id]');if(!b)return;const next=curList().findIndex(w=>String(w.id)===b.dataset.roomId);if(next<0)return;idx=next;const w=curList()[idx];$('#vzImg').src=w.img;$('#vzImg').alt=w.t;$('#vzTitle').textContent=w.t+' · '+dim(w);$$('.vz-thumb').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); V.x=clamp(V.x,0,Math.max(0,V.wall-w.w));V.y=clamp(V.y,0,Math.max(0,V.hcm-V.fl-w.h));paintVz();showLb();});
+  $('#vzWorks').addEventListener('click', e => {
+    const b=e.target.closest('[data-room-id]'); if(!b)return;
+    const previous=curList()[idx];
+    const next=curList().findIndex(w=>String(w.id)===b.dataset.roomId); if(next<0)return;
+    const cx=V.x+Number(previous.w)/2, cy=V.y+Number(previous.h)/2;
+    idx=next;
+    const w=curList()[idx];
+    $('#vzImg').src=w.img; $('#vzImg').alt=w.t; $('#vzTitle').textContent=w.t+' · '+dim(w);
+    $$('.vz-thumb').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    V.x=clamp(cx-w.w/2,0,Math.max(0,V.wall-w.w));
+    V.y=clamp(cy-w.h/2,0,Math.max(0,V.hcm-w.h));
+    paintVz(); showLb();
+  });
   $('#vzInquiry').addEventListener('click',()=>{const w=curList()[idx];if(!w)return;if(w.sold){location.href=mailFor(w);return;}openBuy();});
   $('#lbRoom').addEventListener('click', openVz);
   $('#vzClose').addEventListener('click', closeVz);
 
-  $$('#swatches .sw').forEach(b => b.addEventListener('click', () => {
-    $$('#swatches .sw').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    scene.style.setProperty('--wallc', b.dataset.c);
-    scene.style.setProperty('--floorc', b.dataset.f);
-    scene.style.setProperty('--sofac', b.dataset.s);
-  }));
-
   wallIn.addEventListener('input', () => {
-    if (V.room && V.room.wallCm) return;
-    V.wall = Number(wallIn.value);
-    const w = curList()[idx];
-    V.x = clamp(V.x, 0, Math.max(0, V.wall - w.w));
+    if (!V.url) return;
+    const w=curList()[idx];
+    const cx=(V.x+Number(w.w)/2)/V.wall, cy=(V.y+Number(w.h)/2)/V.hcm;
+    V.wall=Number(wallIn.value); V.hcm=V.wall*V.ratio;
+    V.x=cx*V.wall-w.w/2; V.y=cy*V.hcm-w.h/2;
     applyScene();
   });
 
   photoIn.addEventListener('change', () => {
-    const f = photoIn.files[0];
-    if (!f) return;
-    if (V.url) URL.revokeObjectURL(V.url);
-    V.url = URL.createObjectURL(f);
-    V.room = null;
-    $$('#rooms .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.id === 'beispiel')));
-    noPhoto.hidden = false;
-    const probe = new Image();
-    probe.onload = () => { V.ratio = probe.naturalHeight / probe.naturalWidth; applyScene(); };
-    probe.src = V.url;
+    const f=photoIn.files[0]; if(!f)return;
+    const token=++photoRequest;
+    const url=URL.createObjectURL(f);
+    const probe=new Image();
+    $('#photoError').hidden=true;
+    probe.onload=()=>{
+      if(token!==photoRequest){URL.revokeObjectURL(url);return;}
+      if(V.url)URL.revokeObjectURL(V.url);
+      V.url=url; V.ratio=probe.naturalHeight/probe.naturalWidth;
+      V.wall=LOFT.wall; wallIn.value=LOFT.wall;
+      applyScene(); recenter();
+    };
+    probe.onerror=()=>{
+      URL.revokeObjectURL(url);
+      if(token!==photoRequest)return;
+      photoIn.value=''; $('#photoError').hidden=false;
+    };
+    probe.src=url;
   });
-  noPhoto.addEventListener('click', () => chooseRoom(ROOMS[0]));
+  noPhoto.addEventListener('click', () => {
+    photoRequest++;
+    if(V.url)URL.revokeObjectURL(V.url);
+    V.url=null; photoIn.value=''; $('#photoError').hidden=true;
+    applyScene(); recenter();
+  });
 
   function applyScene() {
-    const r = V.room;
-    $('#scaleNote').hidden = !(V.url || (r && !r.wallCm));
-    if (r) {
-      V.fl = 0;
-      scene.style.backgroundImage = `url("${r.img}")`;
-      scene.classList.add('photo');
-      if (r.wallCm) {
-        V.wall = r.wallCm; V.hcm = r.hCm;
-        wallIn.value = r.wallCm; wallIn.disabled = true;
-      } else {
-        V.hcm = V.wall * V.ratio;
-        wallIn.disabled = false;
-      }
-    } else if (V.url) {
-      V.fl = 0; V.hcm = V.wall * V.ratio;
-      wallIn.disabled = false;
-      scene.style.backgroundImage = `url("${V.url}")`;
-      scene.classList.add('photo');
-    } else {
-      V.hcm = 260; V.fl = 10;
-      wallIn.disabled = false;
-      scene.style.backgroundImage = '';
-      scene.classList.remove('photo');
-    }
-    scene.style.setProperty('--wall', V.wall);
-    scene.style.setProperty('--hcm', V.hcm);
-    scene.style.setProperty('--fl', V.fl);
-    $('#wallVal').textContent = V.wall + ' cm';
-    const w=curList()[idx]; if(w){V.x=clamp(V.x,0,Math.max(0,V.wall-w.w));V.y=clamp(V.y,0,Math.max(0,V.hcm-V.fl-w.h));}
-    fitScene();
-    paintVz();
+    const custom=Boolean(V.url);
+    if(!custom){V.wall=LOFT.wall;V.ratio=LOFT.ratio;}
+    V.fl=0; V.hcm=V.wall*V.ratio;
+    scene.style.backgroundImage='url("'+(V.url||LOFT.img)+'")';
+    scene.classList.add('photo');
+    $('#roomName').textContent=custom?'Ihre eigene Wand':'New Yorker Loft';
+    $('#loftNote').hidden=custom;
+    $('#wallScale').hidden=!custom;
+    noPhoto.hidden=!custom;
+    scene.style.setProperty('--wall',V.wall);
+    scene.style.setProperty('--hcm',V.hcm);
+    scene.style.setProperty('--fl',0);
+    $('#wallVal').textContent=V.wall+' cm';
+    const w=curList()[idx];
+    if(w){V.x=clamp(V.x,0,Math.max(0,V.wall-w.w));V.y=clamp(V.y,0,Math.max(0,V.hcm-w.h));}
+    fitScene(); paintVz();
   }
   function recenter() {
-    const w = curList()[idx];
-    V.x = Math.max(0, (V.wall - w.w) / 2);
-    V.y = Math.max(0, 150 - w.h / 2);
+    const w=curList()[idx]; if(!w)return;
+    V.x=clamp(V.wall*(V.url?0.5:LOFT.centerX)-w.w/2,0,Math.max(0,V.wall-w.w));
+    V.y=clamp(V.hcm*(V.url?0.5:LOFT.centerY)-w.h/2,0,Math.max(0,V.hcm-w.h));
     paintVz();
   }
-  function chooseRoom(r) {
-    if (V.url) { URL.revokeObjectURL(V.url); V.url = null; }
-    photoIn.value = '';
-    noPhoto.hidden = true;
-    V.room = r.img ? r : null;
-    if (!V.room) { V.wall = 350; wallIn.value = 350; }
-    if (V.room && !V.room.wallCm) { V.wall = V.room.def; wallIn.value = V.room.def; }
-    $$('#rooms .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.id === r.id)));
-    applyScene();
-    recenter();
-    if (V.room && !V.room.wallCm) {
-      const probe = new Image();
-      probe.onload = () => {
-        if (V.room !== r) return;
-        V.ratio = probe.naturalHeight / probe.naturalWidth;
-        applyScene();
-        recenter();
-      };
-      probe.src = r.img;
-    }
-  }
-  ROOMS.forEach(r => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip';
-    b.textContent = r.name;
-    b.dataset.id = r.id;
-    b.setAttribute('aria-pressed', String(r.id === 'beispiel'));
-    b.addEventListener('click', () => chooseRoom(r));
-    $('#rooms').appendChild(b);
-    if (r.img) {
-      const probe = new Image();
-      probe.onerror = () => b.remove();
-      probe.src = r.img;
-    }
-  });
 
   let drag = null;
   art.addEventListener('pointerdown', e => {
