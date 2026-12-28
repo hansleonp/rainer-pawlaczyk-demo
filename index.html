@@ -684,6 +684,8 @@
     text: p => paras(p.text).map(t => `<p class="${p.size === 'lead' ? 'lead' : p.size === 'muted' ? 'muted' : ''}">${nl(t)}</p>`).join(''),
     quote: p => `<p class="quote">${nl(p.text)}</p>`,
     image: p => {
+      // Nur dieses vorhandene Porträt wird durch die restaurierte, lokale Fassung ersetzt.
+      if (p.src === "https://rainerpawlaczyk.de/wp-content/uploads/2026/08/RainerPawlaczyk-Portrait.webp") p = {...p, src: "assets/rainer-pawlaczyk-portrait-restauriert.png"};
       const auto = p.ratio === 'auto';
       const style = auto || !p.ratio ? '' : ` style="aspect-ratio:${esc(p.ratio)}"`;
       // Bild eines Werks (z. B. das Titelbild): ein Klick öffnet das Werk
