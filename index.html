@@ -523,12 +523,11 @@
         <div><dt>Preis</dt><dd id="lbPrice"></dd></div>
       </dl>
       <div class="lb-actions">
-        <button class="btn ghost" id="lbRoom" type="button">Im eigenen Raum ansehen</button>
-        <button class="btn primary" type="button" id="lbBuy">Werk anfragen</button>
-        <button class="btn ghost" type="button" data-act="text" aria-pressed="false">Werktext</button>
         <button class="btn ghost" type="button" data-act="detail" aria-pressed="false">Detailfotos</button>
+        <button class="btn ghost" type="button" data-act="text" aria-pressed="false">Werktext</button>
+        <button class="btn ghost" id="lbRoom" type="button">Im eigenen Raum ansehen</button>
         <a class="btn ghost" id="lbMail" href="#">Fragen zum Werk</a>
-
+        <button class="btn primary" type="button" id="lbBuy">Werk erwerben</button>
       </div>
       <div class="lb-panel" id="lbPanel" hidden></div>
     </div>
@@ -600,7 +599,7 @@
         <p class="note">Das Foto bleibt in Ihrem Browser und wird nicht hochgeladen.</p>
         <p class="note" id="photoError" role="status" hidden>Das Foto konnte nicht geöffnet werden. Bitte wählen Sie eine andere Bilddatei.</p>
       </div>
-      <p class="note">Simulation zur Orientierung. Werk ziehen, auf die Wand tippen oder mit Pfeiltasten verschieben.</p><button class="btn primary" id="vzInquiry" type="button">Werk anfragen</button>
+      <p class="note">Simulation zur Orientierung. Werk ziehen, auf die Wand tippen oder mit Pfeiltasten verschieben.</p><button class="btn primary" id="vzInquiry" type="button">Werk erwerben</button>
     </aside>
   </div>
 </div>
@@ -916,16 +915,14 @@
     $('#lbSize').textContent = `${dim(w)} (H × B) · Acryl auf Leinwand`;
     $('#lbYear').textContent = w.y;
     $('#lbYear').parentElement.style.display = w.y ? '' : 'none';
-    $('.lb-actions [data-act="text"]').style.display = w.d ? '' : 'none';
     $('#lbRoom').disabled=!(Number(w.w)>0 && Number(w.h)>0);
     $('#lbPrice').innerHTML = w.sold ? '<i class="dot"></i>Verkauft' : (w.p == null ? 'auf Anfrage' : esc(eur(w.p)));
     const mail = $('#lbMail');
     mail.href = mailFor(w);
     mail.textContent = w.sold ? 'Ähnliches Werk anfragen' : 'Fragen zum Werk';
     const buy = $('#lbBuy');
-    buy.style.display = ['preview-wo-es-beginnt','preview-wo-wir-stehen'].includes(w.id) ? 'none' : '';
     buy.disabled = !!w.sold;
-    buy.textContent = w.sold ? 'In Privatbesitz' : 'Werk anfragen';
+    buy.textContent = w.sold ? 'In Privatbesitz' : 'Werk erwerben';
     panelMode = null;
     $('#lbPanel').hidden = true;
     $$('.lb-actions [data-act]').forEach(b => b.setAttribute('aria-pressed', 'false'));
@@ -985,6 +982,11 @@
   function openBuy() {
     const w = curList()[idx];
     if (w.sold) return;
+    // Works without a database ID cannot use the catalog inquiry form yet.
+    if (['preview-wo-es-beginnt','preview-wo-wir-stehen'].includes(w.id)) {
+      location.href = 'mailto:pawlaczyk@web.de?subject=' + encodeURIComponent(`Kaufinteresse: ${w.t} (${dim(w)})`);
+      return;
+    }
     buyWork = w;
     $('#fmSub').textContent = w.sub;
     $('#fmTitle').textContent = `${w.t} · ${dim(w)}`;
@@ -1125,7 +1127,7 @@
     art.style.setProperty('--ax', V.x.toFixed(1));
     art.style.setProperty('--ay', V.y.toFixed(1));
     $('#wallVal').textContent = V.wall + ' cm';
-    $('#vzInquiry').textContent=w.sold?'Ähnliches Werk anfragen':'Werk anfragen';
+    $('#vzInquiry').textContent=w.sold?'Ähnliches Werk anfragen':'Werk erwerben';
   }
   // Pixel je cm: wird beim Öffnen festgelegt. Ein Werk bleibt damit gleich groß,
   // wenn der Schieberegler die Wandbreite ändert. Die Wand wird dann größer und schneidet am Rand ab.
