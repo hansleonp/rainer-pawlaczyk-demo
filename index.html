@@ -659,11 +659,32 @@
   let idx = 0;
 
   // Werke, Ausstellungen und Presse aus ihren Listen
+  // Isolated preview until the work is approved for the shared catalog.
+  async function previewPainting() {
+    const photo = new Image();
+    photo.src = 'assets/wo-es-beginnt.jpg';
+    try {
+      await photo.decode();
+      // Show only the canvas, without the surrounding studio wall.
+      const canvas = document.createElement('canvas');
+      canvas.width = 2568;
+      canvas.height = 3424;
+      canvas.getContext('2d').drawImage(photo, 182, 236, 2574, 3460, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.96));
+      return blob ? URL.createObjectURL(blob) : photo.src;
+    } catch { return photo.src; }
+  }
   const dataReady = Promise.all([
     sbGet('works', 'select=*&visible=eq.true&order=sort_order.asc'),
     sbGet('exhibitions', 'select=*&visible=eq.true&order=sort_order.asc'),
     sbGet('press', 'select=*&visible=eq.true&order=sort_order.asc'),
-  ]).then(([works, exh, press]) => {
+      previewPainting(),
+  ]).then(([works, exh, press, painting]) => {
+    const title = 'Wo es beginnt';
+    const existing = works.find(w => w.title.trim().toLowerCase() === title.toLowerCase());
+    works = [{ ...existing, id: existing?.id ?? 'preview-wo-es-beginnt', title,
+      width_cm:120, height_cm:160, image_url:painting },
+      ...works.filter(w => w !== existing)];
     EXH = exh;
     PRESS = press;
     WORKS = works.map(w => ({ id: w.id, t: w.title, s: w.series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold, img: w.image_url || '', sub: w.subtitle || SERIES[w.series], d: w.description || '', det: w.detail_images || [] }));
@@ -848,8 +869,8 @@
 
   let heroIndex=0;
   function heroWorks(){
-    const names=['Zusammen','Während die Welt geschieht','Nicht die Dinge'];
-    return [...new Set([...names.map(t=>WORKS.find(w=>w.t===t && w.img)).filter(Boolean),...WORKS.filter(w=>w.img && w.s==='nda')])].slice(0,3);
+    const names=['Wo es beginnt','Zusammen','Während die Welt geschieht','Nicht die Dinge'];
+    return [...new Set([...names.map(t=>WORKS.find(w=>w.t===t && w.img)).filter(Boolean),...WORKS.filter(w=>w.img && w.s==='nda')])].slice(0,names.length);
   }
   function renderHero(){
     return `<section class="gallery-hero" id="hero" aria-label="Titelwerke"><button class="hero-image" id="heroOpen" type="button" aria-label="Titelwerk ansehen"><img id="heroArt" alt=""></button><div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">Zeitgenössische Malerei · Münster</p><h1>Ich male den <br>Raum <br><em>dazwischen.</em></h1><a class="btn light" href="#werke">Werke entdecken</a></div><div class="hero-bottom"><button class="hero-caption" type="button" id="heroCaption"></button><div class="hero-controls"><span id="heroPosition" aria-live="polite"></span><button type="button" id="heroPrev" aria-label="Vorheriges Titelbild">‹</button><button type="button" id="heroNext" aria-label="Nächstes Titelbild">›</button></div></div></section>`;
@@ -859,7 +880,8 @@
     const list=heroWorks();
     const update=()=>{
       const w=list[heroIndex]; if(!w)return;
-      const image=$('#heroArt'); image.src=w.img; image.alt=w.t+' – Ausschnitt';
+      const image=$('#heroArt'); image.style.objectPosition=w.t==='Wo es beginnt' ? '50% 67%' : '';
+      image.src=w.img; image.alt=w.t+' – Ausschnitt';
       $('#heroCaption').innerHTML='<strong>'+esc(w.t)+'</strong><span>Ausschnitt · '+esc(dim(w))+'</span>';
       $('#heroPosition').textContent=(heroIndex+1)+' / '+list.length;
     };
@@ -886,12 +908,15 @@
     $('#lbTitle').textContent = w.t;
     $('#lbSize').textContent = `${dim(w)} (H × B) · Acryl auf Leinwand`;
     $('#lbYear').textContent = w.y;
+    $('#lbYear').parentElement.style.display = w.y ? '' : 'none';
+    $('.lb-actions [data-act="text"]').style.display = w.d ? '' : 'none';
     $('#lbRoom').disabled=!(Number(w.w)>0 && Number(w.h)>0);
     $('#lbPrice').innerHTML = w.sold ? '<i class="dot"></i>Verkauft' : (w.p == null ? 'auf Anfrage' : esc(eur(w.p)));
     const mail = $('#lbMail');
     mail.href = mailFor(w);
     mail.textContent = w.sold ? 'Ähnliches Werk anfragen' : 'Fragen zum Werk';
     const buy = $('#lbBuy');
+    buy.style.display = w.id === 'preview-wo-es-beginnt' ? 'none' : '';
     buy.disabled = !!w.sold;
     buy.textContent = w.sold ? 'In Privatbesitz' : 'Werk anfragen';
     panelMode = null;
