@@ -341,7 +341,7 @@
   .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 15%,rgba(15,24,29,.12) 44%,rgba(10,18,24,.52) 100%),linear-gradient(0deg,rgba(8,15,20,.48),transparent 25%);pointer-events:none}
   .hero-copy{position:relative;margin-left:53.7%;width:46.3%;padding:42px clamp(22px,5vw,104px) 96px 0;pointer-events:none}
   .hero-copy .eyebrow{color:#fff;margin-bottom:22px}
-  .hero-copy h1{font-size:clamp(3.2rem,6.1vw,7.15rem);line-height:.96;color:#fff;margin:0 0 34px;text-wrap:balance;letter-spacing:-.045em}
+  .hero-copy h1{font-size:clamp(2.5rem,4.65vw,5.6rem);line-height:1.04;color:#fff;margin:0 0 34px;text-wrap:balance;letter-spacing:-.045em}
   .hero-copy .btn{pointer-events:auto;font-size:.88rem}
   .hero-bottom{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;padding:20px clamp(22px,5.4vw,112px) 34px;gap:12px;pointer-events:none}
   .hero-caption{color:#fff;border:0;background:none;cursor:pointer;text-align:left;display:grid;gap:2px;pointer-events:auto}
@@ -435,8 +435,7 @@
     .hero-image img{object-position:center}
     .hero-shade{background:linear-gradient(0deg,rgba(12,21,30,.76),rgba(12,21,30,.12) 65%,transparent)}
     .hero-copy{margin:0;width:100%;padding:28px 25px 116px}
-    .hero-copy h1{font-size:clamp(3rem,9vw,4.6rem)}
-    .hero-copy h1 br{display:none}
+    .hero-copy h1{font-size:clamp(2.2rem,9.5vw,4.15rem)}
     .hero-copy .eyebrow{margin-bottom:18px}
     .gallery-hero.show-shoes .hero-copy{padding-bottom:188px}
     .hero-bottom{padding-bottom:22px}
@@ -461,7 +460,7 @@
     .nav .links a{font-size:.79rem}
     .brand img{max-width:134px}
     .gallery-hero{min-height:560px}
-    .hero-copy h1{font-size:clamp(2.85rem,12vw,3.5rem)}
+    .hero-copy h1{font-size:clamp(1.7rem,10vw,2.6rem)}
     .hero-caption strong{font-size:1.08rem}
     .hero-caption span{font-size:.7rem}
     .cap .t{font-size:1.15rem}
@@ -880,7 +879,7 @@
     return [...new Set([...names.map(t=>WORKS.find(w=>w.t===t && w.img)).filter(Boolean),...WORKS.filter(w=>w.img && w.s==='nda')])].slice(0,names.length);
   }
   function renderHero(){
-    return `<section class="gallery-hero" id="hero" aria-label="Titelwerke"><button class="hero-image" id="heroOpen" type="button" aria-label="Titelwerk ansehen"><img id="heroArt" alt=""></button><div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">Zeitgenössische Malerei · Münster</p><h1>Ich male den <br>Raum <br><em>dazwischen.</em></h1><a class="btn light" href="#werke">Werke entdecken</a></div><div class="hero-bottom"><button class="hero-caption" type="button" id="heroCaption"></button><div class="hero-controls"><span id="heroPosition" aria-live="polite"></span><button type="button" id="heroPrev" aria-label="Vorheriges Titelbild">‹</button><button type="button" id="heroNext" aria-label="Nächstes Titelbild">›</button></div></div></section>`;
+    return `<section class="gallery-hero" id="hero" aria-label="Titelwerke"><button class="hero-image" id="heroOpen" type="button" aria-label="Titelwerk ansehen"><img id="heroArt" alt=""></button><div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">Zeitgenössische Malerei · Münster</p><h1>Ich male den <br>Raum zwischen <br><em>Frage und Antwort.</em></h1><a class="btn light" href="#werke">Werke entdecken</a></div><div class="hero-bottom"><button class="hero-caption" type="button" id="heroCaption"></button><div class="hero-controls"><span id="heroPosition" aria-live="polite"></span><button type="button" id="heroPrev" aria-label="Vorheriges Titelbild">‹</button><button type="button" id="heroNext" aria-label="Nächstes Titelbild">›</button></div></div></section>`;
   }
   function initHero(){
     if(!$('#heroArt'))return;
