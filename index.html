@@ -638,7 +638,7 @@
   let saved = new Set();
   try { const ids = JSON.parse(localStorage.getItem(FAVORITES) || '[]'); if (Array.isArray(ids)) saved = new Set(ids.map(String)); } catch (_) {}
   const isSaved = w => !!w && saved.has(String(w.id));
-  const orderTitles = ['Wo es beginnt','Während die Welt geschieht','Nicht die Dinge','Zusammen','Möglich','Großer Raum. Kleines Leben','Spielraum','Sprachlos'];
+  const orderTitles = ['Wo es beginnt','Wo wir stehen','Während die Welt geschieht','Nicht die Dinge','Zusammen','Möglich','Großer Raum. Kleines Leben','Spielraum','Sprachlos'];
   const featured = () => {
     const picked = orderTitles.map(t => WORKS.find(w => w.t.toLocaleLowerCase('de') === t.toLocaleLowerCase('de'))).filter(Boolean);
     return [...new Set([...picked,...WORKS.filter(w => w.s === 'nda' && w.img)])].slice(0,8);
@@ -660,16 +660,16 @@
 
   // Werke, Ausstellungen und Presse aus ihren Listen
   // Isolated preview until the work is approved for the shared catalog.
-  async function previewPainting() {
+  async function previewPainting(src, width, height, crop) {
     const photo = new Image();
-    photo.src = 'assets/wo-es-beginnt.jpg';
+    photo.src = src;
     try {
       await photo.decode();
       // Show only the canvas, without the surrounding studio wall.
       const canvas = document.createElement('canvas');
-      canvas.width = 2568;
-      canvas.height = 3424;
-      canvas.getContext('2d').drawImage(photo, 182, 236, 2574, 3460, 0, 0, canvas.width, canvas.height);
+      canvas.width = width;
+      canvas.height = height;
+      canvas.getContext('2d').drawImage(photo, ...crop, 0, 0, width, height);
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.96));
       return blob ? URL.createObjectURL(blob) : photo.src;
     } catch { return photo.src; }
@@ -678,13 +678,19 @@
     sbGet('works', 'select=*&visible=eq.true&order=sort_order.asc'),
     sbGet('exhibitions', 'select=*&visible=eq.true&order=sort_order.asc'),
     sbGet('press', 'select=*&visible=eq.true&order=sort_order.asc'),
-      previewPainting(),
-  ]).then(([works, exh, press, painting]) => {
-    const title = 'Wo es beginnt';
-    const existing = works.find(w => w.title.trim().toLowerCase() === title.toLowerCase());
-    works = [{ ...existing, id: existing?.id ?? 'preview-wo-es-beginnt', title,
-      width_cm:120, height_cm:160, image_url:painting },
-      ...works.filter(w => w !== existing)];
+    previewPainting('assets/wo-es-beginnt.jpg', 2568, 3424, [182, 236, 2574, 3460]),
+    previewPainting('assets/wo-wir-stehen.jpg', 509, 769, [70, 39, 509, 769]),
+  ]).then(([works, exh, press, first, second]) => {
+    const pinned = [
+      { title:'Wo es beginnt', id:'preview-wo-es-beginnt', width_cm:120, height_cm:160, image_url:first },
+      { title:'Wo wir stehen', id:'preview-wo-wir-stehen', width_cm:140, height_cm:200, image_url:second }
+    ];
+    const key = w => w.title.trim().toLowerCase();
+    const titles = new Set(pinned.map(key));
+    works = [...pinned.map(entry => {
+      const existing = works.find(w => key(w) === key(entry));
+      return { ...existing, ...entry, id: existing?.id ?? entry.id };
+    }), ...works.filter(w => !titles.has(key(w)))];
     EXH = exh;
     PRESS = press;
     WORKS = works.map(w => ({ id: w.id, t: w.title, s: w.series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold, img: w.image_url || '', sub: w.subtitle || SERIES[w.series], d: w.description || '', det: w.detail_images || [] }));
@@ -869,7 +875,7 @@
 
   let heroIndex=0;
   function heroWorks(){
-    const names=['Wo es beginnt','Zusammen','Während die Welt geschieht','Nicht die Dinge'];
+    const names=['Wo es beginnt','Wo wir stehen','Zusammen','Während die Welt geschieht','Nicht die Dinge'];
     return [...new Set([...names.map(t=>WORKS.find(w=>w.t===t && w.img)).filter(Boolean),...WORKS.filter(w=>w.img && w.s==='nda')])].slice(0,names.length);
   }
   function renderHero(){
@@ -880,7 +886,7 @@
     const list=heroWorks();
     const update=()=>{
       const w=list[heroIndex]; if(!w)return;
-      const image=$('#heroArt'); image.style.objectPosition=w.t==='Wo es beginnt' ? '50% 67%' : '';
+      const image=$('#heroArt'); image.style.objectPosition=w.t==='Wo es beginnt' ? '50% 67%' : w.t==='Wo wir stehen' ? '50% 83%' : '';
       image.src=w.img; image.alt=w.t+' – Ausschnitt';
       $('#heroCaption').innerHTML='<strong>'+esc(w.t)+'</strong><span>Ausschnitt · '+esc(dim(w))+'</span>';
       $('#heroPosition').textContent=(heroIndex+1)+' / '+list.length;
@@ -916,7 +922,7 @@
     mail.href = mailFor(w);
     mail.textContent = w.sold ? 'Ähnliches Werk anfragen' : 'Fragen zum Werk';
     const buy = $('#lbBuy');
-    buy.style.display = w.id === 'preview-wo-es-beginnt' ? 'none' : '';
+    buy.style.display = ['preview-wo-es-beginnt','preview-wo-wir-stehen'].includes(w.id) ? 'none' : '';
     buy.disabled = !!w.sold;
     buy.textContent = w.sold ? 'In Privatbesitz' : 'Werk anfragen';
     panelMode = null;
