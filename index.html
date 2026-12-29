@@ -637,6 +637,8 @@
   let saved = new Set();
   try { const ids = JSON.parse(localStorage.getItem(FAVORITES) || '[]'); if (Array.isArray(ids)) saved = new Set(ids.map(String)); } catch (_) {}
   const isSaved = w => !!w && saved.has(String(w.id));
+  const isSoldTitle = title => /^großer\s+raum\s*\.?\s*kleines\s+leben\.?$/i.test(title.trim());
+  const soldBadge = '<span style="white-space:nowrap"><i class="dot" aria-hidden="true"></i>Sold</span>';
   const orderTitles = ['Wo es beginnt','Wo wir stehen','Während die Welt geschieht','Nicht die Dinge','Zusammen','Möglich','Großer Raum. Kleines Leben','Spielraum','Sprachlos'];
   const featured = () => {
     const picked = orderTitles.map(t => WORKS.find(w => w.t.toLocaleLowerCase('de') === t.toLocaleLowerCase('de'))).filter(Boolean);
@@ -692,7 +694,7 @@
     }), ...works.filter(w => !titles.has(key(w)))];
     EXH = exh;
     PRESS = press;
-    WORKS = works.map(w => ({ id: w.id, t: w.title, s: w.series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold, img: w.image_url || '', sub: w.subtitle || SERIES[w.series], d: w.description || '', det: w.detail_images || [] }));
+    WORKS = works.map(w => ({ id: w.id, t: w.title, s: w.series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold || isSoldTitle(w.title), img: w.image_url || '', sub: w.subtitle || SERIES[w.series], d: w.description || '', det: w.detail_images || [] }));
   });
 
   // ---------- Bausteine ----------
@@ -754,9 +756,9 @@
     const list=curList();
     grid.innerHTML = list.map((w, i) => `
       <article class="work-card">
-        <button class="card" data-i="${i}" aria-label="${esc(w.t)}, Details anzeigen">
+        <button class="card" data-i="${i}" aria-label="${esc(w.t)}${isSoldTitle(w.t) ? ', Sold' : ''}, Details anzeigen">
           <div class="ph"><img src="${esc(w.img)}" alt="${esc(w.t)}, ${esc(dim(w))}" loading="lazy" decoding="async" onload="this.classList.add('loaded')"></div>
-          <div class="cap"><span class="t">${esc(w.t)}</span><span class="m">${esc(dim(w))}${w.sold?' · In Privatbesitz':''}</span></div>
+          <div class="cap"><span class="t">${esc(w.t)}</span><span class="m">${esc(dim(w))}${isSoldTitle(w.t) ? ' &nbsp; '+soldBadge : w.sold ? ' · In Privatbesitz' : ''}</span></div>
         </button>
         <button class="work-save" type="button" data-save-i="${i}" aria-label="${esc(w.t)} merken" aria-pressed="${isSaved(w)}">${isSaved(w)?'♥':'♡'}</button>
       </article>`).join('') || '<p class="muted">Hier sind noch keine Werke. Mit dem Herz können Sie Werke merken.</p>';
@@ -916,11 +918,13 @@
     $('#lbYear').textContent = w.y;
     $('#lbYear').parentElement.style.display = w.y ? '' : 'none';
     $('#lbRoom').disabled=!(Number(w.w)>0 && Number(w.h)>0);
-    $('#lbPrice').innerHTML = w.sold ? '<i class="dot"></i>Verkauft' : (w.p == null ? 'auf Anfrage' : esc(eur(w.p)));
+    $('#lbPrice').previousElementSibling.textContent = isSoldTitle(w.t) ? 'Status' : 'Preis';
+    $('#lbPrice').innerHTML = isSoldTitle(w.t) ? soldBadge : w.sold ? '<i class="dot"></i>Verkauft' : (w.p == null ? 'auf Anfrage' : esc(eur(w.p)));
     const mail = $('#lbMail');
     mail.href = mailFor(w);
     mail.textContent = w.sold ? 'Ähnliches Werk anfragen' : 'Fragen zum Werk';
     const buy = $('#lbBuy');
+    buy.style.display = isSoldTitle(w.t) ? 'none' : '';
     buy.disabled = !!w.sold;
     buy.textContent = w.sold ? 'In Privatbesitz' : 'Werk erwerben';
     panelMode = null;
@@ -1137,12 +1141,16 @@
     PPCM = Math.max(0.1, Math.min(st.clientWidth * 0.94 / V.wall, st.clientHeight * 0.94 / V.hcm));
     scene.style.setProperty('--k', PPCM.toFixed(3) + 'px');
   }
+  function setRoomTitle(w) {
+    $('#vzTitle').textContent = w.t+' · '+dim(w);
+    if (isSoldTitle(w.t)) $('#vzTitle').insertAdjacentHTML('beforeend', ' &nbsp; '+soldBadge);
+  }
   function openVz() {
     const w = curList()[idx];
     if(!w || !(Number(w.w)>0 && Number(w.h)>0))return;
     $('#vzImg').src = w.img;
     $('#vzImg').alt = w.t;
-    $('#vzTitle').textContent = `${w.t} · ${dim(w)}`;
+    setRoomTitle(w);
     $('#vzWorks').innerHTML=curList().filter(x=>x.img && Number(x.w)>0 && Number(x.h)>0).map(x=>`<button class="vz-thumb" type="button" data-room-id="${esc(x.id)}" aria-label="${esc(x.t)}" aria-pressed="${x===w}"><img src="${esc(x.img)}" alt="${esc(x.t)}"></button>`).join('');
     vz.classList.add('open');
     vz.setAttribute('aria-hidden', 'false');
@@ -1162,7 +1170,7 @@
     const cx=V.x+Number(previous.w)/2, cy=V.y+Number(previous.h)/2;
     idx=next;
     const w=curList()[idx];
-    $('#vzImg').src=w.img; $('#vzImg').alt=w.t; $('#vzTitle').textContent=w.t+' · '+dim(w);
+    $('#vzImg').src=w.img; $('#vzImg').alt=w.t; setRoomTitle(w);
     $$('.vz-thumb').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     V.x=clamp(cx-w.w/2,0,Math.max(0,V.wall-w.w));
     V.y=clamp(cy-w.h/2,0,Math.max(0,V.hcm-w.h));
