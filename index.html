@@ -358,6 +358,9 @@
   #werke .filters .chip{font-size:.88rem;min-height:44px}
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(28px,4vw,60px)}
   .work-card{position:relative;min-width:0}
+  .series-heading{grid-column:1/-1;display:flex;align-items:center;gap:clamp(16px,3vw,42px);margin:0 0 calc(-1 * clamp(6px,1vw,15px));font:400 clamp(1.7rem,3.2vw,3.2rem)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.035em}
+  .series-heading::after{content:'';flex:1;height:1px;background:var(--line)}
+  .series-heading:not(:first-child){margin-top:clamp(20px,3vw,45px)}
   .grid .card{width:100%;animation:none}
   .grid .ph{width:100%;height:auto;aspect-ratio:4/4.65;background:var(--soft);display:grid;place-items:center;padding:clamp(20px,3.8vw,65px);overflow:visible}
   .grid .ph img{height:100%;width:100%;min-height:0;min-width:0;max-height:100%;object-fit:contain;opacity:1;filter:drop-shadow(3px 6px 5px #00000020);transition:transform .32s ease}
@@ -694,7 +697,16 @@
     }), ...works.filter(w => !titles.has(key(w)))];
     EXH = exh;
     PRESS = press;
-    WORKS = works.map(w => ({ id: w.id, t: w.title, s: w.series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold || isSoldTitle(w.title), img: w.image_url || '', sub: w.subtitle || SERIES[w.series], d: w.description || '', det: w.detail_images || [] }));
+    // Classify before filtering so the selection and saved works use the same series.
+    const lastAnswer = works.findIndex(w => key(w) === 'wahrheit');
+    WORKS = works.map((w, index) => {
+      const series = w.series === 'fa' ? 'fa'
+        : lastAnswer < 0 ? (w.series || 'nda')
+        : index <= lastAnswer ? 'nda' : 'wwsn';
+      const subtitle = w.subtitle && !Object.values(SERIES).includes(w.subtitle.trim())
+        ? w.subtitle : SERIES[series];
+      return { id: w.id, t: w.title, s: series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold || isSoldTitle(w.title), img: w.image_url || '', sub: subtitle, d: w.description || '', det: w.detail_images || [] };
+    });
   });
 
   // ---------- Bausteine ----------
@@ -755,6 +767,7 @@
     if (!grid) return;
     const list=curList();
     grid.innerHTML = list.map((w, i) => `
+      ${i === 0 || w.s !== list[i-1].s ? `<h3 class="series-heading">${esc(SERIES[w.s])}</h3>` : ''}
       <article class="work-card">
         <button class="card" data-i="${i}" aria-label="${esc(w.t)}${isSoldTitle(w.t) ? ', Sold' : ''}, Details anzeigen">
           <div class="ph"><img src="${esc(w.img)}" alt="${esc(w.t)}, ${esc(dim(w))}" loading="lazy" decoding="async" onload="this.classList.add('loaded')"></div>
