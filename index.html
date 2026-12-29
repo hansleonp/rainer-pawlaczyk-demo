@@ -438,6 +438,7 @@
     .hero-copy h1{font-size:clamp(3rem,9vw,4.6rem)}
     .hero-copy h1 br{display:none}
     .hero-copy .eyebrow{margin-bottom:18px}
+    .gallery-hero.show-shoes .hero-copy{padding-bottom:188px}
     .hero-bottom{padding-bottom:22px}
     .hero-controls button{width:40px;height:40px}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
@@ -887,6 +888,7 @@
     const update=()=>{
       const w=list[heroIndex]; if(!w)return;
       const image=$('#heroArt'); image.style.objectPosition=w.t==='Wo es beginnt' ? '50% 67%' : w.t==='Wo wir stehen' ? '50% 83%' : '';
+      image.closest('.gallery-hero').classList.toggle('show-shoes',w.t==='Wo wir stehen');
       image.src=w.img; image.alt=w.t+' – Ausschnitt';
       $('#heroCaption').innerHTML='<strong>'+esc(w.t)+'</strong><span>Ausschnitt · '+esc(dim(w))+'</span>';
       $('#heroPosition').textContent=(heroIndex+1)+' / '+list.length;
