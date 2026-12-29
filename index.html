@@ -622,7 +622,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nl = s => esc(s).replace(/\n/g, '<br>');
   const paras = s => String(s ?? '').split(/\n\s*\n/).filter(x => x.trim() !== '');
-  const eur = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const eur = (n, digits = 0) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: digits, maximumFractionDigits: digits });
   const FORCE_TOP = new URLSearchParams(location.search).has('leiste');
   // Maße wie im Kunsthandel üblich: Höhe × Breite
   const dim = w => Number(w.h)>0 && Number(w.w)>0 ? `${w.h} × ${w.w} cm` : "Maße auf Anfrage";
@@ -642,10 +642,10 @@
   const isSaved = w => !!w && saved.has(String(w.id));
   const isSoldTitle = title => /^großer\s+raum\s*\.?\s*kleines\s+leben\.?$/i.test(title.trim());
   const soldBadge = '<span style="white-space:nowrap"><i class="dot" aria-hidden="true"></i>Sold</span>';
-  const orderTitles = ['Wo es beginnt','Wo wir stehen','Während die Welt geschieht','Nicht die Dinge','Zusammen','Möglich','Großer Raum. Kleines Leben','Spielraum','Sprachlos'];
+  const orderTitles = ['Wo es beginnt','Wo wir stehen','Was bleibt?','Während die Welt geschieht','Nicht die Dinge','Zusammen','Möglich','Großer Raum. Kleines Leben','Spielraum','Sprachlos'];
   const featured = () => {
     const picked = orderTitles.map(t => WORKS.find(w => w.t.toLocaleLowerCase('de') === t.toLocaleLowerCase('de'))).filter(Boolean);
-    return [...new Set([...picked,...WORKS.filter(w => w.s === 'nda' && w.img)])].slice(0,8);
+    return [...new Set([...picked,...WORKS.filter(w => w.s === 'nda' && w.img)])].slice(0,9);
   };
   function updateSaveCount(){
     const n = WORKS.filter(isSaved).length;
@@ -687,7 +687,8 @@
   ]).then(([works, exh, press, first, second]) => {
     const pinned = [
       { title:'Wo es beginnt', id:'preview-wo-es-beginnt', width_cm:120, height_cm:160, image_url:first },
-      { title:'Wo wir stehen', id:'preview-wo-wir-stehen', width_cm:140, height_cm:200, image_url:second }
+      { title:'Wo wir stehen', id:'preview-wo-wir-stehen', width_cm:140, height_cm:200, image_url:second },
+      { title:'Was bleibt?', id:'preview-was-bleibt', series:'nda', width_cm:80, height_cm:100, price_eur:1690, image_url:'assets/was-bleibt.jpg' }
     ];
     const key = w => w.title.trim().toLowerCase();
     const titles = new Set(pinned.map(key));
@@ -932,7 +933,7 @@
     $('#lbYear').parentElement.style.display = w.y ? '' : 'none';
     $('#lbRoom').disabled=!(Number(w.w)>0 && Number(w.h)>0);
     $('#lbPrice').previousElementSibling.textContent = isSoldTitle(w.t) ? 'Status' : 'Preis';
-    $('#lbPrice').innerHTML = isSoldTitle(w.t) ? soldBadge : w.sold ? '<i class="dot"></i>Verkauft' : (w.p == null ? 'auf Anfrage' : esc(eur(w.p)));
+    $('#lbPrice').innerHTML = isSoldTitle(w.t) ? soldBadge : w.sold ? '<i class="dot"></i>Verkauft' : (w.p == null ? 'auf Anfrage' : esc(eur(w.p, w.t === 'Was bleibt?' ? 2 : 0)));
     const mail = $('#lbMail');
     mail.href = mailFor(w);
     mail.textContent = w.sold ? 'Ähnliches Werk anfragen' : 'Fragen zum Werk';
@@ -1000,14 +1001,14 @@
     const w = curList()[idx];
     if (w.sold) return;
     // Works without a database ID cannot use the catalog inquiry form yet.
-    if (['preview-wo-es-beginnt','preview-wo-wir-stehen'].includes(w.id)) {
+    if (['preview-wo-es-beginnt','preview-wo-wir-stehen','preview-was-bleibt'].includes(w.id)) {
       location.href = 'mailto:pawlaczyk@web.de?subject=' + encodeURIComponent(`Kaufinteresse: ${w.t} (${dim(w)})`);
       return;
     }
     buyWork = w;
     $('#fmSub').textContent = w.sub;
     $('#fmTitle').textContent = `${w.t} · ${dim(w)}`;
-    $('#fmPrice').textContent = w.p == null ? 'Preis auf Anfrage' : eur(w.p);
+    $('#fmPrice').textContent = w.p == null ? 'Preis auf Anfrage' : eur(w.p, w.t === 'Was bleibt?' ? 2 : 0);
     fmForm.reset();
     fmForm.hidden = false;
     $('#fmDone').hidden = true;
