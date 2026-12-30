@@ -523,7 +523,7 @@
       <div class="lb-actions">
         <button class="btn ghost" type="button" data-act="detail" aria-pressed="false">Detailfotos</button>
         <button class="btn ghost" type="button" data-act="text" aria-pressed="false">Werktext</button>
-        <button class="btn ghost" id="lbRoom" type="button">Im eigenen Raum ansehen</button>
+        <button class="btn ghost" id="lbRoom" type="button">Im Raum ansehen</button>
         <a class="btn ghost" id="lbMail" href="#">Fragen zum Werk</a>
         <button class="btn primary" type="button" id="lbBuy">Werk erwerben</button>
       </div>
@@ -876,7 +876,7 @@
         const k=worksSection.querySelector('.eyebrow'); if(k) k.hidden=true;
         const room = document.createElement('section');
         room.className='room-promo wrap';
-        room.innerHTML='<div class="room-photo"><img src="raeume/new-york-loft-designklassiker.png" alt="New Yorker Loft mit hellgrauer Betonwand und Designklassikern" loading="lazy"><img class="room-painting" alt="" loading="lazy"></div><div><p class="eyebrow">Raumansicht</p><h2>An Ihrer Wand</h2><p>Fotografieren Sie Ihre Wand und vergleichen Sie Werke am selben Ort. Ihr Foto bleibt in Ihrem Browser.</p><button class="btn ghost" id="roomStart" type="button">Im eigenen Raum ansehen</button></div>';
+        room.innerHTML='<div class="room-photo"><img src="raeume/new-york-loft-designklassiker.png" alt="New Yorker Loft mit hellgrauer Betonwand und Designklassikern" loading="lazy"><img class="room-painting" alt="" loading="lazy"></div><div><p class="eyebrow">Raumansicht</p><h2>An Ihrer Wand</h2><p>Fotografieren Sie Ihre Wand und vergleichen Sie Werke am selben Ort. Ihr Foto bleibt in Ihrem Browser.</p><button class="btn ghost" id="roomStart" type="button">Im Raum ansehen</button></div>';
         const choice=heroWorks()[0]||WORKS.find(w=>w.img);
         if(choice){const painting=room.querySelector('.room-painting');painting.src=choice.img;painting.style.width=(100*Number(choice.w)/LOFT.wall)+'%';painting.style.height=(100*Number(choice.h)/(LOFT.wall*LOFT.ratio))+'%';worksSection.after(room);}
       }
