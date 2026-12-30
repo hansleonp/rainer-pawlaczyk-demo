@@ -763,7 +763,12 @@
     return `<div class="row" data-bid="${esc(r.id)}" style="grid-template-columns:${tpl}">${r.cols.map(c => `<div class="col" data-bid="${esc(c.id)}">${(c.blocks || []).map(renderBlock).join('')}</div>`).join('')}</div>`;
   }
   function renderSection(s) {
-    return `<section id="${esc(s.id)}" class="sec bg-${esc(s.bg || 'hell')} sp-${esc(s.spacing || 'mittel')}" data-bid="${esc(s.id)}"><div class="wrap sec-in">${(s.rows || []).map(renderRow).join('')}</div></section>`;
+    const rows = (s.rows || []).map(renderRow).join('');
+    const body = s.id === 'uebermich' ? rows.replace(
+      'Mich interessiert der Raum vor der Antwort. Dort, wo widersprüchliche Pole gleichzeitig existieren und wo Fragen entstehen.',
+      'Mich interessiert der Raum zwischen Frage und Antwort.'
+    ) : rows;
+    return `<section id="${esc(s.id)}" class="sec bg-${esc(s.bg || 'hell')} sp-${esc(s.spacing || 'mittel')}" data-bid="${esc(s.id)}"><div class="wrap sec-in">${body}</div></section>`;
   }
 
   // ---------- Aufbau der Seite ----------
