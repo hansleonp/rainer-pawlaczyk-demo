@@ -734,9 +734,15 @@
     dates: () => `<ul class="dates">${EXH.map(e => {
       const hovestadt = e.title === 'Galerie Hovestadt' ||
         (e.title === 'Galerie im Münsterland' && e.period?.includes('30.04.2027'));
-      const instagram = hovestadt ? '<a href="https://www.instagram.com/galeriehovestadt/" target="_blank" rel="noopener noreferrer" aria-label="Galerie Hovestadt auf Instagram (neuer Tab)">Instagram ↗</a>' : '';
-      const details = [esc(e.note || ''), instagram].filter(Boolean).join(' · ');
-      return `<li><time>${esc(e.period)}</time><div><strong>${hovestadt ? 'Galerie Hovestadt' : esc(e.title)}</strong>${details ? `<small>${details}</small>` : ''}</div></li>`;
+      const artSpace = ['„Art Space“, Münster', 'Art Space, Münster'].includes(e.title);
+      const opening = artSpace && e.period === 'ab ca. April 2027';
+      const period = opening ? 'ab 01.04.2027' : e.period;
+      const title = hovestadt ? 'Galerie Hovestadt' : artSpace ? 'Art Space, Münster' : e.title;
+      const note = artSpace && e.note === 'Ausstellender Künstler · Infos folgen' ? 'Ausstellung' : e.note;
+      const profile = hovestadt ? 'galeriehovestadt' : artSpace ? 'artspace.muenster' : '';
+      const instagram = profile ? `<a href="https://www.instagram.com/${profile}/" target="_blank" rel="noopener noreferrer" aria-label="${esc(title)} auf Instagram (neuer Tab)">Instagram ↗</a>` : '';
+      const details = [esc(note || ''), instagram].filter(Boolean).join(' · ');
+      return `<li><time>${esc(period)}</time><div><strong>${esc(title)}</strong>${details ? `<small>${details}</small>` : ''}</div></li>`;
     }).join('')}</ul>`,
     press: () => PRESS.map(p => `<div class="press">${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.source)}" data-zoom="${esc(p.image_url)}" loading="lazy">` : ''}<div><p class="eyebrow">${esc(p.published_on || '')}</p><p><strong>${esc(p.source)}</strong>. ${esc(p.quote)}</p></div></div>`).join(''),
     works: p => {
