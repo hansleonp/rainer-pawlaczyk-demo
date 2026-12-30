@@ -696,10 +696,15 @@
     ];
     const key = w => w.title.trim().toLowerCase();
     const titles = new Set(pinned.map(key));
+    // Keep these works in the admin catalog, outside the public selection.
+    const hiddenTitles = new Set([
+      'Anwesenheiten', 'Aufbruch, Vorstudie', 'Gemeinsam einsam',
+      'Look at me', 'Art is a language without a word', 'Augen zu und tanzen?'
+    ].map(title => title.toLowerCase()));
     works = [...pinned.map(entry => {
       const existing = works.find(w => key(w) === key(entry));
       return { ...existing, ...entry, id: existing?.id ?? entry.id };
-    }), ...works.filter(w => !titles.has(key(w)))];
+    }), ...works.filter(w => !titles.has(key(w)) && !hiddenTitles.has(key(w)))];
     EXH = exh;
     PRESS = press;
     // Classify before filtering so the selection and saved works use the same series.
