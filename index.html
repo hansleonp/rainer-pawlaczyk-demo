@@ -639,7 +639,12 @@
   let saved = new Set();
   try { const ids = JSON.parse(localStorage.getItem(FAVORITES) || '[]'); if (Array.isArray(ids)) saved = new Set(ids.map(String)); } catch (_) {}
   const isSaved = w => !!w && saved.has(String(w.id));
-  const isSoldTitle = title => /^großer\s+raum\s*\.?\s*kleines\s+leben\.?$/i.test(title.trim());
+  const soldTitles = new Set([
+    'Unter Vielen', 'Gegenüber', 'Untrennbar', 'Herzrasen', 'Skyfall',
+    'Skyfall at Night', 'Still-leben', 'Welcome', 'Das wußte ich nicht'
+  ].map(title => title.toLocaleLowerCase('de')));
+  const isSoldTitle = title => soldTitles.has(title.trim().toLocaleLowerCase('de')) ||
+    /^großer\s+raum\s*\.?\s*kleines\s+leben\.?$/i.test(title.trim());
   const soldBadge = '<span style="white-space:nowrap"><i class="dot" aria-hidden="true"></i>Sold</span>';
   const orderTitles = ['Wo es beginnt','Wo wir stehen','Was bleibt?','Während die Welt geschieht','Nicht die Dinge','Zusammen','Möglich','Großer Raum. Kleines Leben','Spielraum','Sprachlos'];
   const featured = () => {
