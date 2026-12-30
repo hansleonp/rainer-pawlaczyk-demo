@@ -731,7 +731,13 @@
     buttons: p => `<div class="cta">${(p.items || []).map(b => `<a class="btn ${BTN[b.style] || 'primary'}" href="${esc(b.href || '#')}">${esc(b.label)}</a>`).join('')}</div>`,
     stats: p => `<dl class="stats">${(p.items || []).map(i => `<div><dt>${esc(i.label)}</dt><dd>${nl(i.value)}</dd></div>`).join('')}</dl>`,
     info: p => `<ul class="info">${(p.items || []).map(i => `<li><small>${esc(i.label)}</small>${i.href ? `<a href="${esc(i.href)}">${nl(i.value)}</a>` : `<span>${nl(i.value)}</span>`}</li>`).join('')}</ul>`,
-    dates: () => `<ul class="dates">${EXH.map(e => `<li><time>${esc(e.period)}</time><div><strong>${esc(e.title)}</strong>${e.note ? `<small>${esc(e.note)}</small>` : ''}</div></li>`).join('')}</ul>`,
+    dates: () => `<ul class="dates">${EXH.map(e => {
+      const hovestadt = e.title === 'Galerie Hovestadt' ||
+        (e.title === 'Galerie im Münsterland' && e.period?.includes('30.04.2027'));
+      const instagram = hovestadt ? '<a href="https://www.instagram.com/galeriehovestadt/" target="_blank" rel="noopener noreferrer" aria-label="Galerie Hovestadt auf Instagram (neuer Tab)">Instagram ↗</a>' : '';
+      const details = [esc(e.note || ''), instagram].filter(Boolean).join(' · ');
+      return `<li><time>${esc(e.period)}</time><div><strong>${hovestadt ? 'Galerie Hovestadt' : esc(e.title)}</strong>${details ? `<small>${details}</small>` : ''}</div></li>`;
+    }).join('')}</ul>`,
     press: () => PRESS.map(p => `<div class="press">${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.source)}" data-zoom="${esc(p.image_url)}" loading="lazy">` : ''}<div><p class="eyebrow">${esc(p.published_on || '')}</p><p><strong>${esc(p.source)}</strong>. ${esc(p.quote)}</p></div></div>`).join(''),
     works: p => {
       const chips = [['all', 'Alle', WORKS.length], ...Object.entries(SERIES).map(([k, v]) => [k, v, WORKS.filter(w => w.s === k).length]), ['saved','Merkliste',WORKS.filter(isSaved).length]];
