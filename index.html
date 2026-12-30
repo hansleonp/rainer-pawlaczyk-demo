@@ -736,7 +736,7 @@
         (e.title === 'Galerie im Münsterland' && e.period?.includes('30.04.2027'));
       const artSpace = ['„Art Space“, Münster', 'Art Space, Münster'].includes(e.title);
       const opening = artSpace && e.period === 'ab ca. April 2027';
-      const period = opening ? 'ab 01.04.2027' : e.period;
+      const period = opening ? 'ab ca. 01.04.2027' : e.period;
       const title = hovestadt ? 'Galerie Hovestadt' : artSpace ? 'Art Space, Münster' : e.title;
       const note = artSpace && e.note === 'Ausstellender Künstler · Infos folgen' ? 'Ausstellung' : e.note;
       const profile = hovestadt ? 'galeriehovestadt' : artSpace ? 'artspace.muenster' : '';
