@@ -368,8 +368,6 @@
   .cap .m{font-size:.83rem}
   .work-save{position:absolute;bottom:0;right:0}
   .work-save[aria-pressed=true],.lb-save[aria-pressed=true]{color:#8e493d}
-  .more-works{text-align:center;margin-top:34px}
-  .more-works:empty{display:none}
   .room-promo{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(35px,7vw,120px);padding-block:clamp(55px,7vw,116px);border-top:1px solid var(--line)}
   .room-promo .room-photo{position:relative;background:var(--soft);overflow:hidden;aspect-ratio:4/3}
   .room-promo .room-photo>img:first-child{width:100%;height:100%;object-fit:cover}
@@ -630,7 +628,7 @@
 
   let WORKS = [], EXH = [], PRESS = [];
   let LAYOUT = null;
-  let filterKey = 'featured';
+  let filterKey = 'all';
   const FAVORITES = 'rp-merkliste-v1';
   let saved = new Set();
   try { const ids = JSON.parse(localStorage.getItem(FAVORITES) || '[]'); if (Array.isArray(ids)) saved = new Set(ids.map(String)); } catch (_) {}
@@ -642,11 +640,6 @@
   const isSoldTitle = title => soldTitles.has(title.trim().toLocaleLowerCase('de')) ||
     /^großer\s+raum\s*\.?\s*kleines\s+leben\.?$/i.test(title.trim());
   const soldBadge = '<span style="white-space:nowrap"><i class="dot" aria-hidden="true"></i>Sold</span>';
-  const orderTitles = ['Wo es beginnt','Wo wir stehen','Was bleibt?','Während die Welt geschieht','Nicht die Dinge','Zusammen','Möglich','Großer Raum. Kleines Leben','Spielraum','Sprachlos'];
-  const featured = () => {
-    const picked = orderTitles.map(t => WORKS.find(w => w.t.toLocaleLowerCase('de') === t.toLocaleLowerCase('de'))).filter(Boolean);
-    return [...new Set([...picked,...WORKS.filter(w => w.s === 'nda' && w.img)])].slice(0,9);
-  };
   function updateSaveCount(){
     const n = WORKS.filter(isSaved).length;
     $('#saveCount').textContent = n ? String(n) : '';
@@ -741,9 +734,9 @@
     dates: () => `<ul class="dates">${EXH.map(e => `<li><time>${esc(e.period)}</time><div><strong>${esc(e.title)}</strong>${e.note ? `<small>${esc(e.note)}</small>` : ''}</div></li>`).join('')}</ul>`,
     press: () => PRESS.map(p => `<div class="press">${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.source)}" data-zoom="${esc(p.image_url)}" loading="lazy">` : ''}<div><p class="eyebrow">${esc(p.published_on || '')}</p><p><strong>${esc(p.source)}</strong>. ${esc(p.quote)}</p></div></div>`).join(''),
     works: p => {
-      const chips = [['featured','Auswahl',featured().length],['all', 'Alle', WORKS.length], ...Object.entries(SERIES).map(([k, v]) => [k, v, WORKS.filter(w => w.s === k).length]), ['saved','Merkliste',WORKS.filter(isSaved).length]];
+      const chips = [['all', 'Alle', WORKS.length], ...Object.entries(SERIES).map(([k, v]) => [k, v, WORKS.filter(w => w.s === k).length]), ['saved','Merkliste',WORKS.filter(isSaved).length]];
       const bar = p.filters === false ? '' : `<div class="filters" id="filters" role="group" aria-label="Serie filtern">${chips.map(([k, label, n]) => `<button class="chip" data-f="${k}" aria-pressed="${k === filterKey}">${esc(label)}</button>`).join('')}</div>`;
-      return `${bar}<div class="grid" id="grid" aria-live="polite"></div><div class="more-works" id="moreWorks"></div>`;
+      return `${bar}<div class="grid" id="grid" aria-live="polite"></div>`;
     },
   };
 
@@ -767,7 +760,7 @@
   }), { threshold: 0 });  // 0: schon ein sichtbarer Pixel reicht. Bei hohen Blöcken (Werke auf dem Handy) wären 12 % nie erreicht.
   let navIO = null;
 
-  function curList() { return filterKey === 'featured' ? featured() : filterKey === 'saved' ? WORKS.filter(isSaved) : filterKey === 'all' ? WORKS : WORKS.filter(w => w.s === filterKey); }
+  function curList() { return filterKey === 'saved' ? WORKS.filter(isSaved) : filterKey === 'all' ? WORKS : WORKS.filter(w => w.s === filterKey); }
   function renderWorks() {
     const grid = $('#grid');
     if (!grid) return;
@@ -785,7 +778,6 @@
         </button>
         <button class="work-save" type="button" data-save-i="${i}" aria-label="${esc(w.t)} merken" aria-pressed="${isSaved(w)}">${isSaved(w)?'♥':'♡'}</button>
       </article>`).join('') || '<p class="muted">Hier sind noch keine Werke. Mit dem Herz können Sie Werke merken.</p>';
-    $('#moreWorks').innerHTML=filterKey==='featured'?'<button type="button" class="btn ghost" data-f="all">Alle Werke ansehen</button>':'';
     $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === filterKey)));
     updateSaveCount();
   }
@@ -872,7 +864,7 @@
     if (!PREVIEW) {
       const worksSection = $('#werke');
       if (worksSection) {
-        const h=worksSection.querySelector('h2'); if(h) h.textContent='Ausgewählte Werke';
+        const h=worksSection.querySelector('h2'); if(h) h.textContent='Werke';
         const k=worksSection.querySelector('.eyebrow'); if(k) k.hidden=true;
         const room = document.createElement('section');
         room.className='room-promo wrap';
@@ -1094,7 +1086,7 @@
     if (pic) { openWorkBySrc(pic.dataset.src); return; }
     const heart=e.target.closest('[data-save-i]');
     if(heart){const n=Number(heart.dataset.saveI),w=curList()[n];toggleSaved(w);renderWorks();const next=curList().indexOf(w);if(next>=0)document.querySelector('[data-save-i="'+next+'"]')?.focus();else document.querySelector('#filters [data-f="saved"]')?.focus();return;}
-    const chip = e.target.closest('#filters .chip, #moreWorks [data-f]');
+    const chip = e.target.closest('#filters .chip');
     if (chip) { filterKey = chip.dataset.f; renderWorks(); return; }
     const card = e.target.closest('#grid .card');
     if (card) openLb(Number(card.dataset.i));
