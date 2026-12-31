@@ -163,11 +163,9 @@
   .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   .chip .n{opacity:.5;margin-left:6px;font-size:.8rem}
   .grid{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(28px,3vw,44px) clamp(18px,2.2vw,32px)}
-  .card{background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;width:max(calc(var(--ppc,2px) * var(--w,100)),180px);animation:up .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
-  .ph{position:relative;overflow:hidden;border-radius:0;background:var(--soft);width:calc(var(--ppc,2px) * var(--w,100));height:calc(var(--ppc,2px) * var(--h,80))}
+  .card{background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;width:100%;animation:up .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 40ms)}
   .ph img{width:100%;height:100%;object-fit:cover;opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .7s}
   .ph img.loaded{opacity:1}
-  .card:hover .ph img{transform:scale(1.04)}
   .cap{display:flex;flex-direction:column;gap:2px;padding:12px 2px 0}
   .cap .t{display:block;font-style:italic;font-weight:500;letter-spacing:-.01em}
   .cap .m{display:block;font-size:.82rem;color:var(--mute)}
@@ -256,9 +254,9 @@
   .scene .floor{position:absolute;left:0;right:0;bottom:0;height:calc(10 * var(--k));background:var(--floorc)}
   .scene .sofa{position:absolute;bottom:calc(10 * var(--k));left:calc((var(--wall) - 220) / 2 * var(--k));width:calc(220 * var(--k));height:calc(85 * var(--k));background:var(--sofac);border-radius:calc(14 * var(--k)) calc(14 * var(--k)) calc(4 * var(--k)) calc(4 * var(--k));box-shadow:inset 0 calc(-8 * var(--k)) 0 rgba(0,0,0,.12)}
   .scene.photo .floor,.scene.photo .sofa{display:none}
-  .art{position:absolute;width:calc(var(--aw) * var(--k));aspect-ratio:var(--aw) / var(--ah);left:calc(var(--ax) * var(--k));bottom:calc((var(--ay) + var(--fl)) * var(--k));background:#e9e9e7;box-shadow:0 calc(18 * var(--k)) calc(30 * var(--k)) calc(-12 * var(--k)) rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.06);cursor:grab;touch-action:none;user-select:none}
+  .art{position:absolute;width:calc(var(--aw) * var(--k));aspect-ratio:var(--aw) / var(--ah);left:calc(var(--ax) * var(--k));bottom:calc((var(--ay) + var(--fl)) * var(--k));background:transparent;cursor:grab;touch-action:none;user-select:none}
   .art.dragging{cursor:grabbing}
-  .art img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .art img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 calc(6 * var(--k)) calc(9 * var(--k)) rgba(0,0,0,.28))}
   .vz-panel{background:#fff;border-left:1px solid var(--line);padding:28px 24px;display:flex;flex-direction:column;gap:28px;overflow:auto}
   .vz-panel .lbl{display:flex;justify-content:space-between;font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin-bottom:12px}
   .vz-panel .val{color:var(--ink);font-weight:500;letter-spacing:0;text-transform:none;font-size:.9rem}
@@ -341,7 +339,7 @@
   .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 15%,rgba(15,24,29,.12) 44%,rgba(10,18,24,.52) 100%),linear-gradient(0deg,rgba(8,15,20,.48),transparent 25%);pointer-events:none}
   .hero-copy{position:relative;margin-left:53.7%;width:46.3%;padding:42px clamp(22px,5vw,104px) 96px 0;pointer-events:none}
   .hero-copy .eyebrow{color:#fff;margin-bottom:22px}
-  .hero-copy h1{font-size:clamp(3.2rem,6.1vw,7.15rem);line-height:.96;color:#fff;margin:0 0 34px;text-wrap:balance;letter-spacing:-.045em}
+  .hero-copy h1{font-size:clamp(2.5rem,4.65vw,5.6rem);line-height:1.04;color:#fff;margin:0 0 34px;text-wrap:balance;letter-spacing:-.045em}
   .hero-copy .btn{pointer-events:auto;font-size:.88rem}
   .hero-bottom{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;padding:20px clamp(22px,5.4vw,112px) 34px;gap:12px;pointer-events:none}
   .hero-caption{color:#fff;border:0;background:none;cursor:pointer;text-align:left;display:grid;gap:2px;pointer-events:auto}
@@ -358,18 +356,18 @@
   #werke .filters .chip{font-size:.88rem;min-height:44px}
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(28px,4vw,60px)}
   .work-card{position:relative;min-width:0}
+  .series-heading{grid-column:1/-1;display:flex;align-items:center;gap:clamp(16px,3vw,42px);margin:0 0 calc(-1 * clamp(6px,1vw,15px));font:400 clamp(1.7rem,3.2vw,3.2rem)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.035em}
+  .series-heading::after{content:'';flex:1;height:1px;background:var(--line)}
+  .series-heading:not(:first-child){margin-top:clamp(20px,3vw,45px)}
   .grid .card{width:100%;animation:none}
-  .grid .ph{width:100%;height:auto;aspect-ratio:4/4.65;background:var(--soft);display:grid;place-items:center;padding:clamp(20px,3.8vw,65px);overflow:visible}
-  .grid .ph img{height:100%;width:100%;min-height:0;min-width:0;max-height:100%;object-fit:contain;opacity:1;filter:drop-shadow(3px 6px 5px #00000020);transition:transform .32s ease}
-  .grid .card:hover .ph img{transform:scale(1.025)}
+  .grid .ph{position:relative;width:100%;aspect-ratio:4/5;background:var(--soft)}
+  .grid .ph img{position:absolute;inset:0;margin:auto;width:var(--art-width,75%);height:var(--art-height,75%);object-fit:contain;opacity:1;filter:drop-shadow(3px 6px 5px #00000020)}
   .grid:has(.card:hover) .card:not(:hover)>*{opacity:1}
   .grid .cap{padding:16px 48px 0 0;gap:3px}
   .cap .t{font-size:clamp(1.35rem,1.9vw,2rem);font-style:normal;line-height:1.15}
   .cap .m{font-size:.83rem}
   .work-save{position:absolute;bottom:0;right:0}
   .work-save[aria-pressed=true],.lb-save[aria-pressed=true]{color:#8e493d}
-  .more-works{text-align:center;margin-top:34px}
-  .more-works:empty{display:none}
   .room-promo{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(35px,7vw,120px);padding-block:clamp(55px,7vw,116px);border-top:1px solid var(--line)}
   .room-promo .room-photo{position:relative;background:var(--soft);overflow:hidden;aspect-ratio:4/3}
   .room-promo .room-photo>img:first-child{width:100%;height:100%;object-fit:cover}
@@ -377,7 +375,7 @@
   .room-promo p:not(.eyebrow){margin-bottom:26px;max-width:38ch}
   #ausstellungen{background:var(--soft)}
   #ausstellungen .dates{border-top:1px solid var(--line)}
-  #ausstellungen .dates li{padding-block:32px}
+  #ausstellungen .dates li{padding-block:32px;align-items:baseline}
   #ausstellungen .dates strong{font-family:Georgia,serif;font-size:clamp(1.3rem,2.4vw,2rem);font-weight:400}
   #uebermich{background:var(--paper)}
   #kontakt{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
@@ -413,9 +411,8 @@
   .vz-thumb{flex:0 0 65px;height:70px;padding:4px;border:1px solid var(--line);background:var(--soft);cursor:pointer}
   .vz-thumb img{width:100%;height:100%;object-fit:contain}
   .vz-thumb[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
-  .art img{object-fit:contain}
   .scene.photo{background-size:100% 100%}
-  .scene.photo .art{box-shadow:calc(1.5 * var(--k)) calc(2.5 * var(--k)) calc(5 * var(--k)) rgba(0,0,0,.24),0 0 0 1px rgba(0,0,0,.05)}
+  .scene.photo .art img{filter:drop-shadow(calc(1.5 * var(--k)) calc(2.5 * var(--k)) calc(2.5 * var(--k)) rgba(0,0,0,.24))}
   .vz-loft-name{font-family:Georgia,serif;font-size:1.25rem;font-weight:400;margin:0}
   .scene.photo:after{display:none}
   .cta{display:flex;gap:10px;flex-wrap:wrap}
@@ -435,13 +432,12 @@
     .hero-image img{object-position:center}
     .hero-shade{background:linear-gradient(0deg,rgba(12,21,30,.76),rgba(12,21,30,.12) 65%,transparent)}
     .hero-copy{margin:0;width:100%;padding:28px 25px 116px}
-    .hero-copy h1{font-size:clamp(3rem,9vw,4.6rem)}
-    .hero-copy h1 br{display:none}
+    .hero-copy h1{font-size:clamp(2.2rem,9.5vw,4.15rem)}
     .hero-copy .eyebrow{margin-bottom:18px}
+    .gallery-hero.show-shoes .hero-copy{padding-bottom:188px}
     .hero-bottom{padding-bottom:22px}
     .hero-controls button{width:40px;height:40px}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
-    .grid .ph{padding:clamp(14px,4vw,26px)}
     #werke .filters{justify-content:flex-start;gap:5px 18px}
     .room-promo{grid-template-columns:1fr;gap:24px}
     .lb-stage{grid-template-columns:1fr;min-height:0}
@@ -460,7 +456,7 @@
     .nav .links a{font-size:.79rem}
     .brand img{max-width:134px}
     .gallery-hero{min-height:560px}
-    .hero-copy h1{font-size:clamp(2.85rem,12vw,3.5rem)}
+    .hero-copy h1{font-size:clamp(1.7rem,10vw,2.6rem)}
     .hero-caption strong{font-size:1.08rem}
     .hero-caption span{font-size:.7rem}
     .cap .t{font-size:1.15rem}
@@ -523,12 +519,11 @@
         <div><dt>Preis</dt><dd id="lbPrice"></dd></div>
       </dl>
       <div class="lb-actions">
-        <button class="btn ghost" id="lbRoom" type="button">Im eigenen Raum ansehen</button>
-        <button class="btn primary" type="button" id="lbBuy">Werk anfragen</button>
-        <button class="btn ghost" type="button" data-act="text" aria-pressed="false">Werktext</button>
         <button class="btn ghost" type="button" data-act="detail" aria-pressed="false">Detailfotos</button>
+        <button class="btn ghost" type="button" data-act="text" aria-pressed="false">Werktext</button>
+        <button class="btn ghost" id="lbRoom" type="button">Im Raum ansehen</button>
         <a class="btn ghost" id="lbMail" href="#">Fragen zum Werk</a>
-
+        <button class="btn primary" type="button" id="lbBuy">Werk erwerben</button>
       </div>
       <div class="lb-panel" id="lbPanel" hidden></div>
     </div>
@@ -600,7 +595,7 @@
         <p class="note">Das Foto bleibt in Ihrem Browser und wird nicht hochgeladen.</p>
         <p class="note" id="photoError" role="status" hidden>Das Foto konnte nicht geöffnet werden. Bitte wählen Sie eine andere Bilddatei.</p>
       </div>
-      <p class="note">Simulation zur Orientierung. Werk ziehen, auf die Wand tippen oder mit Pfeiltasten verschieben.</p><button class="btn primary" id="vzInquiry" type="button">Werk anfragen</button>
+      <p class="note">Simulation zur Orientierung. Werk ziehen, auf die Wand tippen oder mit Pfeiltasten verschieben.</p><button class="btn primary" id="vzInquiry" type="button">Werk erwerben</button>
     </aside>
   </div>
 </div>
@@ -620,7 +615,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nl = s => esc(s).replace(/\n/g, '<br>');
   const paras = s => String(s ?? '').split(/\n\s*\n/).filter(x => x.trim() !== '');
-  const eur = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const eur = (n, digits = 0) => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: digits, maximumFractionDigits: digits });
   const FORCE_TOP = new URLSearchParams(location.search).has('leiste');
   // Maße wie im Kunsthandel üblich: Höhe × Breite
   const dim = w => Number(w.h)>0 && Number(w.w)>0 ? `${w.h} × ${w.w} cm` : "Maße auf Anfrage";
@@ -633,16 +628,18 @@
 
   let WORKS = [], EXH = [], PRESS = [];
   let LAYOUT = null;
-  let filterKey = 'featured';
+  let filterKey = 'all';
   const FAVORITES = 'rp-merkliste-v1';
   let saved = new Set();
   try { const ids = JSON.parse(localStorage.getItem(FAVORITES) || '[]'); if (Array.isArray(ids)) saved = new Set(ids.map(String)); } catch (_) {}
   const isSaved = w => !!w && saved.has(String(w.id));
-  const orderTitles = ['Wo es beginnt','Während die Welt geschieht','Nicht die Dinge','Zusammen','Möglich','Großer Raum. Kleines Leben','Spielraum','Sprachlos'];
-  const featured = () => {
-    const picked = orderTitles.map(t => WORKS.find(w => w.t.toLocaleLowerCase('de') === t.toLocaleLowerCase('de'))).filter(Boolean);
-    return [...new Set([...picked,...WORKS.filter(w => w.s === 'nda' && w.img)])].slice(0,8);
-  };
+  const soldTitles = new Set([
+    'Unter Vielen', 'Gegenüber', 'Untrennbar', 'Herzrasen', 'Skyfall',
+    'Skyfall at Night', 'Still-leben', 'Welcome', 'Das wußte ich nicht'
+  ].map(title => title.toLocaleLowerCase('de')));
+  const isSoldTitle = title => soldTitles.has(title.trim().toLocaleLowerCase('de')) ||
+    /^großer\s+raum\s*\.?\s*kleines\s+leben\.?$/i.test(title.trim());
+  const soldBadge = '<span style="white-space:nowrap"><i class="dot" aria-hidden="true"></i>Sold</span>';
   function updateSaveCount(){
     const n = WORKS.filter(isSaved).length;
     $('#saveCount').textContent = n ? String(n) : '';
@@ -660,16 +657,16 @@
 
   // Werke, Ausstellungen und Presse aus ihren Listen
   // Isolated preview until the work is approved for the shared catalog.
-  async function previewPainting() {
+  async function previewPainting(src, width, height, crop) {
     const photo = new Image();
-    photo.src = 'assets/wo-es-beginnt.jpg';
+    photo.src = src;
     try {
       await photo.decode();
       // Show only the canvas, without the surrounding studio wall.
       const canvas = document.createElement('canvas');
-      canvas.width = 2568;
-      canvas.height = 3424;
-      canvas.getContext('2d').drawImage(photo, 182, 236, 2574, 3460, 0, 0, canvas.width, canvas.height);
+      canvas.width = width;
+      canvas.height = height;
+      canvas.getContext('2d').drawImage(photo, ...crop, 0, 0, width, height);
       const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.96));
       return blob ? URL.createObjectURL(blob) : photo.src;
     } catch { return photo.src; }
@@ -678,16 +675,74 @@
     sbGet('works', 'select=*&visible=eq.true&order=sort_order.asc'),
     sbGet('exhibitions', 'select=*&visible=eq.true&order=sort_order.asc'),
     sbGet('press', 'select=*&visible=eq.true&order=sort_order.asc'),
-      previewPainting(),
-  ]).then(([works, exh, press, painting]) => {
-    const title = 'Wo es beginnt';
-    const existing = works.find(w => w.title.trim().toLowerCase() === title.toLowerCase());
-    works = [{ ...existing, id: existing?.id ?? 'preview-wo-es-beginnt', title,
-      width_cm:120, height_cm:160, image_url:painting },
-      ...works.filter(w => w !== existing)];
+    previewPainting('assets/wo-es-beginnt.jpg', 2568, 3424, [182, 236, 2574, 3460]),
+    previewPainting('assets/wo-wir-stehen.jpg', 509, 769, [70, 39, 509, 769]),
+  ]).then(([works, exh, press, first, second]) => {
+    const pinned = [
+      { title:'Wo es beginnt', id:'preview-wo-es-beginnt', width_cm:120, height_cm:160, image_url:first },
+      { title:'Wo wir stehen', id:'preview-wo-wir-stehen', width_cm:130, height_cm:194, image_url:second,
+        description: "Zwei Menschen begegnen sich im Farbraum des Lebens, ohne zu wissen, was aus dieser Begegnung entsteht.\n\nVielleicht besteht der Sinn des Lebens darin, seinen eigenen Lebenssinn zu finden.\n\nIch male nicht den Sinn, sondern den Raum, in dem wir ihn finden können." },
+      { title:'Was bleibt?', id:'preview-was-bleibt', series:'nda', width_cm:80, height_cm:100, price_eur:1690, image_url:'assets/was-bleibt.jpg' }
+    ];
+    const key = w => w.title.trim().toLowerCase();
+    const titles = new Set(pinned.map(key));
+    // Keep these works in the admin catalog, outside the public selection.
+    const hiddenTitles = new Set([
+      'Anwesenheiten', 'Aufbruch, Vorstudie', 'Gemeinsam einsam',
+      'Look at me', 'Art is a language without a word', 'Augen zu und tanzen?'
+    ].map(title => title.toLowerCase()));
+    works = [...pinned.map(entry => {
+      const existing = works.find(w => key(w) === key(entry));
+      return { ...existing, ...entry, id: existing?.id ?? entry.id };
+    }), ...works.filter(w => !titles.has(key(w)) && !hiddenTitles.has(key(w)))];
     EXH = exh;
     PRESS = press;
-    WORKS = works.map(w => ({ id: w.id, t: w.title, s: w.series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold, img: w.image_url || '', sub: w.subtitle || SERIES[w.series], d: w.description || '', det: w.detail_images || [] }));
+    // Classify before filtering so the selection and saved works use the same series.
+    const detailPhotos = new Map([
+      ["kontrollverlust?",["assets/details/kontrollverlust-1.jpg","assets/details/kontrollverlust-2.jpg"]],
+      ["um den verstand",["assets/details/um-den-verstand-1.jpg","assets/details/um-den-verstand-2.jpg"]],
+      ["weiter",["assets/details/weiter-1.jpg","assets/details/weiter-2.jpg"]],
+      ["gemeinsam",["assets/details/gemeinsam-1.jpg","assets/details/gemeinsam-2.jpg","assets/details/gemeinsam-3.jpg"]],
+      ["untrennbar",["assets/details/untrennbar-1.jpg","assets/details/untrennbar-2.jpg"]],
+      ["sichtbar",["assets/details/sichtbar-1.jpg","assets/details/sichtbar-2.jpg","assets/details/sichtbar-3.jpg"]],
+      ["sprachlos",["assets/details/sprachlos-1.jpg","assets/details/sprachlos-2.jpg","assets/details/sprachlos-3.jpg"]],
+      ['zusammen', ['assets/details/zusammen.jpg']],
+      ['während die welt geschieht', ['assets/details/waehrend-die-welt-geschieht-1.jpg', 'assets/details/waehrend-die-welt-geschieht-2.jpg']],
+      ['nicht die dinge', ['assets/details/nicht-die-dinge-1.jpg', 'assets/details/nicht-die-dinge-2.jpg']],
+      ['wahrheit', ['assets/details/wahrheit.jpg']]
+    ]);
+    const lastAnswer = works.findIndex(w => key(w) === 'wahrheit');
+    // Instagram-Werktexte und der bestätigte Text für Abstand ergänzen leere Katalogeinträge.
+    const workTexts = new Map([
+      ["sprachlos","Ich hatte einem Menschen vertraut. Und plötzlich wurde mein Vertrauen missbraucht.\n\nMitten in einem wichtigen Projekt rief er mich an. Er wusste, dass ich auf ihn angewiesen war. Und er nutzte genau diesen Moment, um Forderungen zu stellen.\n\nIch weiß noch, wie ich nach diesem Anruf dastand.\n\nEs zog mir den Boden unter den Füßen weg. Meine Gedanken waren sofort im Nebel und mussten sich erst einmal sortieren.\nIch war verletzt. Enttäuscht. Und plötzlich unsicher.\n\nWas war jetzt richtig?\nNachgeben?\nMich wehren?\nAlles aufs Spiel setzen?\n\nIch suchte nach einer Antwort.\nAber keine fühlte sich richtig an.\n\nGenau das hat mich sprachlos gemacht.\n\nIrgendwann begann ich, mir Fragen zu stellen. Und aus diesen Fragen entstand etwas Neues.\nEtwas kam in Bewegung.\nIrgendwann wusste ich:\nOhne Vertrauen geht es nicht.\nAber es musste auch nicht alles bleiben, wie es war.\n\nDiesen Raum dazwischen musste ich malen.\n\nIm Bild taucht etwas auf und verschwindet wieder. Ich erkenne etwas und verliere es im nächsten Moment.\n\nNichts bleibt eindeutig."],
+      ["gemeinsam","Kann man gleichzeitig vernünftig und emotional sein?\n\nIch glaube, wir überschätzen unseren Verstand.\nWenn ich Menschen beobachte – und auch mich selbst – scheint es selten so klar zu sein, wie wir es gerne hätten.\n\nVerstand und Gefühl stehen nicht im Gegensatz.\nSie koexistieren und verschieben sich.\nMal ist das eine stärker, mal das andere.\n\nWorauf verlässt du dich gerade mehr?\n\nMein Bild macht das sichtbar:\nLinks das kühle Blau. Strukturiert, klar, architektonisch.\nLinien, Brüche, Ordnung. Eine Welt aus Analyse und Konstruktion.\n\nRechts warme Ocker- und Erdtöne. Atmosphäre statt Kontur.\nWeniger Form, mehr Empfinden. Ein Raum aus Intuition, Nähe und innerer Bewegung.\n\nDoch es ist keine geteilte Figur. Es ist ein Porträt von innen.\n\nDie Grenze ist keine harte Linie. Blau greift in Ocker.\nOcker überlagert Blau. Beide Seiten gehen ineinander über.\n\nWas wie Trennung erscheint, ist in Wahrheit Verbindung.\nRatio ohne Emotion bleibt distanziert. Emotion ohne Ratio verliert Richtung.\n\nErst gemeinsam entsteht Identität.\n\n„Gemeinsam“ steht für dieses innere Zusammenspiel.\nFür das Bewusstsein, dass wir nicht entweder oder sind.\nWir sind beides. Und wir sind es gemeinsam.\n\nIch male widersprüchliche Zustände, die gleichzeitig in uns existieren, die uns ausmachen und uns bereichern. Ich male, wer wir sind."],
+      ["spielraum","Manchmal ist ein Bild fertig – und trotzdem noch zu eindeutig.\n\nBei „Spielraum“ habe ich die Perspektive verändert, das Bild gedreht und weitergearbeitet.\n\nNicht, um ihm eine neue Erklärung zu geben.\nSondern um näher an das zu kommen, was mich in meiner Malerei immer stärker beschäftigt: Uneindeutigkeit.\n\nMich interessiert dieser Raum zwischen Frage und Antwort.\nEin Raum, der nicht festlegt, sondern Möglichkeiten offenlässt."],
+      ["kontrollverlust?","Ein Ball fällt.\nUnd plötzlich ist die Kontrolle weg.\n\nGenau so hat es sich angefühlt, als ich als Unternehmer versucht habe, zu viele Themen gleichzeitig im Griff zu behalten.\nAlles auf gleichem Niveau zu halten – unmöglich.\nEs hat mich fast zerrissen.\n\nDer Wendepunkt kam erst, als ich begonnen habe, Verantwortung abzugeben.\nNicht weniger Kontrolle – sondern eine andere Form davon.\n\nDieses Spannungsfeld aus Kontrolle und Kontrollverlust ist in diesem Werk sichtbar geworden.\nGleichzeitig Kontrolle und Loslassen. Ambivalenz pur.\n\nKennst du dieses Gefühl, alles gleichzeitig im Griff behalten zu wollen?"],
+      ["sichtbar","Lange habe ich geglaubt, Sichtbarkeit sei etwas Äußeres.\nMehr Reichweite. Mehr Ausstellungen. Mehr Menschen, die meine Bilder sehen.\n\nAber je sichtbarer meine Kunst wurde, auf Social Media oder in Ausstellungen, desto häufiger stellte sich mir eine andere Frage:\n\nBin ich eigentlich selbst sichtbar?\n\nEigentlich zeigen meine Bilder mich schon sehr lange:\nDie Angst, auf dem falschen Weg zu sein.\nDie Sehnsucht nach Freiheit.\nDen Unternehmer und den Künstler in mir.\nDen Wunsch anzukommen.\nUnd die Neugier auf die nächste Tür.\n\nWas oft fehlte, waren die Worte dazu.\nStatt von meiner Erfahrung zu erzählen, habe ich Bilder häufig erklärt.\nAls würde ich daneben stehen und sie beschreiben.\nNicht als würde ich selbst darin stehen.\n\nDie verletzliche Seite zu beschreiben, fiel mir schwer. Aus Angst vor Ablehnung. Aus Angst, missverstanden zu werden.\n\nAls Unternehmer habe ich gelernt, perfekte Rollen zu erfüllen.\nAls Künstler versuche ich, mich zu zeigen.\n\nHeute glaube ich, dass echte Sichtbarkeit etwas anderes ist.\nSie beginnt nicht dort, wo andere mich sehen.\nSie beginnt dort, wo ich aufhöre, mich selbst zu verstecken.\n\nDas kostet Mut.\nUnd manchmal auch Überwindung.\n\nIn meinem Bild „Sichtbar“ steht eine Figur zwischen mehreren Blicken.\nWenn ich ehrlich bin, male ich dabei nicht irgendeinen Menschen.\n\nIch male mich im Moment zwischen sichtbar und verborgen.\nDer Raum dazwischen.\nDen Ort, an dem ich mich am lebendigsten fühle."],
+      ["um den verstand","Wer entscheidet eigentlich in dir – der Verstand oder das Gefühl?\n\nIm Zentrum steht eine aufrechte, blaue Figur – reduziert, klar, fast entrückt.\nUm sie herum bewegen sich vier schemenhafte Gestalten.\nIhre Körper sind in Bewegung, ihre Haltungen expressiv:\nlinks außen Wut, links innen Widerstand, rechts innen Liebe und außen Freude.\n\nSie kreisen um die zentrale Figur, ohne sie zu berühren – wie Kräfte, die wirken, aber nicht greifen.\n\nDas Bild zeigt den Verstand als ruhenden Pol – umgeben von Gefühlen, die ihn beeinflussen, fordern und herausfordern.\n\nWut, Widerstand, Liebe und Freude erscheinen nicht als Gegensätze, sondern als gleichwertige Kräfte, die den Menschen formen.\nSie sind nah, aber nicht Teil des Zentrums.\n\nZwischen Klarheit und Bewegung entsteht ein Spannungsfeld:\nDer Verstand ordnet – das Gefühl bewegt.\n\nErst im Zusammenspiel entsteht Balance.\nNicht im Ausschluss, sondern im Miteinander.\n\nIn meinen Arbeiten beschäftige ich mich mit Zuständen, die scheinbar nicht zusammenpassen – und doch gleichzeitig in mir und uns existieren.\nGenau dieser Moment interessiert mich.\nNicht das Entweder-oder, sondern das Sowohl-als-auch – unsere Ambivalenz – macht uns aus.\n\nIch male widersprüchliche Zustände, die gleichzeitig in uns existieren, die uns ausmachen und uns bereichern.\nIch male, wer wir sind."],
+      ["untrennbar","Kennst du das?\nDein Verstand sagt dir das eine,\ndein Gefühl etwas anderes –\nund beides ist gleichzeitig da.\n\nIn meinem Bild mache ich diesen Zustand sichtbar.\nEine Figur, die sich nicht teilt, sondern\ngleichzeitig aus beiden Polen existiert:\nLinks strukturiert, kühl, blau – geordnet\nwie ein Gedanke.\nRechts löst sie sich auf in Wärme,\nin Atmosphäre, weniger Form, mehr Empfinden.\n\nBeide Seiten stehen nicht im Gegensatz.\nSie existieren nebeneinander.\nGleichzeitig.\nUntrennbar.\n\nFällt eine Seite weg,\nfunktioniert das Denken nicht mehr.\nOhne Verstand verliert das Gefühl Halt.\nOhne Gefühl bleibt der Verstand leer.\n\nMich interessiert genau dieser Zustand:\ndie Koexistenz widersprüchlicher Kräfte, die uns nicht zerreißt,\nsondern ausmacht."],
+      ["dazwischen","Zwischen Aufbruch und Zweifel liegt oft der entscheidende Moment.\n\nVielleicht ist genau dort der Moment, in dem wir entscheiden, wer wir sind.\n\nMeine Arbeiten beschäftigen sich mit Momenten, in denen Gegensätze gleichzeitig existieren.\n\nAmbivalenzen, die ich selbst lange erlebt habe und immer noch lebe.\n\nIn diesem Werk sind es:\nAufbruch und Zweifel.\nHoffnung und Unsicherheit.\n\nVielleicht ist genau dieser Zwischenraum der ehrlichste und sicherste Ort für uns."],
+      ["herzrasen","Freust du dich manchmal auf etwas – und wenn es dann so weit ist, fällt es dir trotzdem schwer, loszulassen?\n\nMir geht es gerade genau so.\n\nDieses Bild ist verkauft und geht in die USA. Bevor es mein Atelier verlässt, habe ich es für seine lange Reise vorbereitet. Schicht für Schicht, sorgfältig geschützt und sicher verpackt.\n\nUnd während ich es einpacke, merke ich, wie eigenartig dieser Moment für mich ist.\n\nIch habe lange an diesem Bild gearbeitet, Entscheidungen getroffen, verworfen, übermalt und weitergesucht – bis es irgendwann fertig war.\n\nJetzt verlässt es mein Atelier.\n\nIch freue mich darüber.\nUnd gleichzeitig fällt es mir schwer, es gehen zu lassen.\n\nVielleicht passt sein Titel deshalb gerade besser denn je:\n\n„Herzrasen“.\n\nUnd genau das habe ich gerade ein bisschen."],
+      ["weiter","Ich weiß nicht, wohin das alles führt…\n\nDiesen Satz höre ich gerade öfter.\nIn Gesprächen.\nZwischen den Zeilen.\n\nGeht dir das gerade auch so?\n\nDieses Bild heißt „weiter“.\n\nEs geht um Unsicherheit.\nUm Aufbruch.\n\nUm dieses leise Zeitgefühl,\ndass wir trotzdem gehen.\n\nOhne genau zu wissen, wohin.\n\nWir wünschen uns Orientierung.\nEinen Plan. Eine Richtung. Sicherheit.\n\nUnd doch besteht unser Leben oft aus Momenten, in denen genau das fehlt.\n\nDie Figuren wirken entschlossen und gleichzeitig suchend.\nSie stehen zusammen und doch jeder für sich.\n\nEine Form von figurativer Abstraktion,\ndie einen inneren Zustand sichtbar macht.\n\nSie gehen weiter – ohne Gewissheit.\nAufbruch und Zweifel gleichzeitig.\n\nDer Schritt nach vorne entsteht nicht erst, wenn alles klar ist.\nEr entsteht oft mitten in der Unsicherheit.\n\nWeitergehen bedeutet nicht, den Zweifel zu überwinden.\nEs bedeutet, ihn mitzunehmen."],
+      ["wo es beginnt", "800 Millionen Dollar für meine Reise.\n\nSo viel kostete der Bau des Bahnhofskomplexes von Kyoto in Japan.\n\nMich fasziniert das Verhältnis zwischen dem kleinen Menschen und der gewaltigen Architektur.\n\nManche Räume verlassen mich einfach nicht.\n\nFür mich ist eine Frage wie eine Reise. Was mich fasziniert, ist der Raum, der sich dabei öffnet. Ein Raum voller Möglichkeiten, Entdeckungen und Überraschungen.\n\nGenau diesen Raum male ich."],
+      ["möglich", "Möglich.\n\nWas wäre, wenn viel mehr möglich ist, als wir uns vorstellen können?\n\nMich fasziniert der Raum zwischen dem, was ist, und dem, was sein könnte.\n\nEin Raum voller Fragen, Gedanken und Möglichkeiten.\n\nWas entdeckst du darin?"],
+      ["zusammen", "Wann hast du zuletzt mit anderen etwas geschafft, das du allein nicht geschafft hättest?\n\nIch frage mich, was in solchen Momenten zwischen uns entsteht.\nIst es Vertrauen? Mut?\nOder eine Energie, die vorher nicht da war?\n\nIn meinem neuen Bild stehen drei Menschen in einem weiten blauen Raum. Eine Hand streckt sich ein wenig aus. Mich interessiert dieser Moment, in dem noch offen ist, was aus der kleinen Geste wird."],
+      ["während die welt geschieht", "So vieles geschieht in dieser Welt.\nVieles beschäftigt mich, manches berührt mich, anderes beunruhigt mich.\n\nUnd nur weniges kann ich beeinflussen.\nWie viel lasse ich an mich heran?\nWas macht all das mit mir?\n\nWas siehst du in diesem Bild?\n\nMeine Deutung ist nur eine von vielen Möglichkeiten.\n\nIch male den Raum zwischen Frage und Antwort."],
+      ["wahrheit", "Woran erkennen wir eigentlich, was wirklich ist? Und wie sicher können wir uns unserer Wahrnehmung sein?\n\nEin Mensch. Und auf der anderen Leinwand eine mögliche andere Wahrheit.\n\nBeide erscheinen verbunden. Doch zwischen ihnen liegt ein Spalt.\n\nIch habe dieses Werk bewusst auf zwei getrennten Leinwänden gemalt. Die Trennlinie unterbricht die scheinbare Gewissheit. Was zusammenzugehören scheint, bleibt getrennt. Was vertraut wirkt, könnte auch anders sein.\n\nSehe ich, was ist? Oder sehe ich, was ich glauben möchte?\n\nIch male den Raum zwischen Frage und Antwort."],
+      ["abstand", "Wie viel Nähe brauchen wir?\nWann wird Nähe zu viel?\nUnd wann wird Abstand notwendig?\n\nDie beiden Figuren stehen für diese Bewegung zwischen Nähe und Distanz. Sie scheinen ihren Abstand zueinander immer wieder neu zu verhandeln.\n\nFür mich ist dieser Abstand kein fester Zustand.\nEr verändert sich.\nMal suchen wir Nähe, mal brauchen wir Raum für uns selbst.\n\nGenau dieser offene Moment interessiert mich:\nwenn noch nicht entschieden ist, wie nah wir sein wollen oder wie weit wir uns entfernen.\n\nZwischen Nähe und Distanz entsteht ein eigener Raum.\nEin Raum für Bewegung, Veränderung und neue Möglichkeiten.\n\nIch male den Raum zwischen Frage und Antwort."],
+      ["was bleibt?", "Manche Menschen gehen. Andere kommen.\n\nUnd einige bleiben, obwohl sie längst gegangen sind.\n\nVielleicht ist es mit einem Jahr ganz ähnlich.\n\nWas bleibt?"],
+      ["nicht die dinge", "Nicht die Dinge machen uns unglücklich, sondern wie wir sie bewerten\n\nZwei Menschen können vor der selben Wirklichkeit stehen.\n\nDasselbe sehen.\nDasselbe erleben.\n\nUnd doch kann für jeden eine völlig andere Welt entstehen.\n\nVielleicht liegt zwischen dem, was geschieht und dem, was es mit uns macht, ein größerer Raum, als wir denken.\n\nGenau dieser Raum interessiert mich\n\nIch male den Raum zwischen Frage und Antwort."],
+      ["vielleicht", "Du möchtest jemandem vertrauen. Und trotzdem bleibt da diese eine Frage:\nWas, wenn ich mich täusche?\n\nIch kenne solche Momente. Eigentlich möchte ich meinem Gefühl folgen – und gleichzeitig meldet sich das Misstrauen. Beides ist da. Es fühlt sich unsicher an. Ein Raum entsteht in dem die Antwort noch nicht feststeht.\n\nGenau das zeigt mein Bild. Eine kleine Figur in einem großen Raum. Vor ihr öffnet sich etwas Helles, gleichzeitig ist sie von dunklen Flächen umgeben. Ich weiß selbst nicht, ob sie auf das Licht zugeht oder innehält.\n\nMich interessiert genau dieser Moment. Der Raum vor der Antwort. Dort, wo Vertrauen und Misstrauen gleichzeitig existieren und neue Fragen entstehen dürfen.\nFragen waren für mich immer Wege der Entdeckung.\n\nVielleicht müssen wir nicht immer sofort wissen, welcher Seite wir glauben.\n\nVielleicht ist es genau dieser Möglichkeitsraum, den ich mit meinen Bildern in unser Leben bringen möchte.\n\nIch male den Raum dazwischen."],
+      ["großer raum. kleines leben", "Wie groß bin ich und wie groß ist das Leben?\n\nDas Leben kann wunderschön sein.\nChaotisch.\nÜberwältigend.\nManchmal auch bedrohlich.\n\nUnd mittendrin: wir\n\nEin Mensch.\nFast wie ein Sandkorn\n\nGenau darum geht es in meinem Bild\nGroßer Raum. Kleines Leben.\n\nNicht Bedeutungslosigkeit.\n\nSondern die Frage:\nWie finden wir unseren Platz in etwas, das so viel größer ist als wir selbst?\n\nGenau diesen Raum zwischen Frage und Antwort male ich."]
+    ]);
+    WORKS = works.map((w, index) => {
+      const series = w.series === 'fa' ? 'fa'
+        : lastAnswer < 0 ? (w.series || 'nda')
+        : index <= lastAnswer ? 'nda' : 'wwsn';
+      const subtitle = w.subtitle && !Object.values(SERIES).includes(w.subtitle.trim())
+        ? w.subtitle : SERIES[series];
+      return { id: w.id, t: w.title, s: series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold || isSoldTitle(w.title), img: w.image_url || '', sub: subtitle, d: w.description?.trim() ? w.description : (workTexts.get(key(w)) || ''), det: w.detail_images?.length ? w.detail_images : (detailPhotos.get(key(w)) || []) };
+    });
   });
 
   // ---------- Bausteine ----------
@@ -713,12 +768,24 @@
     buttons: p => `<div class="cta">${(p.items || []).map(b => `<a class="btn ${BTN[b.style] || 'primary'}" href="${esc(b.href || '#')}">${esc(b.label)}</a>`).join('')}</div>`,
     stats: p => `<dl class="stats">${(p.items || []).map(i => `<div><dt>${esc(i.label)}</dt><dd>${nl(i.value)}</dd></div>`).join('')}</dl>`,
     info: p => `<ul class="info">${(p.items || []).map(i => `<li><small>${esc(i.label)}</small>${i.href ? `<a href="${esc(i.href)}">${nl(i.value)}</a>` : `<span>${nl(i.value)}</span>`}</li>`).join('')}</ul>`,
-    dates: () => `<ul class="dates">${EXH.map(e => `<li><time>${esc(e.period)}</time><div><strong>${esc(e.title)}</strong>${e.note ? `<small>${esc(e.note)}</small>` : ''}</div></li>`).join('')}</ul>`,
+    dates: () => `<ul class="dates">${EXH.map(e => {
+      const hovestadt = e.title === 'Galerie Hovestadt' ||
+        (e.title === 'Galerie im Münsterland' && e.period?.includes('30.04.2027'));
+      const artSpace = ['„Art Space“, Münster', 'Art Space, Münster'].includes(e.title);
+      const opening = artSpace && e.period === 'ab ca. April 2027';
+      const period = opening ? 'ab ca. 01.04.2027' : e.period;
+      const title = hovestadt ? 'Galerie Hovestadt' : artSpace ? 'Art Space, Münster' : e.title;
+      const note = artSpace && e.note === 'Ausstellender Künstler · Infos folgen' ? 'Ausstellung' : e.note;
+      const profile = hovestadt ? 'galeriehovestadt' : artSpace ? 'artspace.muenster' : '';
+      const instagram = profile ? `<a href="https://www.instagram.com/${profile}/" target="_blank" rel="noopener noreferrer" aria-label="${esc(title)} auf Instagram (neuer Tab)">Instagram ↗</a>` : '';
+      const details = [esc(note || ''), instagram].filter(Boolean).join(' · ');
+      return `<li><time>${esc(period)}</time><div><strong>${esc(title)}</strong>${details ? `<small>${details}</small>` : ''}</div></li>`;
+    }).join('')}</ul>`,
     press: () => PRESS.map(p => `<div class="press">${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.source)}" data-zoom="${esc(p.image_url)}" loading="lazy">` : ''}<div><p class="eyebrow">${esc(p.published_on || '')}</p><p><strong>${esc(p.source)}</strong>. ${esc(p.quote)}</p></div></div>`).join(''),
     works: p => {
-      const chips = [['featured','Auswahl',featured().length],['all', 'Alle', WORKS.length], ...Object.entries(SERIES).map(([k, v]) => [k, v, WORKS.filter(w => w.s === k).length]), ['saved','Merkliste',WORKS.filter(isSaved).length]];
+      const chips = [['all', 'Alle', WORKS.length], ...Object.entries(SERIES).map(([k, v]) => [k, v, WORKS.filter(w => w.s === k).length]), ['saved','Merkliste',WORKS.filter(isSaved).length]];
       const bar = p.filters === false ? '' : `<div class="filters" id="filters" role="group" aria-label="Serie filtern">${chips.map(([k, label, n]) => `<button class="chip" data-f="${k}" aria-pressed="${k === filterKey}">${esc(label)}</button>`).join('')}</div>`;
-      return `${bar}<div class="grid" id="grid" aria-live="polite"></div><div class="more-works" id="moreWorks"></div>`;
+      return `${bar}<div class="grid" id="grid" aria-live="polite"></div>`;
     },
   };
 
@@ -733,7 +800,12 @@
     return `<div class="row" data-bid="${esc(r.id)}" style="grid-template-columns:${tpl}">${r.cols.map(c => `<div class="col" data-bid="${esc(c.id)}">${(c.blocks || []).map(renderBlock).join('')}</div>`).join('')}</div>`;
   }
   function renderSection(s) {
-    return `<section id="${esc(s.id)}" class="sec bg-${esc(s.bg || 'hell')} sp-${esc(s.spacing || 'mittel')}" data-bid="${esc(s.id)}"><div class="wrap sec-in">${(s.rows || []).map(renderRow).join('')}</div></section>`;
+    const rows = (s.rows || []).map(renderRow).join('');
+    const body = s.id === 'uebermich' ? rows.replace(
+      'Mich interessiert der Raum vor der Antwort. Dort, wo widersprüchliche Pole gleichzeitig existieren und wo Fragen entstehen.',
+      'Mich interessiert der Raum zwischen Frage und Antwort.'
+    ) : rows;
+    return `<section id="${esc(s.id)}" class="sec bg-${esc(s.bg || 'hell')} sp-${esc(s.spacing || 'mittel')}" data-bid="${esc(s.id)}"><div class="wrap sec-in">${body}</div></section>`;
   }
 
   // ---------- Aufbau der Seite ----------
@@ -742,32 +814,28 @@
   }), { threshold: 0 });  // 0: schon ein sichtbarer Pixel reicht. Bei hohen Blöcken (Werke auf dem Handy) wären 12 % nie erreicht.
   let navIO = null;
 
-  function curList() { return filterKey === 'featured' ? featured() : filterKey === 'saved' ? WORKS.filter(isSaved) : filterKey === 'all' ? WORKS : WORKS.filter(w => w.s === filterKey); }
+  function curList() { return filterKey === 'saved' ? WORKS.filter(isSaved) : filterKey === 'all' ? WORKS : WORKS.filter(w => w.s === filterKey); }
   function renderWorks() {
     const grid = $('#grid');
     if (!grid) return;
     const list=curList();
+    // Use all works, including those outside the active filter. Each panel is 4:5.
+    const panelWidth = Math.max(...WORKS.map(w => Math.max(Number(w.w)||0, (Number(w.h)||0)*0.8)), 1) / 0.88;
+    const scaleStyle = w => w.w > 0 && w.h > 0
+      ? `--art-width:${100*w.w/panelWidth}%;--art-height:${80*w.h/panelWidth}%` : '';
     grid.innerHTML = list.map((w, i) => `
+      ${i === 0 || w.s !== list[i-1].s ? `<h3 class="series-heading">${esc(SERIES[w.s])}</h3>` : ''}
       <article class="work-card">
-        <button class="card" data-i="${i}" aria-label="${esc(w.t)}, Details anzeigen">
-          <div class="ph"><img src="${esc(w.img)}" alt="${esc(w.t)}, ${esc(dim(w))}" loading="lazy" decoding="async" onload="this.classList.add('loaded')"></div>
-          <div class="cap"><span class="t">${esc(w.t)}</span><span class="m">${esc(dim(w))}${w.sold?' · In Privatbesitz':''}</span></div>
+        <button class="card" data-i="${i}" aria-label="${esc(w.t)}${isSoldTitle(w.t) ? ', Sold' : ''}, Details anzeigen">
+          <div class="ph" style="${scaleStyle(w)}"><img src="${esc(w.img)}" alt="${esc(w.t)}, ${esc(dim(w))}" loading="lazy" decoding="async" onload="this.classList.add('loaded')"></div>
+          <div class="cap"><span class="t">${esc(w.t)}</span><span class="m">${esc(dim(w))}${isSoldTitle(w.t) ? ' &nbsp; '+soldBadge : w.sold ? ' · In Privatbesitz' : ''}</span></div>
         </button>
         <button class="work-save" type="button" data-save-i="${i}" aria-label="${esc(w.t)} merken" aria-pressed="${isSaved(w)}">${isSaved(w)?'♥':'♡'}</button>
       </article>`).join('') || '<p class="muted">Hier sind noch keine Werke. Mit dem Herz können Sie Werke merken.</p>';
-    $('#moreWorks').innerHTML=filterKey==='featured'?'<button type="button" class="btn ghost" data-f="all">Alle Werke ansehen</button>':'';
     $$('#filters .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === filterKey)));
     updateSaveCount();
-    setPpc();
   }
 
-  // Werke im Maßstab: 1 cm entspricht ppc Pixeln, für alle Werke gleich. So werden Größenunterschiede sichtbar.
-  function setPpc() {
-    const grid = $('#grid');
-    if (!grid) return;
-    const ppc = Math.min(2.2, Math.max(1.1, (grid.clientWidth || 900) / 170));
-    grid.style.setProperty('--ppc', ppc.toFixed(3) + 'px');
-  }
 
   // Navigation am großen Bildschirm: Spalte rechts (Standard) oder eingeklappt als Leiste oben.
   // Die Wahl des Besuchers wird im Browser gemerkt; ist die Leiste in der Verwaltung fest eingestellt, entfällt der Knopf.
@@ -785,7 +853,6 @@
     btn.title = label;
     btn.setAttribute('aria-label', label);
     btn.setAttribute('aria-expanded', String(side));
-    setPpc();
   }
   $('#navToggle').addEventListener('click', () => {
     navState = document.documentElement.classList.contains('side') ? 'oben' : 'seite';
@@ -824,7 +891,7 @@
     const annEl = $('#announce');
     annEl.hidden = !ann.visible;
     annEl.className = 'announce' + (ann.style === 'grau' ? ' grau' : '');
-    annEl.innerHTML = `${esc(ann.text)} ${ann.link_label ? `<a href="${esc(ann.link_href || '#')}">${esc(ann.link_label)}</a>` : ''}`;
+    annEl.innerHTML = `${esc(ann.text)} ${ann.link_label ? `<a href="${esc(ann.link_href || '#')}">${esc(ann.link_label.replace('Galerie im Münsterland', 'Galerie Hovestadt'))}</a>` : ''}`;
 
     $('#brand').innerHTML = site.brand_img
       ? `<img src="${esc(site.brand_img)}" alt="${esc(site.brand || 'Logo')}">`
@@ -851,17 +918,17 @@
     if (!PREVIEW) {
       const worksSection = $('#werke');
       if (worksSection) {
-        const h=worksSection.querySelector('h2'); if(h) h.textContent='Ausgewählte Werke';
+        const h=worksSection.querySelector('h2'); if(h) h.textContent='Werke';
         const k=worksSection.querySelector('.eyebrow'); if(k) k.hidden=true;
         const room = document.createElement('section');
         room.className='room-promo wrap';
-        room.innerHTML='<div class="room-photo"><img src="raeume/new-york-loft-designklassiker.png" alt="New Yorker Loft mit hellgrauer Betonwand und Designklassikern" loading="lazy"><img class="room-painting" alt="" loading="lazy"></div><div><p class="eyebrow">Raumansicht</p><h2>An Ihrer Wand</h2><p>Fotografieren Sie Ihre Wand und vergleichen Sie Werke am selben Ort. Ihr Foto bleibt in Ihrem Browser.</p><button class="btn ghost" id="roomStart" type="button">Im eigenen Raum ansehen</button></div>';
+        room.innerHTML='<div class="room-photo"><img src="raeume/new-york-loft-designklassiker.png" alt="New Yorker Loft mit hellgrauer Betonwand und Designklassikern" loading="lazy"><img class="room-painting" alt="" loading="lazy"></div><div><p class="eyebrow">Raumansicht</p><h2>An Ihrer Wand</h2><p>Fotografieren Sie Ihre Wand und vergleichen Sie Werke am selben Ort. Ihr Foto bleibt in Ihrem Browser.</p><button class="btn ghost" id="roomStart" type="button">Im Raum ansehen</button></div>';
         const choice=heroWorks()[0]||WORKS.find(w=>w.img);
         if(choice){const painting=room.querySelector('.room-painting');painting.src=choice.img;painting.style.width=(100*Number(choice.w)/LOFT.wall)+'%';painting.style.height=(100*Number(choice.h)/(LOFT.wall*LOFT.ratio))+'%';worksSection.after(room);}
       }
     }
     // Auch gespeicherte Links aus dem Layout auf den neuen Instagram-Namen umstellen.
-    $$('a[href*="instagram.com/"]').forEach(a=>a.href=igUrl);
+    $$('a[href*="instagram.com/"]:not(.dates a)').forEach(a=>a.href=igUrl);
     initHero();
     $('#footer').innerHTML = `<div class="wrap"><p class="fine">Alle Preise inklusive 7 % Mehrwertsteuer.<br>Anlieferung nach Absprache möglich, Kosten werden nach Art und Aufwand berechnet.</p></div><div class="wrap foot"><span>${esc(site.footer || '')}</span><span>${igUrl ? `<a href="${esc(igUrl)}" target="_blank" rel="noopener">Instagram</a> · ` : ''}<a href="impressum.html">Impressum</a> · <a href="https://rainerpawlaczyk.de/datenschutz">Datenschutz</a></span></div>`;
     afterRender();
@@ -869,18 +936,19 @@
 
   let heroIndex=0;
   function heroWorks(){
-    const names=['Wo es beginnt','Zusammen','Während die Welt geschieht','Nicht die Dinge'];
+    const names=['Wo es beginnt','Wo wir stehen','Zusammen','Während die Welt geschieht','Nicht die Dinge'];
     return [...new Set([...names.map(t=>WORKS.find(w=>w.t===t && w.img)).filter(Boolean),...WORKS.filter(w=>w.img && w.s==='nda')])].slice(0,names.length);
   }
   function renderHero(){
-    return `<section class="gallery-hero" id="hero" aria-label="Titelwerke"><button class="hero-image" id="heroOpen" type="button" aria-label="Titelwerk ansehen"><img id="heroArt" alt=""></button><div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">Zeitgenössische Malerei · Münster</p><h1>Ich male den <br>Raum <br><em>dazwischen.</em></h1><a class="btn light" href="#werke">Werke entdecken</a></div><div class="hero-bottom"><button class="hero-caption" type="button" id="heroCaption"></button><div class="hero-controls"><span id="heroPosition" aria-live="polite"></span><button type="button" id="heroPrev" aria-label="Vorheriges Titelbild">‹</button><button type="button" id="heroNext" aria-label="Nächstes Titelbild">›</button></div></div></section>`;
+    return `<section class="gallery-hero" id="hero" aria-label="Titelwerke"><button class="hero-image" id="heroOpen" type="button" aria-label="Titelwerk ansehen"><img id="heroArt" alt=""></button><div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">Zeitgenössische Malerei · Münster</p><h1>Ich male den <br>Raum zwischen <br><em>Frage und Antwort.</em></h1><a class="btn light" href="#werke">Werke entdecken</a></div><div class="hero-bottom"><button class="hero-caption" type="button" id="heroCaption"></button><div class="hero-controls"><span id="heroPosition" aria-live="polite"></span><button type="button" id="heroPrev" aria-label="Vorheriges Titelbild">‹</button><button type="button" id="heroNext" aria-label="Nächstes Titelbild">›</button></div></div></section>`;
   }
   function initHero(){
     if(!$('#heroArt'))return;
     const list=heroWorks();
     const update=()=>{
       const w=list[heroIndex]; if(!w)return;
-      const image=$('#heroArt'); image.style.objectPosition=w.t==='Wo es beginnt' ? '50% 67%' : '';
+      const image=$('#heroArt'); image.style.objectPosition=w.t==='Wo es beginnt' ? '50% 67%' : w.t==='Wo wir stehen' ? '50% 83%' : '';
+      image.closest('.gallery-hero').classList.toggle('show-shoes',w.t==='Wo wir stehen');
       image.src=w.img; image.alt=w.t+' – Ausschnitt';
       $('#heroCaption').innerHTML='<strong>'+esc(w.t)+'</strong><span>Ausschnitt · '+esc(dim(w))+'</span>';
       $('#heroPosition').textContent=(heroIndex+1)+' / '+list.length;
@@ -909,16 +977,16 @@
     $('#lbSize').textContent = `${dim(w)} (H × B) · Acryl auf Leinwand`;
     $('#lbYear').textContent = w.y;
     $('#lbYear').parentElement.style.display = w.y ? '' : 'none';
-    $('.lb-actions [data-act="text"]').style.display = w.d ? '' : 'none';
     $('#lbRoom').disabled=!(Number(w.w)>0 && Number(w.h)>0);
-    $('#lbPrice').innerHTML = w.sold ? '<i class="dot"></i>Verkauft' : (w.p == null ? 'auf Anfrage' : esc(eur(w.p)));
+    $('#lbPrice').previousElementSibling.textContent = isSoldTitle(w.t) ? 'Status' : 'Preis';
+    $('#lbPrice').innerHTML = isSoldTitle(w.t) ? soldBadge : w.sold ? '<i class="dot"></i>Verkauft' : (w.p == null ? 'auf Anfrage' : esc(eur(w.p, w.t === 'Was bleibt?' ? 2 : 0)));
     const mail = $('#lbMail');
     mail.href = mailFor(w);
     mail.textContent = w.sold ? 'Ähnliches Werk anfragen' : 'Fragen zum Werk';
     const buy = $('#lbBuy');
-    buy.style.display = w.id === 'preview-wo-es-beginnt' ? 'none' : '';
+    buy.style.display = isSoldTitle(w.t) ? 'none' : '';
     buy.disabled = !!w.sold;
-    buy.textContent = w.sold ? 'In Privatbesitz' : 'Werk anfragen';
+    buy.textContent = w.sold ? 'In Privatbesitz' : 'Werk erwerben';
     panelMode = null;
     $('#lbPanel').hidden = true;
     $$('.lb-actions [data-act]').forEach(b => b.setAttribute('aria-pressed', 'false'));
@@ -962,7 +1030,7 @@
       panel.innerHTML = w.d ? paras(w.d).map(t => `<p>${nl(t)}</p>`).join('') : '<p class="muted">Zu diesem Werk ist noch kein Text hinterlegt.</p>';
     } else {
       panel.innerHTML = w.det.length
-        ? `<div class="dgrid">${w.det.map(u => `<img src="${esc(u)}" alt="${esc(w.t)}, Detailfoto" loading="lazy" data-zoom="${esc(u)}">`).join('')}</div>`
+        ? `<div class="dgrid">${w.det.map((u, i) => `<img src="${esc(u)}" alt="${esc(w.t)}, Detailfoto ${i + 1}" loading="lazy" data-zoom="${esc(u)}">`).join('')}</div>`
         : '<p class="muted">Zu diesem Werk sind noch keine Detailfotos hinterlegt.</p>';
     }
     panel.hidden = false;
@@ -978,10 +1046,15 @@
   function openBuy() {
     const w = curList()[idx];
     if (w.sold) return;
+    // Works without a database ID cannot use the catalog inquiry form yet.
+    if (['preview-wo-es-beginnt','preview-wo-wir-stehen','preview-was-bleibt'].includes(w.id)) {
+      location.href = 'mailto:pawlaczyk@web.de?subject=' + encodeURIComponent(`Kaufinteresse: ${w.t} (${dim(w)})`);
+      return;
+    }
     buyWork = w;
     $('#fmSub').textContent = w.sub;
     $('#fmTitle').textContent = `${w.t} · ${dim(w)}`;
-    $('#fmPrice').textContent = w.p == null ? 'Preis auf Anfrage' : eur(w.p);
+    $('#fmPrice').textContent = w.p == null ? 'Preis auf Anfrage' : eur(w.p, w.t === 'Was bleibt?' ? 2 : 0);
     fmForm.reset();
     fmForm.hidden = false;
     $('#fmDone').hidden = true;
@@ -1055,7 +1128,6 @@
     openLb(i);
   }
   addEventListener('resize', () => {
-    setPpc();
     if (vz.classList.contains('open')) { fitScene(); paintVz(); }
   });
 
@@ -1068,7 +1140,7 @@
     if (pic) { openWorkBySrc(pic.dataset.src); return; }
     const heart=e.target.closest('[data-save-i]');
     if(heart){const n=Number(heart.dataset.saveI),w=curList()[n];toggleSaved(w);renderWorks();const next=curList().indexOf(w);if(next>=0)document.querySelector('[data-save-i="'+next+'"]')?.focus();else document.querySelector('#filters [data-f="saved"]')?.focus();return;}
-    const chip = e.target.closest('#filters .chip, #moreWorks [data-f]');
+    const chip = e.target.closest('#filters .chip');
     if (chip) { filterKey = chip.dataset.f; renderWorks(); return; }
     const card = e.target.closest('#grid .card');
     if (card) openLb(Number(card.dataset.i));
@@ -1118,7 +1190,7 @@
     art.style.setProperty('--ax', V.x.toFixed(1));
     art.style.setProperty('--ay', V.y.toFixed(1));
     $('#wallVal').textContent = V.wall + ' cm';
-    $('#vzInquiry').textContent=w.sold?'Ähnliches Werk anfragen':'Werk anfragen';
+    $('#vzInquiry').textContent=w.sold?'Ähnliches Werk anfragen':'Werk erwerben';
   }
   // Pixel je cm: wird beim Öffnen festgelegt. Ein Werk bleibt damit gleich groß,
   // wenn der Schieberegler die Wandbreite ändert. Die Wand wird dann größer und schneidet am Rand ab.
@@ -1128,12 +1200,16 @@
     PPCM = Math.max(0.1, Math.min(st.clientWidth * 0.94 / V.wall, st.clientHeight * 0.94 / V.hcm));
     scene.style.setProperty('--k', PPCM.toFixed(3) + 'px');
   }
+  function setRoomTitle(w) {
+    $('#vzTitle').textContent = w.t+' · '+dim(w);
+    if (isSoldTitle(w.t)) $('#vzTitle').insertAdjacentHTML('beforeend', ' &nbsp; '+soldBadge);
+  }
   function openVz() {
     const w = curList()[idx];
     if(!w || !(Number(w.w)>0 && Number(w.h)>0))return;
     $('#vzImg').src = w.img;
     $('#vzImg').alt = w.t;
-    $('#vzTitle').textContent = `${w.t} · ${dim(w)}`;
+    setRoomTitle(w);
     $('#vzWorks').innerHTML=curList().filter(x=>x.img && Number(x.w)>0 && Number(x.h)>0).map(x=>`<button class="vz-thumb" type="button" data-room-id="${esc(x.id)}" aria-label="${esc(x.t)}" aria-pressed="${x===w}"><img src="${esc(x.img)}" alt="${esc(x.t)}"></button>`).join('');
     vz.classList.add('open');
     vz.setAttribute('aria-hidden', 'false');
@@ -1153,7 +1229,7 @@
     const cx=V.x+Number(previous.w)/2, cy=V.y+Number(previous.h)/2;
     idx=next;
     const w=curList()[idx];
-    $('#vzImg').src=w.img; $('#vzImg').alt=w.t; $('#vzTitle').textContent=w.t+' · '+dim(w);
+    $('#vzImg').src=w.img; $('#vzImg').alt=w.t; setRoomTitle(w);
     $$('.vz-thumb').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
     V.x=clamp(cx-w.w/2,0,Math.max(0,V.wall-w.w));
     V.y=clamp(cy-w.h/2,0,Math.max(0,V.hcm-w.h));
