@@ -699,13 +699,22 @@
     PRESS = press;
     // Classify before filtering so the selection and saved works use the same series.
     const lastAnswer = works.findIndex(w => key(w) === 'wahrheit');
+    // Texte aus den Werkgesprächen ergänzen nur leere Einträge im Katalog.
+    const workTexts = new Map([
+      ["wo es beginnt", "Etwas beginnt. Vielleicht ist es zunächst nur ein Gefühl. Ein Moment, in dem sich etwas öffnet, ohne dass wir schon wissen, wohin es führt.\n\nManchmal entsteht daraus Freiheit. Manchmal eine neue Richtung. Manchmal etwas, das wir vorher nicht einmal gesucht haben.\n\nMich interessiert dieser Augenblick davor: wenn noch nichts entschieden ist und doch schon etwas in Bewegung kommt."],
+      ["möglich", "Eine Begegnung?\nEine Verbindung?\nEin Abschied?\nEine andere Wirklichkeit?\n\nOder etwas, das wir noch gar nicht benennen können?"],
+      ["zusammen", "Ich habe mich gefragt, warum wir zusammen Dinge schaffen, die wir allein nicht schaffen. Was entsteht da zwischen uns? Ist es Vertrauen, Mut oder eine Energie, die vorher nicht da war?\n\nIn der Weite des Blaus stehen drei Menschen. Eine Figur streckt die Hand ein wenig aus. Sie berührt niemanden. Und doch verändert diese kleine Geste den Raum zwischen ihnen.\n\nVielleicht beginnt etwas Gemeinsames schon in dem Moment, in dem sich einer dem anderen zuwendet."],
+      ["während die welt geschieht", "So vieles geschieht in dieser Welt. Vieles beschäftigt mich, manches berührt mich, anderes beunruhigt mich. Und nur weniges kann ich beeinflussen.\n\nWie viel lasse ich an mich heran? Was macht all das mit mir?"],
+      ["wahrheit", "Woran erkennen wir eigentlich, was wirklich ist? Und wie sicher können wir uns unserer Wahrnehmung sein?\n\nEin Mensch. Und auf der anderen Leinwand eine mögliche andere Wahrheit. Beide erscheinen verbunden. Doch zwischen ihnen liegt ein Spalt.\n\nIch habe dieses Werk bewusst auf zwei getrennten Leinwänden gemalt. Die Trennlinie unterbricht die scheinbare Gewissheit. Was zusammenzugehören scheint, bleibt getrennt. Was vertraut wirkt, könnte auch anders sein.\n\nSehe ich, was ist? Oder sehe ich, was ich glauben möchte?\n\nIch male den Raum zwischen Frage und Antwort."],
+      ["abstand", "Wie viel Nähe brauchen wir?\nWann wird Nähe zu viel?\nUnd wann wird Abstand notwendig?\n\nDie beiden Figuren stehen für diese Bewegung zwischen Nähe und Distanz. Sie scheinen ihren Abstand zueinander immer wieder neu zu verhandeln.\n\nFür mich ist dieser Abstand kein fester Zustand.\nEr verändert sich.\nMal suchen wir Nähe, mal brauchen wir Raum für uns selbst.\n\nGenau dieser offene Moment interessiert mich:\nwenn noch nicht entschieden ist, wie nah wir sein wollen oder wie weit wir uns entfernen.\n\nZwischen Nähe und Distanz entsteht ein eigener Raum.\nEin Raum für Bewegung, Veränderung und neue Möglichkeiten.\n\nIch male den Raum zwischen Frage und Antwort."]
+    ]);
     WORKS = works.map((w, index) => {
       const series = w.series === 'fa' ? 'fa'
         : lastAnswer < 0 ? (w.series || 'nda')
         : index <= lastAnswer ? 'nda' : 'wwsn';
       const subtitle = w.subtitle && !Object.values(SERIES).includes(w.subtitle.trim())
         ? w.subtitle : SERIES[series];
-      return { id: w.id, t: w.title, s: series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold || isSoldTitle(w.title), img: w.image_url || '', sub: subtitle, d: w.description || '', det: w.detail_images || [] };
+      return { id: w.id, t: w.title, s: series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold || isSoldTitle(w.title), img: w.image_url || '', sub: subtitle, d: w.description?.trim() ? w.description : (workTexts.get(key(w)) || ''), det: w.detail_images || [] };
     });
   });
 
