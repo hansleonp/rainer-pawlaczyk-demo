@@ -680,7 +680,8 @@
   ]).then(([works, exh, press, first, second]) => {
     const pinned = [
       { title:'Wo es beginnt', id:'preview-wo-es-beginnt', width_cm:120, height_cm:160, image_url:first },
-      { title:'Wo wir stehen', id:'preview-wo-wir-stehen', width_cm:130, height_cm:194, image_url:second },
+      { title:'Wo wir stehen', id:'preview-wo-wir-stehen', width_cm:130, height_cm:194, image_url:second,
+        description: "Zwei Menschen begegnen sich im Farbraum des Lebens, ohne zu wissen, was aus dieser Begegnung entsteht.\n\nVielleicht besteht der Sinn des Lebens darin, seinen eigenen Lebenssinn zu finden.\n\nIch male nicht den Sinn, sondern den Raum, in dem wir ihn finden können." },
       { title:'Was bleibt?', id:'preview-was-bleibt', series:'nda', width_cm:80, height_cm:100, price_eur:1690, image_url:'assets/was-bleibt.jpg' }
     ];
     const key = w => w.title.trim().toLowerCase();
