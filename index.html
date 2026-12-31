@@ -698,6 +698,12 @@
     EXH = exh;
     PRESS = press;
     // Classify before filtering so the selection and saved works use the same series.
+    const detailPhotos = new Map([
+      ['zusammen', ['assets/details/zusammen.jpg']],
+      ['während die welt geschieht', ['assets/details/waehrend-die-welt-geschieht-1.jpg', 'assets/details/waehrend-die-welt-geschieht-2.jpg']],
+      ['nicht die dinge', ['assets/details/nicht-die-dinge-1.jpg', 'assets/details/nicht-die-dinge-2.jpg']],
+      ['wahrheit', ['assets/details/wahrheit.jpg']]
+    ]);
     const lastAnswer = works.findIndex(w => key(w) === 'wahrheit');
     // Instagram-Werktexte und der bestätigte Text für Abstand ergänzen leere Katalogeinträge.
     const workTexts = new Map([
@@ -718,7 +724,7 @@
         : index <= lastAnswer ? 'nda' : 'wwsn';
       const subtitle = w.subtitle && !Object.values(SERIES).includes(w.subtitle.trim())
         ? w.subtitle : SERIES[series];
-      return { id: w.id, t: w.title, s: series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold || isSoldTitle(w.title), img: w.image_url || '', sub: subtitle, d: w.description?.trim() ? w.description : (workTexts.get(key(w)) || ''), det: w.detail_images || [] };
+      return { id: w.id, t: w.title, s: series, y: w.year_text || '', w: w.width_cm, h: w.height_cm, p: w.price_eur, sold: w.sold || isSoldTitle(w.title), img: w.image_url || '', sub: subtitle, d: w.description?.trim() ? w.description : (workTexts.get(key(w)) || ''), det: w.detail_images?.length ? w.detail_images : (detailPhotos.get(key(w)) || []) };
     });
   });
 
@@ -1007,7 +1013,7 @@
       panel.innerHTML = w.d ? paras(w.d).map(t => `<p>${nl(t)}</p>`).join('') : '<p class="muted">Zu diesem Werk ist noch kein Text hinterlegt.</p>';
     } else {
       panel.innerHTML = w.det.length
-        ? `<div class="dgrid">${w.det.map(u => `<img src="${esc(u)}" alt="${esc(w.t)}, Detailfoto" loading="lazy" data-zoom="${esc(u)}">`).join('')}</div>`
+        ? `<div class="dgrid">${w.det.map((u, i) => `<img src="${esc(u)}" alt="${esc(w.t)}, Detailfoto ${i + 1}" loading="lazy" data-zoom="${esc(u)}">`).join('')}</div>`
         : '<p class="muted">Zu diesem Werk sind noch keine Detailfotos hinterlegt.</p>';
     }
     panel.hidden = false;
