@@ -824,7 +824,7 @@
     const scaleStyle = w => w.w > 0 && w.h > 0
       ? `--art-width:${100*w.w/panelWidth}%;--art-height:${80*w.h/panelWidth}%` : '';
     grid.innerHTML = list.map((w, i) => `
-      ${i === 0 || w.s !== list[i-1].s ? `<h3 class="series-heading">${esc(SERIES[w.s])}</h3>` : ''}
+      ${i === 0 || w.s !== list[i-1].s ? `<h3 class="series-heading">${w.s === 'nda' ? 'Serie: ' : ''}${esc(SERIES[w.s])}</h3>` : ''}
       <article class="work-card">
         <button class="card" data-i="${i}" aria-label="${esc(w.t)}${isSoldTitle(w.t) ? ', Sold' : ''}, Details anzeigen">
           <div class="ph" style="${scaleStyle(w)}"><img src="${esc(w.img)}" alt="${esc(w.t)}, ${esc(dim(w))}" loading="lazy" decoding="async" onload="this.classList.add('loaded')"></div>
